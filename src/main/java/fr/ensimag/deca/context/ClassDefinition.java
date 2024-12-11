@@ -7,8 +7,8 @@ import org.apache.commons.lang.Validate;
 /**
  * Definition of a class.
  *
- * @author @AUTHOR@
- * @date @DATE@
+ * @author gl52
+ * @date 01/01/2025
  */
 public class ClassDefinition extends TypeDefinition {
 

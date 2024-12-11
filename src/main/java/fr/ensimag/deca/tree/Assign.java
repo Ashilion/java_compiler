@@ -10,8 +10,8 @@ import fr.ensimag.deca.context.EnvironmentExp;
 /**
  * Assignment, i.e. lvalue = expr.
  *
- * @author @AUTHOR@
- * @date @DATE@
+ * @author gl52
+ * @date 01/01/2025
  */
 public class Assign extends AbstractBinaryExpr {
 

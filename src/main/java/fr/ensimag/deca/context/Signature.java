@@ -6,8 +6,8 @@ import java.util.List;
 /**
  * Signature of a method (i.e. list of arguments)
  *
- * @author @AUTHOR@
- * @date @DATE@
+ * @author gl52
+ * @date 01/01/2025
  */
 public class Signature {
     List<Type> args = new ArrayList<Type>();
