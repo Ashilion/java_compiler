@@ -137,9 +137,18 @@ public class DecacCompiler {
      */
     public boolean compile() {
         String sourceFile = source.getAbsolutePath();
-        String destFile = null;
-        // A FAIRE: calculer le nom du fichier .ass à partir du nom du
-        // A FAIRE: fichier .deca.
+
+        /*
+         * Pour calculer le fichier cible, on remplace seulement le .deca par .ass
+         * On utilise une regex pour être sûr d'uniquement modifier l'extension.
+         *
+         * Par exemple si on utilisait sourceFile.replace(".deca", ".ass) le chemin:
+         * mon.super.deca.fichier.deca deviendrait mon.super.ass.fichier.ass
+         * (en théorie les gens ne nomment pas leurs fichiers comme ça, mais on ne sait jamais).
+         *
+         * Avec la regex ce fichier devient mon.super.deca.fichier.ass
+         */
+        String destFile = sourceFile.replaceFirst("\\.deca$", ".ass");
         PrintStream err = System.err;
         PrintStream out = System.out;
         LOG.debug("Compiling file " + sourceFile + " to assembly file " + destFile);
