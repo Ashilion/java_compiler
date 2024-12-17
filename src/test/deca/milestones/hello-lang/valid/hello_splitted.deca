@@ -1,0 +1,6 @@
+// Affiche hello world mais avec plusieurs print
+{
+    print("Hello, ");
+    print("worl", "d!");
+    println();
+}

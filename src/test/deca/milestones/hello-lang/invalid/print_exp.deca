@@ -1,0 +1,6 @@
+// Programme invalide:
+// ne doit pas compiler car l'expression à afficher
+// n'est pas de type int, float ou string
+{
+    println(true);
+}
