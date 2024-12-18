@@ -1,6 +1,12 @@
 package fr.ensimag.deca.tree;
 
 
+import fr.ensimag.deca.DecacCompiler;
+import fr.ensimag.ima.pseudocode.GPRegister;
+import fr.ensimag.ima.pseudocode.RegisterOffset;
+import fr.ensimag.ima.pseudocode.instructions.SUB;
+import fr.ensimag.ima.pseudocode.instructions.SUBSP;
+
 /**
  * @author gl52
  * @date 01/01/2025
@@ -10,6 +16,15 @@ public class Minus extends AbstractOpArith {
         super(leftOperand, rightOperand);
     }
 
+
+    @Override
+    protected void codeGenInst(DecacCompiler compiler) {
+        /* On génère le code pour les opérandes droites et gauches */
+        super.codeGenInst(compiler);
+
+        compiler.addInstruction(new SUB(new RegisterOffset(0, GPRegister.SP), GPRegister.R1));
+        compiler.addInstruction(new SUBSP(1), "dépilage");
+    }
 
     @Override
     protected String getOperatorName() {
