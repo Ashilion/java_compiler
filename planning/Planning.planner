@@ -31,68 +31,167 @@
     </calendar>
   </calendars>
   <tasks>
-    <task id="1" name="Analyse lexicosyntaxique" note="" work="230400" start="20241216T000000Z" end="20241217T170000Z" work-start="20241216T080000Z" percent-complete="0" priority="0" type="normal" scheduling="fixed-work">
-      <task id="2" name="Lexeur" note="" work="115200" start="20241216T000000Z" end="20241217T170000Z" work-start="20241216T080000Z" percent-complete="0" priority="0" type="normal" scheduling="fixed-work"/>
-      <task id="3" name="Parseur" note="" work="115200" start="20241216T000000Z" end="20241217T170000Z" work-start="20241216T080000Z" percent-complete="0" priority="0" type="normal" scheduling="fixed-work"/>
+    <task id="1" name="Compilateur g&#xE9;rant le programme vide" note="" work="21600" start="20241216T000000Z" end="20241216T084640Z" work-start="20241216T080000Z" percent-complete="0" priority="0" type="normal" scheduling="fixed-work">
+      <task id="2" name="Lexeur" note="" work="7200" start="20241216T000000Z" end="20241216T082320Z" work-start="20241216T080000Z" percent-complete="0" priority="0" type="normal" scheduling="fixed-work"/>
+      <task id="3" name="Parseur" note="" work="14400" start="20241216T000000Z" end="20241216T084640Z" work-start="20241216T080000Z" percent-complete="0" priority="0" type="normal" scheduling="fixed-work"/>
     </task>
-    <task id="4" name="Compilateur g&#xE9;rant Hello World" note="" work="301500" start="20241217T170000Z" end="20250106T081500Z" work-start="20241218T080000Z" percent-complete="0" priority="0" type="normal" scheduling="fixed-work">
+    <task id="4" name="Compilateur g&#xE9;rant Hello World" note="" work="115200" start="20241216T084640Z" end="20241217T160000Z" work-start="20241216T084640Z" percent-complete="0" priority="0" type="normal" scheduling="fixed-work">
       <predecessors>
         <predecessor id="1" predecessor-id="1" type="FS"/>
       </predecessors>
-      <task id="5" name="Tests" note="" work="77400" start="20241217T170000Z" end="20241220T143000Z" work-start="20241218T080000Z" percent-complete="0" priority="0" type="normal" scheduling="fixed-work"/>
-      <task id="6" name="Analyse contextuelle" note="" work="81000" start="20241217T170000Z" end="20241220T153000Z" work-start="20241218T080000Z" percent-complete="0" priority="0" type="normal" scheduling="fixed-work"/>
-      <task id="7" name="G&#xE9;n&#xE9;ration de code" note="" work="87300" start="20241217T170000Z" end="20250106T081500Z" work-start="20241218T080000Z" percent-complete="0" priority="0" type="normal" scheduling="fixed-work"/>
-      <task id="8" name="..." note="" work="55800" start="20241217T170000Z" end="20241219T163000Z" work-start="20241218T080000Z" percent-complete="0" priority="0" type="normal" scheduling="fixed-work"/>
+      <task id="5" name="Tests" note="" work="3600" start="20241217T000000Z" end="20241217T090000Z" work-start="20241217T080000Z" percent-complete="0" priority="0" type="normal" scheduling="fixed-work">
+        <constraint type="must-start-on" time="20241217T000000Z"/>
+      </task>
+      <task id="6" name="Analyse syntaxique / Partie A" note="" work="28800" start="20241216T084640Z" end="20241216T102140Z" work-start="20241216T084640Z" percent-complete="0" priority="0" type="normal" scheduling="fixed-work"/>
+      <task id="7" name="Analyse contextuelle / Partie B" note="" work="7200" start="20241217T000000Z" end="20241217T084000Z" work-start="20241217T080000Z" percent-complete="0" priority="0" type="normal" scheduling="fixed-work">
+        <constraint type="must-start-on" time="20241217T000000Z"/>
+      </task>
+      <task id="8" name="G&#xE9;n&#xE9;ration de code / Partie C" note="" work="75600" start="20241217T000000Z" end="20241217T160000Z" work-start="20241217T080000Z" percent-complete="0" priority="0" type="normal" scheduling="fixed-work">
+        <constraint type="must-start-on" time="20241217T000000Z"/>
+      </task>
     </task>
-    <task id="9" name="Compilateur sans objet" note="" work="214200" start="20250106T081500Z" end="20250110T120000Z" work-start="20250106T081500Z" percent-complete="0" priority="0" type="normal" scheduling="fixed-work">
+    <task id="9" name="Compilateur sans objet" note="" work="847800" start="20241218T000000Z" end="20250110T170000Z" work-start="20241218T080000Z" percent-complete="0" priority="0" type="normal" scheduling="fixed-work">
       <predecessors>
         <predecessor id="1" predecessor-id="4" type="FS"/>
       </predecessors>
-      <task id="10" name="..." note="" work="57600" start="20250106T081500Z" end="20250108T081500Z" work-start="20250106T081500Z" percent-complete="0" priority="0" type="normal" scheduling="fixed-work"/>
-      <task id="11" name="" note="" work="27900" start="20250108T081500Z" end="20250108T170000Z" work-start="20250108T081500Z" percent-complete="14" priority="0" type="normal" scheduling="fixed-work">
+      <task id="10" name="Expressions" note="" work="180900" start="20241218T000000Z" end="20241220T170000Z" work-start="20241218T080000Z" percent-complete="0" priority="0" type="normal" scheduling="fixed-work">
+        <task id="11" name="Arithm&#xE9;tiques" note="" work="83700" start="20241218T000000Z" end="20241219T131500Z" work-start="20241218T080000Z" percent-complete="0" priority="0" type="normal" scheduling="fixed-work">
+          <task id="12" name="Tests" note="" work="7200" start="20241218T000000Z" end="20241218T100000Z" work-start="20241218T080000Z" percent-complete="0" priority="0" type="normal" scheduling="fixed-work">
+            <constraint type="must-start-on" time="20241218T000000Z"/>
+          </task>
+          <task id="13" name="Partie A" note="" work="3600" start="20241218T000000Z" end="20241218T090000Z" work-start="20241218T080000Z" percent-complete="0" priority="0" type="normal" scheduling="fixed-work">
+            <constraint type="must-start-on" time="20241218T000000Z"/>
+          </task>
+          <task id="14" name="Partie B" note="" work="28800" start="20241218T000000Z" end="20241218T170000Z" work-start="20241218T080000Z" percent-complete="0" priority="0" type="normal" scheduling="fixed-work">
+            <constraint type="must-start-on" time="20241218T000000Z"/>
+          </task>
+          <task id="15" name="Partie C" note="" work="44100" start="20241218T000000Z" end="20241219T131500Z" work-start="20241218T080000Z" percent-complete="0" priority="0" type="normal" scheduling="fixed-work">
+            <constraint type="must-start-on" time="20241218T000000Z"/>
+          </task>
+        </task>
+        <task id="16" name="Bool&#xE9;enne" note="" work="97200" start="20241219T000000Z" end="20241220T170000Z" work-start="20241219T080000Z" percent-complete="0" priority="0" type="normal" scheduling="fixed-work">
+          <task id="17" name="Tests" note="" work="7200" start="20241219T000000Z" end="20241219T100000Z" work-start="20241219T080000Z" percent-complete="0" priority="0" type="normal" scheduling="fixed-work">
+            <constraint type="must-start-on" time="20241219T000000Z"/>
+          </task>
+          <task id="18" name="Partie A" note="" work="3600" start="20241219T000000Z" end="20241219T090000Z" work-start="20241219T080000Z" percent-complete="0" priority="0" type="normal" scheduling="fixed-work">
+            <constraint type="must-start-on" time="20241219T000000Z"/>
+          </task>
+          <task id="19" name="Partie B" note="" work="28800" start="20241219T000000Z" end="20241219T170000Z" work-start="20241219T080000Z" percent-complete="0" priority="0" type="normal" scheduling="fixed-work">
+            <constraint type="must-start-on" time="20241219T000000Z"/>
+          </task>
+          <task id="20" name="Partie C" note="" work="57600" start="20241219T000000Z" end="20241220T170000Z" work-start="20241219T080000Z" percent-complete="0" priority="0" type="normal" scheduling="fixed-work">
+            <constraint type="must-start-on" time="20241219T000000Z"/>
+          </task>
+        </task>
+      </task>
+      <task id="21" name="Variables" note="" work="118800" start="20241220T170000Z" end="20250108T110000Z" work-start="20250106T080000Z" percent-complete="0" priority="0" type="normal" scheduling="fixed-work">
         <predecessors>
           <predecessor id="1" predecessor-id="10" type="FS"/>
         </predecessors>
+        <task id="22" name="Tests" note="" work="7200" start="20241220T170000Z" end="20250106T100000Z" work-start="20250106T080000Z" percent-complete="0" priority="0" type="normal" scheduling="fixed-work"/>
+        <task id="23" name="Partie A" note="" work="3600" start="20241220T170000Z" end="20250106T090000Z" work-start="20250106T080000Z" percent-complete="0" priority="0" type="normal" scheduling="fixed-work"/>
+        <task id="24" name="Partie B" note="" work="39600" start="20241220T170000Z" end="20250107T110000Z" work-start="20250106T080000Z" percent-complete="0" priority="0" type="normal" scheduling="fixed-work"/>
+        <task id="25" name="Partie C" note="" work="68400" start="20241220T170000Z" end="20250108T110000Z" work-start="20250106T080000Z" percent-complete="0" priority="0" type="normal" scheduling="fixed-work"/>
       </task>
-      <task id="12" name="..." note="" work="128700" start="20250106T081500Z" end="20250110T120000Z" work-start="20250106T081500Z" percent-complete="0" priority="0" type="normal" scheduling="fixed-work"/>
+      <task id="26" name="Structure de contr&#xF4;le" note="" work="548100" start="20250108T110000Z" end="20250110T170000Z" work-start="20250108T110000Z" percent-complete="0" priority="0" type="normal" scheduling="fixed-work">
+        <predecessors>
+          <predecessor id="1" predecessor-id="21" type="FS"/>
+          <predecessor id="1" predecessor-id="10" type="FS"/>
+        </predecessors>
+        <task id="27" name="if" note="" work="140400" start="20250108T110000Z" end="20250110T170000Z" work-start="20250108T110000Z" percent-complete="0" priority="0" type="normal" scheduling="fixed-work">
+          <task id="28" name="Tests" note="" work="18000" start="20250108T110000Z" end="20250108T170000Z" work-start="20250108T110000Z" percent-complete="0" priority="0" type="normal" scheduling="fixed-work"/>
+          <task id="29" name="Partie A" note="" work="18000" start="20250108T110000Z" end="20250108T170000Z" work-start="20250108T110000Z" percent-complete="0" priority="0" type="normal" scheduling="fixed-work"/>
+          <task id="30" name="Partie B" note="" work="28800" start="20250108T110000Z" end="20250109T110000Z" work-start="20250108T110000Z" percent-complete="0" priority="0" type="normal" scheduling="fixed-work"/>
+          <task id="31" name="Partie C" note="" work="75600" start="20250108T110000Z" end="20250110T170000Z" work-start="20250108T110000Z" percent-complete="0" priority="0" type="normal" scheduling="fixed-work"/>
+        </task>
+        <task id="32" name="while" note="" work="126900" start="20250108T110000Z" end="20250110T140000Z" work-start="20250108T110000Z" percent-complete="0" priority="0" type="normal" scheduling="fixed-work">
+          <task id="33" name="Tests" note="" work="18000" start="20250108T110000Z" end="20250108T170000Z" work-start="20250108T110000Z" percent-complete="0" priority="0" type="normal" scheduling="fixed-work"/>
+          <task id="34" name="Partie A" note="" work="15300" start="20250108T110000Z" end="20250108T161500Z" work-start="20250108T110000Z" percent-complete="0" priority="0" type="normal" scheduling="fixed-work"/>
+          <task id="35" name="Partie B" note="" work="28800" start="20250108T110000Z" end="20250109T110000Z" work-start="20250108T110000Z" percent-complete="0" priority="0" type="normal" scheduling="fixed-work"/>
+          <task id="36" name="Partie C" note="" work="64800" start="20250108T110000Z" end="20250110T140000Z" work-start="20250108T110000Z" percent-complete="0" priority="0" type="normal" scheduling="fixed-work"/>
+        </task>
+        <task id="37" name="for" note="" work="140400" start="20250108T110000Z" end="20250110T170000Z" work-start="20250108T110000Z" percent-complete="0" priority="0" type="normal" scheduling="fixed-work">
+          <task id="38" name="Tests" note="" work="18000" start="20250108T110000Z" end="20250108T170000Z" work-start="20250108T110000Z" percent-complete="0" priority="0" type="normal" scheduling="fixed-work"/>
+          <task id="39" name="Partie A" note="" work="18000" start="20250108T110000Z" end="20250108T170000Z" work-start="20250108T110000Z" percent-complete="0" priority="0" type="normal" scheduling="fixed-work"/>
+          <task id="40" name="Partie B" note="" work="28800" start="20250108T110000Z" end="20250109T110000Z" work-start="20250108T110000Z" percent-complete="0" priority="0" type="normal" scheduling="fixed-work"/>
+          <task id="41" name="Partie C" note="" work="75600" start="20250108T110000Z" end="20250110T170000Z" work-start="20250108T110000Z" percent-complete="0" priority="0" type="normal" scheduling="fixed-work"/>
+        </task>
+        <task id="42" name="readFloat / readInt" note="" work="140400" start="20250108T110000Z" end="20250110T170000Z" work-start="20250108T110000Z" percent-complete="0" priority="0" type="normal" scheduling="fixed-work">
+          <task id="43" name="Tests" note="" work="18000" start="20250108T110000Z" end="20250108T170000Z" work-start="20250108T110000Z" percent-complete="0" priority="0" type="normal" scheduling="fixed-work"/>
+          <task id="44" name="Partie A" note="" work="18000" start="20250108T110000Z" end="20250108T170000Z" work-start="20250108T110000Z" percent-complete="0" priority="0" type="normal" scheduling="fixed-work"/>
+          <task id="45" name="Partie B" note="" work="28800" start="20250108T110000Z" end="20250109T110000Z" work-start="20250108T110000Z" percent-complete="0" priority="0" type="normal" scheduling="fixed-work"/>
+          <task id="46" name="Partie C" note="" work="75600" start="20250108T110000Z" end="20250110T170000Z" work-start="20250108T110000Z" percent-complete="0" priority="0" type="normal" scheduling="fixed-work"/>
+        </task>
+      </task>
     </task>
-    <task id="13" name="Compilateur pour la totalit&#xE9; du langage" note="" work="86400" start="20241216T000000Z" end="20241218T170000Z" work-start="20241216T080000Z" percent-complete="0" priority="0" type="normal" scheduling="fixed-work"/>
-    <task id="14" name="Rendu version interm&#xE9;diaire" note="" work="0" start="20250113T000000Z" end="20250113T000000Z" work-start="20250113T080000Z" percent-complete="0" priority="0" type="milestone" scheduling="fixed-work">
+    <task id="47" name="Extension" note="" work="378000" start="20241217T160000Z" end="20250117T170000Z" work-start="20241217T160000Z" percent-complete="0" priority="0" type="normal" scheduling="fixed-work">
+      <predecessors>
+        <predecessor id="1" predecessor-id="4" type="FS"/>
+      </predecessors>
+    </task>
+    <task id="48" name="Compilateur objet sans cast et instanceof" note="" work="104400" start="20250110T170000Z" end="20250116T140000Z" work-start="20250113T080000Z" percent-complete="0" priority="0" type="normal" scheduling="fixed-work">
+      <predecessors>
+        <predecessor id="1" predecessor-id="9" type="FS"/>
+      </predecessors>
+    </task>
+    <task id="49" name="Compilateur complet" note="" work="115200" start="20250116T140000Z" end="20250122T140000Z" work-start="20250116T140000Z" percent-complete="0" priority="0" type="normal" scheduling="fixed-work">
+      <predecessors>
+        <predecessor id="1" predecessor-id="48" type="FS"/>
+      </predecessors>
+    </task>
+    <task id="50" name="Rendu version interm&#xE9;diaire" note="" work="0" start="20250113T000000Z" end="20250113T000000Z" work-start="20250113T080000Z" percent-complete="0" priority="0" type="milestone" scheduling="fixed-work">
       <constraint type="must-start-on" time="20250113T000000Z"/>
     </task>
-    <task id="15" name="Rendu Final" note="" work="0" start="20250120T000000Z" end="20250120T000000Z" work-start="20250120T080000Z" percent-complete="0" priority="0" type="milestone" scheduling="fixed-work">
+    <task id="51" name="Rendu Final" note="" work="0" start="20250120T000000Z" end="20250120T000000Z" work-start="20250120T080000Z" percent-complete="0" priority="0" type="milestone" scheduling="fixed-work">
       <constraint type="must-start-on" time="20250120T000000Z"/>
     </task>
-    <task id="16" name="Rendu Bilan" note="" work="0" start="20250120T000000Z" end="20250120T000000Z" work-start="20250120T080000Z" percent-complete="0" priority="0" type="milestone" scheduling="fixed-work">
+    <task id="52" name="Rendu Bilan" note="" work="0" start="20250120T000000Z" end="20250120T000000Z" work-start="20250120T080000Z" percent-complete="0" priority="0" type="milestone" scheduling="fixed-work">
       <constraint type="must-start-on" time="20250120T000000Z"/>
     </task>
-    <task id="17" name="Rendu documentation" note="" work="0" start="20250120T000000Z" end="20250120T000000Z" work-start="20250120T080000Z" percent-complete="0" priority="0" type="milestone" scheduling="fixed-work">
+    <task id="53" name="Rendu documentation" note="" work="0" start="20250120T000000Z" end="20250120T000000Z" work-start="20250120T080000Z" percent-complete="0" priority="0" type="milestone" scheduling="fixed-work">
       <constraint type="must-start-on" time="20250120T000000Z"/>
     </task>
-    <task id="18" name="Soutenance" note="" work="0" start="20250123T000000Z" end="20250123T000000Z" work-start="20250123T080000Z" percent-complete="0" priority="0" type="milestone" scheduling="fixed-work">
+    <task id="54" name="Soutenance" note="" work="0" start="20250123T000000Z" end="20250123T000000Z" work-start="20250123T080000Z" percent-complete="0" priority="0" type="milestone" scheduling="fixed-work">
       <constraint type="must-start-on" time="20250123T000000Z"/>
     </task>
   </tasks>
   <resource-groups/>
   <resources>
-    <resource id="1" name="Etudiant 5" short-name="E5" type="1" units="0" email="" note="" std-rate="0"/>
-    <resource id="2" name="Etudiant 4" short-name="E4" type="1" units="0" email="" note="" std-rate="0"/>
-    <resource id="3" name="Etudiant 3" short-name="E3" type="1" units="0" email="" note="" std-rate="0"/>
-    <resource id="4" name="Etudiant 2" short-name="E2" type="1" units="0" email="" note="" std-rate="0"/>
-    <resource id="5" name="Etudiant 1" short-name="E1" type="1" units="0" email="" note="" std-rate="0"/>
+    <resource id="1" name="Elodie Arock" short-name="Elodie" type="1" units="0" email="" note="" std-rate="0"/>
+    <resource id="2" name="Mathis Sedkaoui" short-name="Mathis" type="1" units="0" email="" note="" std-rate="0"/>
+    <resource id="3" name="Hugo Legrand" short-name="Hugo" type="1" units="0" email="" note="" std-rate="0"/>
+    <resource id="4" name="L&#xE9;onard Havet" short-name="Patate" type="1" units="0" email="" note="" std-rate="0"/>
+    <resource id="5" name="Raphael Euzeby" short-name="RaphE" type="1" units="0" email="" note="le chef du projet" std-rate="0"/>
   </resources>
   <allocations>
+    <allocation task-id="9" resource-id="1" units="100"/>
+    <allocation task-id="6" resource-id="1" units="100"/>
+    <allocation task-id="3" resource-id="1" units="100"/>
+    <allocation task-id="2" resource-id="1" units="100"/>
     <allocation task-id="4" resource-id="1" units="100"/>
+    <allocation task-id="6" resource-id="2" units="100"/>
+    <allocation task-id="8" resource-id="2" units="100"/>
+    <allocation task-id="7" resource-id="2" units="100"/>
+    <allocation task-id="2" resource-id="2" units="100"/>
     <allocation task-id="9" resource-id="2" units="100"/>
     <allocation task-id="4" resource-id="2" units="100"/>
     <allocation task-id="3" resource-id="2" units="100"/>
+    <allocation task-id="6" resource-id="3" units="100"/>
+    <allocation task-id="8" resource-id="3" units="100"/>
+    <allocation task-id="7" resource-id="3" units="100"/>
+    <allocation task-id="2" resource-id="3" units="100"/>
     <allocation task-id="9" resource-id="3" units="100"/>
     <allocation task-id="4" resource-id="3" units="100"/>
     <allocation task-id="3" resource-id="3" units="100"/>
-    <allocation task-id="7" resource-id="4" units="100"/>
+    <allocation task-id="6" resource-id="4" units="100"/>
+    <allocation task-id="3" resource-id="4" units="100"/>
     <allocation task-id="9" resource-id="4" units="100"/>
     <allocation task-id="4" resource-id="4" units="100"/>
     <allocation task-id="2" resource-id="4" units="100"/>
+    <allocation task-id="6" resource-id="5" units="100"/>
+    <allocation task-id="8" resource-id="5" units="100"/>
+    <allocation task-id="7" resource-id="5" units="100"/>
+    <allocation task-id="3" resource-id="5" units="100"/>
     <allocation task-id="9" resource-id="5" units="100"/>
     <allocation task-id="4" resource-id="5" units="100"/>
     <allocation task-id="2" resource-id="5" units="100"/>
