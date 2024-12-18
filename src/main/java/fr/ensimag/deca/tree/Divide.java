@@ -24,34 +24,6 @@ public class Divide extends AbstractOpArith {
 
 
     @Override
-    public Type verifyExpr(DecacCompiler compiler, EnvironmentExp localEnv,
-                           ClassDefinition currentClass) throws ContextualError {
-        /*
-         * Cas spécifique de la division pour ima: on a 2 instructions distinctes
-         * pour la division:
-         *  - DIV entre 2 float
-         *  - QUO entre 2 int.
-         *
-         * Pour l'instant, tant qu'on a pas le cast, on vérifie que les 2 opérandes
-         * ont le même type.
-         *
-         * ToDo: convertir le int en float si les types sont différents
-         */
-        Type leftType = getLeftOperand().verifyExpr(compiler, localEnv, currentClass);
-        Type rightType = getRightOperand().verifyExpr(compiler, localEnv, currentClass);
-
-        if (!leftType.sameType(rightType)) {
-            throw new ContextualError(
-                    "les deux opérandes n'ont pas le même type",
-                    getLocation()
-            );
-        }
-        setType(leftType);
-
-        return getType();
-    }
-
-    @Override
     protected void codeGenInst(DecacCompiler compiler) {
         /* On génère le code pour les opérandes droites et gauches */
         super.codeGenInst(compiler);
