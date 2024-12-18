@@ -146,13 +146,20 @@ inst returns[AbstractInst tree]
 
 if_then_else returns[IfThenElse tree]
 @init {
+    IfThenElse temp;
 }
     : if1=IF OPARENT condition=expr CPARENT OBRACE li_if=list_inst CBRACE {
+        $tree=new IfThenElse($condition.tree,$li_if.tree, new ListInst());
+        temp=$tree;
         }
       (ELSE elsif=IF OPARENT elsif_cond=expr CPARENT OBRACE elsif_li=list_inst CBRACE {
+        IfThenElse nouveauTree=new IfThenElse($elsif_cond.tree,$elsif_li.tree, new ListInst());
+        temp.getElseBranch().add(nouveauTree);
+        temp=nouveauTree;
         }
       )*
       (ELSE OBRACE li_else=list_inst CBRACE {
+            temp.setElseBranch($li_else.tree);
         }
       )?
     ;
