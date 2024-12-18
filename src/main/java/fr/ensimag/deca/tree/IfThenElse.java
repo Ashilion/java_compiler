@@ -7,6 +7,12 @@ import fr.ensimag.deca.context.ContextualError;
 import fr.ensimag.deca.context.EnvironmentExp;
 import fr.ensimag.deca.tools.IndentPrintStream;
 import java.io.PrintStream;
+
+import fr.ensimag.ima.pseudocode.GPRegister;
+import fr.ensimag.ima.pseudocode.Label;
+import fr.ensimag.ima.pseudocode.instructions.BEQ;
+import fr.ensimag.ima.pseudocode.instructions.BRA;
+import fr.ensimag.ima.pseudocode.instructions.CMP;
 import org.apache.commons.lang.Validate;
 
 /**
@@ -55,7 +61,19 @@ public class IfThenElse extends AbstractInst {
 
     @Override
     protected void codeGenInst(DecacCompiler compiler) {
-        throw new UnsupportedOperationException("not yet implemented");
+        Label elseLabel = new Label("END_IF");
+        Label ifLabel = new Label("IF");
+        Label finLabel = new Label("FIN");
+        condition.codeGenInst(compiler);
+        compiler.addInstruction(new CMP(0, GPRegister.R1));
+        compiler.addInstruction(new BEQ(elseLabel));
+        compiler.addInstruction(new BRA(ifLabel));
+        compiler.addLabel(ifLabel);
+        thenBranch.codeGenListInst(compiler);
+        compiler.addInstruction(new BRA(finLabel));
+        compiler.addLabel(elseLabel);
+        elseBranch.codeGenListInst(compiler);
+        compiler.addLabel(finLabel);
     }
 
     @Override
@@ -73,8 +91,11 @@ public class IfThenElse extends AbstractInst {
 
     @Override
     protected void prettyPrintChildren(PrintStream s, String prefix) {
+        System.out.println("If then condition: \n");
         condition.prettyPrint(s, prefix, false);
+        System.out.println("branch if: \n");
         thenBranch.prettyPrint(s, prefix, false);
+        System.out.println("branch else: \n");
         elseBranch.prettyPrint(s, prefix, true);
     }
 }
