@@ -67,7 +67,7 @@ public class Divide extends AbstractOpArith {
         } else {
             compiler.addInstruction(new DIV(new RegisterOffset(0, GPRegister.SP), GPRegister.R1));
         }
-        compiler.addInstruction(new SUBSP(1), "dépilage");
+        compiler.addInstruction(new SUBSP(1));
     }
 
     @Override

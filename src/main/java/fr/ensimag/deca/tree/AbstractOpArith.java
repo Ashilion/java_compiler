@@ -28,11 +28,18 @@ public abstract class AbstractOpArith extends AbstractBinaryExpr {
         Type leftType = getLeftOperand().verifyExpr(compiler, localEnv, currentClass);
         Type rightType = getRightOperand().verifyExpr(compiler, localEnv, currentClass);
 
-        /* On vérifie que les expressions sont correctes */
-        if (!(leftType.isFloat() || leftType.isInt() || rightType.isFloat() || rightType.isInt())) {
+        /* On vérifie que les expressions sont des nombres */
+        if (!(leftType.isFloat() || leftType.isInt())) {
             throw new ContextualError(
                     "L'expression " + getLeftOperand().decompile() + " n'est pas un nombre",
                     getLeftOperand().getLocation()
+            );
+        }
+
+        if (!(rightType.isFloat() || rightType.isInt())) {
+            throw new ContextualError(
+                    "L'expression " + getRightOperand().decompile() + " n'est pas un nombre",
+                    getRightOperand().getLocation()
             );
         }
 
@@ -77,10 +84,7 @@ public abstract class AbstractOpArith extends AbstractBinaryExpr {
          *  4 - On applique l'opération (donc dans la sous-classe fille)
          */
         getRightOperand().codeGenInst(compiler);
-        compiler.addInstruction(
-                new PUSH(GPRegister.R1),
-                "empile le résultat de l'opérande droit"
-        );
+        compiler.addInstruction(new PUSH(GPRegister.R1));
         getLeftOperand().codeGenInst(compiler);
 
         // Chaque classe fille implémentera sa partie spécifique

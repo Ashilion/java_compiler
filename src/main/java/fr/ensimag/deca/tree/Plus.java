@@ -24,7 +24,7 @@ public class Plus extends AbstractOpArith {
 
 
         compiler.addInstruction(new ADD(new RegisterOffset(0, GPRegister.SP), GPRegister.R1));
-        compiler.addInstruction(new SUBSP(1), "dépilage");
+        compiler.addInstruction(new SUBSP(1));
     }
 
     @Override
