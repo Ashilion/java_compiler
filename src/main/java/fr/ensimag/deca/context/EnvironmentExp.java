@@ -2,6 +2,8 @@ package fr.ensimag.deca.context;
 
 import fr.ensimag.deca.tools.SymbolTable.Symbol;
 
+import java.util.HashMap;
+
 /**
  * Dictionary associating identifier's ExpDefinition to their names.
  * 
@@ -20,14 +22,13 @@ import fr.ensimag.deca.tools.SymbolTable.Symbol;
  * @date 01/01/2025
  */
 public class EnvironmentExp {
-    // A FAIRE : implémenter la structure de donnée représentant un
-    // environnement (association nom -> définition, avec possibilité
-    // d'empilement).
 
+    private HashMap<Symbol, ExpDefinition> currentEnvironment;
     EnvironmentExp parentEnvironment;
     
     public EnvironmentExp(EnvironmentExp parentEnvironment) {
         this.parentEnvironment = parentEnvironment;
+        this.currentEnvironment=new HashMap<>();
     }
 
     public static class DoubleDefException extends Exception {
@@ -39,7 +40,12 @@ public class EnvironmentExp {
      * symbol is undefined.
      */
     public ExpDefinition get(Symbol key) {
-        throw new UnsupportedOperationException("not yet implemented");
+        if (currentEnvironment.containsKey(key)) {
+            return currentEnvironment.get(key);
+        }
+        //symbol non trouvé
+        // est ce qu'on doit check dans l'environnement parent aussi??
+        return null;
     }
 
     /**
@@ -58,7 +64,13 @@ public class EnvironmentExp {
      *
      */
     public void declare(Symbol name, ExpDefinition def) throws DoubleDefException {
-        throw new UnsupportedOperationException("not yet implemented");
+        // Vérifie si le symbole existe déjà dans l'environnement courant
+        if (currentEnvironment.containsKey(name)) {
+            throw new DoubleDefException();
+        }
+        // Ajoute le symbole dans l'environnement courant
+        currentEnvironment.put(name, def);
+    }
     }
 
-}
+
