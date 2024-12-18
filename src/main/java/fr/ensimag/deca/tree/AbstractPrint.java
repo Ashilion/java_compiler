@@ -39,7 +39,17 @@ public abstract class AbstractPrint extends AbstractInst {
     protected void verifyInst(DecacCompiler compiler, EnvironmentExp localEnv,
             ClassDefinition currentClass, Type returnType)
             throws ContextualError {
-        throw new UnsupportedOperationException("not yet implemented");
+        for (AbstractExpr a : arguments.getList()) {
+            /* Il faut vérifier le type des expressions affichées */
+            Type typeExpr = a.verifyExpr(compiler, localEnv, currentClass);
+            if (!(typeExpr.isInt() || typeExpr.isFloat() || typeExpr.isString())) {
+                throw new ContextualError(
+                        "Le type n'est pas affichable",
+                        a.getLocation()
+                );
+            }
+        }
+        //throw new UnsupportedOperationException("not yet implemented");
     }
 
     @Override

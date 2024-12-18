@@ -1,0 +1,5 @@
+// Programme incorrect pour les opérations arithmétiques
+{
+    /* Modulo avec un float */
+    println("17 % 3.0 = ", 17 % 3.0);
+}
