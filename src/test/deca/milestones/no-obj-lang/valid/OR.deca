@@ -3,6 +3,8 @@
 //
 // Resultats:
 //    true ou true est true
+//    false ou true est true
+//    true ou false est true
 //
 //
 // Historique:
