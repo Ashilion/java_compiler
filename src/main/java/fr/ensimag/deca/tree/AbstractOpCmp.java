@@ -20,7 +20,11 @@ public abstract class AbstractOpCmp extends AbstractBinaryExpr {
     @Override
     public Type verifyExpr(DecacCompiler compiler, EnvironmentExp localEnv,
             ClassDefinition currentClass) throws ContextualError {
-        throw new UnsupportedOperationException("not yet implemented");
+
+        super.verifyExpr(compiler, localEnv, currentClass);
+        setType(compiler.environmentType.BOOLEAN);
+        return getType();
+
     }
 
 

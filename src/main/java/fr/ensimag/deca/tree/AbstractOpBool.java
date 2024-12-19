@@ -20,7 +20,26 @@ public abstract class AbstractOpBool extends AbstractBinaryExpr {
     @Override
     public Type verifyExpr(DecacCompiler compiler, EnvironmentExp localEnv,
             ClassDefinition currentClass) throws ContextualError {
-        throw new UnsupportedOperationException("not yet implemented");
+        Type leftType = getLeftOperand().verifyExpr(compiler, localEnv, currentClass);
+        Type rightType = getRightOperand().verifyExpr(compiler, localEnv, currentClass);
+
+        /* On vérifie que les expressions sont des nombres */
+        if (!leftType.isBoolean()) {
+            throw new ContextualError(
+                    "L'expression " + getLeftOperand().decompile() + " n'est pas un boolean",
+                    getLeftOperand().getLocation()
+            );
+        }
+
+        if (!rightType.isBoolean()) {
+            throw new ContextualError(
+                    "L'expression " + getRightOperand().decompile() + " n'est pas un boolean",
+                    getRightOperand().getLocation()
+            );
+        }
+
+        setType(compiler.environmentType.BOOLEAN);
+        return compiler.environmentType.BOOLEAN;
     }
 
 }
