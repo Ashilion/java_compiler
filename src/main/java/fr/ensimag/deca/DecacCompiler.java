@@ -199,8 +199,8 @@ public class DecacCompiler {
         assert(prog.checkAllLocations());
 
 
-//        prog.verifyProgram(this);
-//        assert(prog.checkAllDecorations());
+        prog.verifyProgram(this);
+        assert(prog.checkAllDecorations());
 
         addComment("start main program");
         prog.codeGenProgram(this);
