@@ -40,15 +40,18 @@ public class EnvironmentExp {
      * symbol is undefined.
      */
     public ExpDefinition get(Symbol key) {
-        if (currentEnvironment.containsKey(key)) {
-            return currentEnvironment.get(key);
-        }
-        if (parentEnvironment==null)
-        {
-            return(null);
-        }
-        return parentEnvironment.get(key);
+        ExpDefinition res = currentEnvironment.get(key);
+        if (res != null) return res;
 
+        /* Sinon on cherche dans l'environnement parent */
+        if (parentEnvironment != null) return parentEnvironment.get(key);
+
+        /* Sinon on a rien trouvé */
+        return null;
+    }
+
+    public ExpDefinition getInCurrentEnvironment(Symbol key) {
+        return currentEnvironment.get(key);
     }
 
     /**
