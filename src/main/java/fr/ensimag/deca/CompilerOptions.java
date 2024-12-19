@@ -1,7 +1,6 @@
 package fr.ensimag.deca;
 
 import java.io.File;
-import java.io.PrintStream;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -18,9 +17,11 @@ import org.apache.commons.cli.*;
  */
 public class CompilerOptions {
     public static final int QUIET = 0;
-    public static final int INFO  = 1;
+    public static final int INFO = 1;
     public static final int DEBUG = 2;
     public static final int TRACE = 3;
+    private Options optionsInternes;
+
     public int getDebug() {
         return debug;
     }
@@ -32,84 +33,135 @@ public class CompilerOptions {
     public boolean getPrintBanner() {
         return printBanner;
     }
-    
+
+    public boolean getNocheck() {
+        return nocheck;
+    }
+
+    public int getRegisters() {
+        return registers;
+    }
+
+    public boolean getParse() {
+        return parse;
+    }
+    public boolean getVerification() {
+        return verification;
+    }
+
+    public boolean getWarnings() {
+        return warnings;
+    }
+
     public List<File> getSourceFiles() {
         return Collections.unmodifiableList(sourceFiles);
     }
 
+    private boolean printBanner = false;
+    private boolean parse = false;
+    private boolean  verification = false;
+    private boolean nocheck = false;
+    private int registers =4;
     private int debug = 0;
     private boolean parallel = false;
-    private boolean printBanner = false;
-    private List<File> sourceFiles = new ArrayList<File>();
+    private boolean warnings = false;
+    private List<File> sourceFiles = new ArrayList<>();
 
-    
     public void parseArgs(String[] args) throws CLIException {
-        // A FAIRE : parcourir args pour positionner les options correctement.
         Logger logger = Logger.getRootLogger();
 
-        /* Parsing des arguments */
-        // https://reintech.io/blog/java-command-line-applications-parsing-processing-arguments
+        /* Définition des options */
         Options options = new Options();
+        this.optionsInternes= options;
         options.addOption("b", "banner", false, "Bannière indiquant l'équipe");
-        options.addOption("p", "parse", false, "Arrête decac après l'étape de" +
-                " construction de l'arbre et affiche la décompilation de ce dernier");
-        options.addOption("v", "verification", false, "Arrête decac après l'étape" +
-                "de validation");
+        // Options exclusives -p et -v
+        OptionGroup exclusiveGroup = new OptionGroup();
+        exclusiveGroup.addOption(new Option("p", "parse", false, "Arrête decac après l'étape de construction de l'arbre et affiche la décompilation de ce dernier"));
+        exclusiveGroup.addOption(new Option("v", "verification", false, "Arrête decac après l'étape de validation"));
+        exclusiveGroup.setRequired(false); // Ni -p ni -v ne sont obligatoires
+        options.addOptionGroup(exclusiveGroup);
         options.addOption("n", "no-check", false, "Supprime les tests à l'exécution");
-        options.addOption("r", "registers", true, "Limite les registres banalisés" +
-                " disponibles");
+        options.addOption("r", "registers", true, "Limite les registres banalisés disponibles");
         options.addOption("d", "debug", false, "Active les traces de debug. Cumulable");
         options.addOption("P", "parallel", false, "Lance la compilation en parallèle");
-        // ToDo: options exclusives (-p et -v) -> Utiliser GroupOption
+        options.addOption("w", "warnings", false, "Permet d'afficher les warnings de la compilation");
+
 
         CommandLineParser parser = new DefaultParser();
         try {
             CommandLine cmd = parser.parse(options, args);
-            printBanner = cmd.hasOption("b");
+
+            /* Vérification pour -b */
+            if (cmd.hasOption("b")) {
+                if (cmd.getOptions().length > 1 || !cmd.getArgList().isEmpty()) {
+                    throw new CLIException("L'option -b (ou --banner) doit être utilisée seule, sans autre option ni fichier.");
+                }
+                printBanner = true;
+                return; // Rien d'autre à traiter si -b est activé
+            }
+
+            // Vérification des autres options
+            parse = cmd.hasOption("p");
+            verification = cmd.hasOption("v");
+            nocheck = cmd.hasOption("n");
+//            registers = Integer.parseInt(cmd.getOptionValue("registers")); // verifier que ça appartient à 4-16
             parallel = cmd.hasOption("P");
 
-            /* Liste des fichiers à compiler (= args qui ne sont pas derrière une option) */
+            // Options cumulables pour -d (gestion personnalisée)
+            for (String arg : args) {
+                if (arg.matches("-d+")) debug += arg.length() - 1; // -1 pour le '-'
+            }
+
+            // Récupération des fichiers source
             for (String arg : cmd.getArgList()) {
                 sourceFiles.add(new File(arg));
             }
 
-            /* Pas trouvé comment faire avec la lib */
-            for (String arg : args) {
-                if (arg.matches("-d+")) debug += arg.length() - 1;  // -1 pour le '-'
+            // Validation des options
+            if (sourceFiles.isEmpty() && !printBanner) {
+                throw new CLIException("Aucun fichier source fourni ou utilisez -b pour afficher la bannière");
             }
 
         } catch (ParseException e) {
-            String use = "decac [[-p | -v] [-n] [-r X] [-d]* [-P] [-w] <fichier deca>...] | [-b]";
-            new HelpFormatter().printHelp(use, options);
-            System.exit(1);
+            displayUsage(options);
+            throw new CLIException("Erreur de parsing des options : " + e.getMessage());
         }
 
-        // map command-line debug option to log4j's level.
+        // Mapping du niveau de debug vers Log4j
         switch (getDebug()) {
-        case QUIET: break; // keep default
-        case INFO:
-            logger.setLevel(Level.INFO); break;
-        case DEBUG:
-            logger.setLevel(Level.DEBUG); break;
-        case TRACE:
-            logger.setLevel(Level.TRACE); break;
-        default:
-            logger.setLevel(Level.ALL); break;
+            case QUIET:
+                break; // Niveau par défaut
+            case INFO:
+                logger.setLevel(Level.INFO);
+                break;
+            case DEBUG:
+                logger.setLevel(Level.DEBUG);
+                break;
+            case TRACE:
+                logger.setLevel(Level.TRACE);
+                break;
+            default:
+                logger.setLevel(Level.ALL);
+                break;
         }
         logger.info("Application-wide trace level set to " + logger.getLevel());
 
+        // Vérification des assertions
         boolean assertsEnabled = false;
-        assert assertsEnabled = true; // Intentional side effect!!!
+        assert assertsEnabled = true; // Effet de bord intentionnel
         if (assertsEnabled) {
             logger.info("Java assertions enabled");
         } else {
             logger.info("Java assertions disabled");
         }
-
-        //throw new UnsupportedOperationException("not yet implemented");
     }
 
+    protected void displayUsage(Options options) {
+        String use = "decac [[-p | -v] [-n] [-r X] [-d]* [-P] [-w] <fichier deca>...] | [-b]";
+        new HelpFormatter().printHelp(use, options);
+    }
     protected void displayUsage() {
-        throw new UnsupportedOperationException("not yet implemented");
+        String use = "decac [[-p | -v] [-n] [-r X] [-d]* [-P] [-w] <fichier deca>...] | [-b]";
+        new HelpFormatter().printHelp(use, this.optionsInternes);
     }
 }
