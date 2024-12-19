@@ -1,0 +1,24 @@
+// Description:
+//    test pour verifier que le OR fonctionne bien
+//
+// Resultats:
+//    true ou true est true
+//
+//
+// Historique:
+//    cree le 01/01/2025
+
+{
+   if (true && true) {
+      println("true et true est true");
+   }
+   if (false && true){
+      println("false et true est false donc pas affiché");
+   }
+   if (true && false){
+         println(" true et false est false donc pas affiché");
+   }
+   if (false && false){
+        println("false et false est false donc pas affiché");
+   }
+}
