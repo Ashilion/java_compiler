@@ -205,6 +205,9 @@ public class DecacCompiler {
 
 
         prog.verifyProgram(this);
+        if(this.compilerOptions.getVerification()){
+            return false;
+        }
         assert(prog.checkAllDecorations());
 
         addComment("start main program");
