@@ -4,7 +4,6 @@ import java.io.File;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
-
 import org.apache.log4j.Level;
 import org.apache.log4j.Logger;
 import org.apache.commons.cli.*;
@@ -104,7 +103,17 @@ public class CompilerOptions {
             parse = cmd.hasOption("p");
             verification = cmd.hasOption("v");
             nocheck = cmd.hasOption("n");
-//            registers = Integer.parseInt(cmd.getOptionValue("registers")); // verifier que ça appartient à 4-16
+            try {
+                Integer temp = Integer.parseInt(cmd.getOptionValue("registers")); // verifier que ça appartient à 4-16
+                if(temp>16 || temp<4){throw new NumberFormatException();}
+                registers = temp;
+                logger.info("le nombre de registre est fixé à "+registers);
+            }
+            catch (NumberFormatException e) {
+                registers = 4;
+                logger.info("le nombre de registre est fixé à 4");
+
+            }
             parallel = cmd.hasOption("P");
 
             // Options cumulables pour -d (gestion personnalisée)
