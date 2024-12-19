@@ -87,12 +87,19 @@ list_decl_var[ListDeclVar l, AbstractIdentifier t]
 
 decl_var[AbstractIdentifier t] returns[AbstractDeclVar tree]
 @init   {
+            // Par défaut, pas d'initialisation
+            AbstractInitialization initVar = new NoInitialization();
         }
     : i=ident {
         }
       (EQUALS e=expr {
+            // Si il y a une initialisation, on met à jour
+            initVar = new Initialization($e.tree);
+            initVar.setLocation($e.tree.getLocation());
         }
       )? {
+            $tree = new DeclVar($t, $i.tree, initVar);
+            $tree.setLocation($i.tree.getLocation());
         }
     ;
 
@@ -405,6 +412,8 @@ primary_expr returns[AbstractExpr tree]
 type returns[AbstractIdentifier tree]
     : ident {
             assert($ident.tree != null);
+            $tree = $ident.tree;
+            $tree.setDefinition(getDecacCompiler().environmentType.defOfType($ident.tree.getName()));
         }
     ;
 
@@ -428,7 +437,7 @@ literal returns[AbstractExpr tree]
             }
         }
     | STRING {
-            $tree = new StringLiteral($STRING.text);
+            $tree = new StringLiteral($STRING.text.replace("\\\"", "\"\"").substring(1, $STRING.text.length() - 1));
             setLocation($tree, $STRING);
         }
     | TRUE {
@@ -447,6 +456,8 @@ literal returns[AbstractExpr tree]
 
 ident returns[AbstractIdentifier tree]
     : IDENT {
+            $tree = new Identifier(getDecacCompiler().createSymbol($IDENT.text));
+            setLocation($tree, $IDENT);
         }
     ;
 
