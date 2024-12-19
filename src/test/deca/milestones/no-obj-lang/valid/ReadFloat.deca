@@ -1,0 +1,12 @@
+// Description:
+//    affichage après un ReadFloat
+//
+// Resultats:
+//    erreur
+//
+// Historique:
+//    cree le 19/12/2024
+
+{
+   println("100 / nb_que_vous_voulez = ", 100/readFloat());
+}
