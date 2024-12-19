@@ -30,7 +30,6 @@ public class ListInst extends TreeList<AbstractInst> {
         for (AbstractInst i : getList()) {
             i.verifyInst(compiler, localEnv, currentClass, returnType);
         }
-        //throw new UnsupportedOperationException("not yet implemented");
     }
 
     public void codeGenListInst(DecacCompiler compiler) {

@@ -49,7 +49,6 @@ public abstract class AbstractPrint extends AbstractInst {
                 );
             }
         }
-        //throw new UnsupportedOperationException("not yet implemented");
     }
 
     @Override
@@ -65,7 +64,9 @@ public abstract class AbstractPrint extends AbstractInst {
 
     @Override
     public void decompile(IndentPrintStream s) {
-        throw new UnsupportedOperationException("not yet implemented");
+        s.print("ABSTRACTPrint(");
+        getArguments().decompile(s);
+        s.print(");");
     }
 
     @Override

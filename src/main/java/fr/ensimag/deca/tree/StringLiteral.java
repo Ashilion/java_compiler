@@ -45,7 +45,6 @@ public class StringLiteral extends AbstractStringLiteral {
         /* Rien à faire */
         this.setType(compiler.environmentType.STRING);
         return compiler.environmentType.STRING;
-        //throw new UnsupportedOperationException("not yet implemented");
     }
 
     @Override
@@ -55,7 +54,9 @@ public class StringLiteral extends AbstractStringLiteral {
 
     @Override
     public void decompile(IndentPrintStream s) {
+        s.print('"');
         s.print(value);
+        s.print('"');
     }
 
     @Override

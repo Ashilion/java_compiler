@@ -1,5 +1,7 @@
 package fr.ensimag.deca.tree;
 
+import fr.ensimag.deca.tools.IndentPrintStream;
+
 /**
  * @author gl52
  * @date 01/01/2025
@@ -11,6 +13,13 @@ public class Print extends AbstractPrint {
      */
     public Print(boolean printHex, ListExpr arguments) {
         super(printHex, arguments);
+    }
+
+    @Override
+    public void decompile(IndentPrintStream s) {
+        s.println("print(");
+        getArguments().decompile(s);
+        s.println(")");
     }
 
     @Override
