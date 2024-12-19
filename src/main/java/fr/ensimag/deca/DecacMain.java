@@ -26,7 +26,16 @@ public class DecacMain {
             System.exit(1);
         }
         if (options.getPrintBanner()) {
-            throw new UnsupportedOperationException("decac -b not yet implemented");
+            System.out.println("------------------------------------------------------");
+            System.out.println("|            GROUPE DE TD 10 - GROUPE 52             |");
+            System.out.println("|Compose de :                                        |");
+            System.out.println("|          EUZEBY Raphael (Chef de Projet)           |");
+            System.out.println("|        AROCK Elodie (Responsable des suivis)       |");
+            System.out.println("|      HAVET Leonard (Responsable des reunions)      |");
+            System.out.println("|         LEGRAND Hugo (Responsable Qualite)         |");
+            System.out.println("|       SEDKAOUI Mathis (Responsable Technique)      |");
+            System.out.println("------------------------------------------------------");
+            System.exit(0);
         }
         if (options.getSourceFiles().isEmpty()) {
             throw new UnsupportedOperationException("decac without argument not yet implemented");
