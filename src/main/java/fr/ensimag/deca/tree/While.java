@@ -53,8 +53,8 @@ public class While extends AbstractInst {
     @Override
     protected void codeGenInst(DecacCompiler compiler) {
         Location pos = getLocation();
-        Label condLabel = new Label("CONDITION");
-        Label finWhileLabel = new Label("FIN_WHILE");
+        Label condLabel = new Label("CONDITION"+pos.toStringEscape());
+        Label finWhileLabel = new Label("FIN_WHILE"+pos.toStringEscape());
         compiler.addLabel(condLabel);
         condition.codeGenInst(compiler);
         compiler.addInstruction(new CMP(0, GPRegister.R1));
