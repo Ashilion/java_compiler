@@ -31,6 +31,19 @@ public class Location implements Serializable {
         }
     }
 
+    /*
+     * Permet d'afficher simplement nom_du_fichier_LIGNE_COL
+     */
+    public String toStringEscape() {
+        if (this == BUILTIN) {
+            return "builtin";
+        }
+        else{
+            return getFilename().substring(getFilename().lastIndexOf('/') + 1)+"_"+line+"_"+positionInLine;
+        }
+    }
+
+
     public int getLine() {
         return line;
     }
