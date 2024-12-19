@@ -30,9 +30,10 @@ public class Or extends AbstractOpBool {
     @Override
     protected void codeGenInst(DecacCompiler compiler) {
         /* On génère le code pour les opérandes droites et gauches */
-        Label returnFalse = new Label("RETURN_FALSE");
-        Label firstFalse = new Label("FIRST_FALSE");
-        Label finOR = new Label("FIN_OR");
+        Location pos = this.getLocation();
+        Label returnFalse = new Label("RETURN_FALSE"+pos.toStringEscape());
+        Label firstFalse = new Label("FIRST_FALSE"+pos.toStringEscape());
+        Label finOR = new Label("FIN_OR"+pos.toStringEscape());
         BooleanLiteral trueLiteral = new BooleanLiteral(true);
         BooleanLiteral falseLiteral = new BooleanLiteral(false);
 
