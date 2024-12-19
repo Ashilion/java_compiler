@@ -43,9 +43,12 @@ public class EnvironmentExp {
         if (currentEnvironment.containsKey(key)) {
             return currentEnvironment.get(key);
         }
-        //symbol non trouvé
-        // est ce qu'on doit check dans l'environnement parent aussi??
-        return null;
+        if (parentEnvironment==null)
+        {
+            return(null);
+        }
+        return parentEnvironment.get(key);
+
     }
 
     /**
