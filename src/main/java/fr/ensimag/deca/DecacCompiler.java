@@ -192,6 +192,10 @@ public class DecacCompiler {
             PrintStream out, PrintStream err)
             throws DecacFatalError, LocationException {
         AbstractProgram prog = doLexingAndParsing(sourceName, err);
+        if(this.compilerOptions.getParse()){
+            prog.decompile(System.out);
+            return false;
+        }
 
         if (prog == null) {
             LOG.info("Parsing failed");
