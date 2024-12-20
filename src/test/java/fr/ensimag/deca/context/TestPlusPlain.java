@@ -11,7 +11,6 @@ import static org.mockito.Mockito.*;
 /**
  * Test for the Plus node using mockito, without using advanced features.
  * @see TestPlusAdvanced for more advanced examples.
- * @see TestPlusWithoutMock too see what would need to be written if the test
  * was done without using Mockito.
  *
  * @author Ensimag
@@ -26,8 +25,10 @@ public class TestPlusPlain {
         DecacCompiler compiler = new DecacCompiler(null, null);
         AbstractExpr left = Mockito.mock(AbstractExpr.class);
         when(left.verifyExpr(compiler, null, null)).thenReturn(INT);
+        when(left.getType()).thenReturn(INT);
         AbstractExpr right = Mockito.mock(AbstractExpr.class);
         when(right.verifyExpr(compiler, null, null)).thenReturn(INT);
+        when(right.getType()).thenReturn(INT);
         Plus t = new Plus(left, right);
         // check the result
         assertTrue(t.verifyExpr(compiler, null, null).isInt());
