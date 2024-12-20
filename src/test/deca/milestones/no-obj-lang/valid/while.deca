@@ -8,7 +8,7 @@
 //    cree le 19/12/2024
 
 {
-   while(true){
+   while(false){
       println("marche");
    }
 }

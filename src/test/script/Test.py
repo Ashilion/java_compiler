@@ -55,14 +55,29 @@ for deca_file in valid_dir.glob("*.deca"):
             print(f"{Fore.RED}Execution failed for {ass_file.name}:")
             print(f"{Fore.YELLOW}{ima_process.stderr}")
             failed_tests += 1
+
+            # Supprimer le .ass généré
+            ass_file.unlink()
             continue
+
+
 
         # Lire le fichier output
         expected_file = output_dir / deca_file.with_suffix(".output").name
         if not expected_file.is_file():
-            print(f"{Fore.RED}Expected output file not found for {deca_file.name}.")
-            skipped_tests += 1
+            # Compare output to "ok" if no expected file exists
+            if actual_output.strip() == "ok":
+                print(f"{Fore.GREEN}Test passed for {deca_file.name}. Output matches 'ok'.")
+                passed_tests += 1
+            else:
+                print(f"{Fore.RED}Test failed for {deca_file.name}.")
+                print(f"{Fore.CYAN}Expected: 'ok'")
+                print(f"{Fore.YELLOW}Actual: {actual_output}")
+                failed_tests += 1
+            # Supprimer le .ass généré
+            ass_file.unlink()
             continue
+
 
         with expected_file.open("r", encoding="utf-8") as f:
             expected_output = f.read().strip()
@@ -79,6 +94,8 @@ for deca_file in valid_dir.glob("*.deca"):
             print(f"{Fore.YELLOW}{actual_output}")
             failed_tests += 1
 
+        # Supprimer le .ass généré
+        ass_file.unlink()
 
     except Exception as e:
         print(f"Error during testing for {deca_file}: {e}")
