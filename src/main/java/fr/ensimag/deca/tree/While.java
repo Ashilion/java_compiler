@@ -44,7 +44,7 @@ public class While extends AbstractInst {
             ClassDefinition currentClass, Type returnType)
             throws ContextualError {
         Type type  = condition.verifyExpr(compiler, localEnv, currentClass);
-        if(type != compiler.environmentType.BOOLEAN){
+        if(!type.isBoolean()){
             throw new ContextualError("L’expression évaluée dans la condition du while doit-être de type booléen", getLocation());
         }
         body.verifyListInst(compiler, localEnv, currentClass, returnType);
