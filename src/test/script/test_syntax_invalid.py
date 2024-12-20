@@ -8,7 +8,7 @@ from colorama import Fore, Style, init
 init(autoreset=True)
 
 
-invalid_dir = Path("src/test/deca/syntax/invalid")  # Change this path if necessary
+invalid_dir = Path("src/test/deca/syntax/invalid")
 
 
 expected_errors_count = 0
@@ -23,7 +23,7 @@ if not invalid_dir.is_dir():
 # parcourir tous les fichiers .deca
 for deca_file in invalid_dir.glob("*.deca"):
     try:
-        # Execute the command
+        # Executer la commande
         result = subprocess.run(
             ["src/test/script/launchers/test_synt", str(deca_file)],
             stdout=subprocess.PIPE,
@@ -31,7 +31,7 @@ for deca_file in invalid_dir.glob("*.deca"):
             text=True
         )
 
-        # Check for expected errors
+        # Test du résultat de la commande
         if result.returncode != 0 or "Exception" in result.stderr:
             print(f"{Fore.GREEN}Expected error detected for {deca_file.name}.")
             expected_errors_count += 1
@@ -43,7 +43,7 @@ for deca_file in invalid_dir.glob("*.deca"):
         print(f"{Fore.RED}Unexpected error while testing {deca_file.name}: {e}")
         skipped_tests += 1
 
-# Display summary
+# Afficher résumé
 print("\n" + "="*80)
 print(f"{Fore.GREEN}Tests with expected errors: {expected_errors_count}")
 print(f"{Fore.RED}Unexpected successes: {unexpected_success_count}")

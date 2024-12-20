@@ -8,7 +8,7 @@ from colorama import Fore, Style, init
 init(autoreset=True)
 
 # Paths du repertoire contenant les fichiers .deca
-deca_dir = Path("src/test/deca/syntax/valid")  # Change this path if necessary
+deca_dir = Path("src/test/deca/syntax/valid")
 
 # Variables pour le résumé
 success_count = 0
