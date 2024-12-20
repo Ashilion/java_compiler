@@ -35,7 +35,21 @@ public class Initialization extends AbstractInitialization {
     protected void verifyInitialization(DecacCompiler compiler, Type t,
             EnvironmentExp localEnv, ClassDefinition currentClass)
             throws ContextualError {
-        throw new UnsupportedOperationException("not yet implemented");
+        /* On vérifie que l'expression est du bon type */
+        Type exprType = expression.verifyExpr(compiler, localEnv, currentClass);
+        if (t.sameType(exprType)) return;
+
+        /* Si ça n'est pas le cas, on lève une erreur */
+        throw new ContextualError(
+                "L'initialisation n'a pas le même type que la variable",
+                getLocation()
+        );
+    }
+
+    @Override
+    public boolean codeGenInitialization(DecacCompiler compiler) {
+        expression.codeGenInst(compiler);
+        return true;
     }
 
 

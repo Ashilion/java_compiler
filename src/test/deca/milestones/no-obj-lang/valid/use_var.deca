@@ -1,0 +1,6 @@
+{
+    int x = 3;    // cf. déclaration des variables
+    float y = x / 2.0;
+
+    println("y = ", y);
+}

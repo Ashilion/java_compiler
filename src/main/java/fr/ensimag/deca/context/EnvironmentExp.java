@@ -22,6 +22,13 @@ import java.util.HashMap;
  * @date 01/01/2025
  */
 public class EnvironmentExp {
+    /*
+     * Ajouté.
+     * Utilisé pour calculer l'adresse des variables locales dans la pile (décalage par
+     * rapport à la local-base du bloc).
+     * Sera MAJ par la méthode `getVarOffset()`
+     */
+    private int nbVariables = 0;
 
     private HashMap<Symbol, ExpDefinition> currentEnvironment;
     EnvironmentExp parentEnvironment;
@@ -50,9 +57,6 @@ public class EnvironmentExp {
         return null;
     }
 
-    public ExpDefinition getInCurrentEnvironment(Symbol key) {
-        return currentEnvironment.get(key);
-    }
 
     /**
      * Add the definition def associated to the symbol name in the environment.
@@ -77,6 +81,15 @@ public class EnvironmentExp {
         // Ajoute le symbole dans l'environnement courant
         currentEnvironment.put(name, def);
     }
+
+    /**
+     * Retourne le nombre de variables courant.
+     * Incrémente également ce compteur.
+     * @return
+     */
+    public int getVarOffset() {
+        return ++nbVariables;
     }
+}
 
 
