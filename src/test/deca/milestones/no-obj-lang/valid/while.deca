@@ -1,0 +1,14 @@
+// Description:
+//    boucle while
+//
+// Resultats:
+//    marche * infini
+//
+// Historique:
+//    cree le 19/12/2024
+
+{
+   while(false){
+      println("marche");
+   }
+}

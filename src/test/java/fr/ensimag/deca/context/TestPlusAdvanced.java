@@ -41,6 +41,10 @@ public class TestPlusAdvanced {
         when(intexpr2.verifyExpr(compiler, null, null)).thenReturn(INT);
         when(floatexpr1.verifyExpr(compiler, null, null)).thenReturn(FLOAT);
         when(floatexpr2.verifyExpr(compiler, null, null)).thenReturn(FLOAT);
+        when(intexpr1.getType()).thenReturn(INT);
+        when(intexpr2.getType()).thenReturn(INT);
+        when(floatexpr1.getType()).thenReturn(FLOAT);
+        when(floatexpr2.getType()).thenReturn(FLOAT);
     }
 
     @Test
