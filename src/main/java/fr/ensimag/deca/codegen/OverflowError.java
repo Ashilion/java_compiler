@@ -13,6 +13,6 @@ public class OverflowError extends AbstractError {
 
     @Override
     protected String getErrorMessage() {
-        return "Error : Number overflow error";
+        return "Number overflow error";
     }
 }

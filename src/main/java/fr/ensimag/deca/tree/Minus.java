@@ -2,8 +2,10 @@ package fr.ensimag.deca.tree;
 
 
 import fr.ensimag.deca.DecacCompiler;
+import fr.ensimag.deca.codegen.OverflowError;
 import fr.ensimag.ima.pseudocode.GPRegister;
 import fr.ensimag.ima.pseudocode.RegisterOffset;
+import fr.ensimag.ima.pseudocode.instructions.BOV;
 import fr.ensimag.ima.pseudocode.instructions.SUB;
 import fr.ensimag.ima.pseudocode.instructions.SUBSP;
 
@@ -23,6 +25,7 @@ public class Minus extends AbstractOpArith {
         super.codeGenInst(compiler);
 
         compiler.addInstruction(new SUB(new RegisterOffset(0, GPRegister.SP), GPRegister.R1));
+        compiler.addInstruction(new BOV(OverflowError.getInstance().getLabel()));
         compiler.addInstruction(new SUBSP(1));
     }
 

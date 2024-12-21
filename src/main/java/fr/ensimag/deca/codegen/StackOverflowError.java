@@ -13,6 +13,6 @@ public class StackOverflowError extends AbstractError {
 
     @Override
     protected String getErrorMessage() {
-        return "Error : Stack overflow error";
+        return "Stack overflow error";
     }
 }

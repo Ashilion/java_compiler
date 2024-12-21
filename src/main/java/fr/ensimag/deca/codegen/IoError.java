@@ -13,6 +13,6 @@ public class IoError extends AbstractError {
 
     @Override
     protected String getErrorMessage() {
-        return "Error : Input/Output error";
+        return "Input/Output error";
     }
 }

@@ -13,6 +13,6 @@ public class DivisionByZeroError extends AbstractError {
 
     @Override
     protected String getErrorMessage() {
-        return "Error : Division by zero";
+        return "Division by zero";
     }
 }
