@@ -27,6 +27,8 @@
     "div_int_int.deca": "success",
     "times_float_int.deca": "success",
     "and_bool_bool.deca": "success",
+    "declaration_utilisation_variable.deca": "error",
+    "declaration_utilsation_2variables.deca": "error",
     "le_float_int.deca": "success",
     "lt_int_float.deca": "success",
     "times_float_float.deca": "success",
