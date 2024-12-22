@@ -1,0 +1,6 @@
+{
+    int x, y;
+
+    // Ne doit pas compiler car z pas déclaré
+    println(z);
+}

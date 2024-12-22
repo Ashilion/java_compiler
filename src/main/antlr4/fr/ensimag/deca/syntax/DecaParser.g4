@@ -116,6 +116,7 @@ list_inst returns[ListInst tree]
 inst returns[AbstractInst tree]
     : e1=expr SEMI {
             assert($e1.tree != null);
+            $tree = $e1.tree;
         }
     | SEMI {
         }
@@ -200,15 +201,19 @@ expr returns[AbstractExpr tree]
 assign_expr returns[AbstractExpr tree]
     : e=or_expr (
         /* condition: expression e must be a "LVALUE" */ {
-            if (! ($e.tree instanceof AbstractLValue)) {
+            if (!($e.tree instanceof AbstractLValue)) {
                 throw new InvalidLValue(this, $ctx);
             }
 
             $tree = $e.tree;
+            $tree.prettyPrint();
         }
         EQUALS e2=assign_expr {
             assert($e.tree != null);
             assert($e2.tree != null);
+
+            $tree = new Assign((AbstractLValue) $e.tree, $e2.tree);
+            setLocation($tree, $EQUALS);
         }
       | /* epsilon */ {
             assert($e.tree != null);

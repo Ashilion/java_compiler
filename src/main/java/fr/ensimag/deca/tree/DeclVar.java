@@ -74,13 +74,7 @@ public class DeclVar extends AbstractDeclVar {
         compiler.addInstruction(new ADDSP(1));
 
         if (initialization.codeGenInitialization(compiler)) {
-            /*
-             * Pour connaître la bonne adresse :
-             * On utilise l'offset que l'on a calculé lors de l'étape B.
-             * Il représente le décalage par rapport à la local-base du bloc courant.
-             */
-            int offset = varName.getVariableDefinition().getOffset();
-            compiler.addInstruction(new STORE(Register.R1, new RegisterOffset(offset, Register.LB)));
+            compiler.addInstruction(new STORE(Register.R1, varName.getAdress()));
         }
     }
 

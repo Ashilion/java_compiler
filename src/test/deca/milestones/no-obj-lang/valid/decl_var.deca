@@ -1,7 +1,6 @@
-// Programme de test pour les déclarations de variables
+// Test des déclarations de variables
 {
     int x;
-    float y, z;
-
+    int y, z;
     int a = 3;
 }

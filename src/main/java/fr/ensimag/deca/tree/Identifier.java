@@ -15,6 +15,7 @@ import fr.ensimag.deca.tools.IndentPrintStream;
 import fr.ensimag.deca.tools.SymbolTable.Symbol;
 import java.io.PrintStream;
 
+import fr.ensimag.ima.pseudocode.DAddr;
 import fr.ensimag.ima.pseudocode.Register;
 import fr.ensimag.ima.pseudocode.RegisterOffset;
 import fr.ensimag.ima.pseudocode.instructions.LOAD;
@@ -240,6 +241,20 @@ public class Identifier extends AbstractIdentifier {
             int offset = getVariableDefinition().getOffset();
             compiler.addInstruction(new LOAD(new RegisterOffset(offset, Register.LB), Register.R1));
         }
+    }
+
+    @Override
+    public DAddr getAdress() {
+        if (definition.isVariable()) {
+            /*
+             * Pour connaître la bonne adresse :
+             * On utilise l'offset que l'on a calculé lors de l'étape B.
+             * Il représente le décalage par rapport à la local-base du bloc courant.
+             */
+            VariableDefinition varDef = getVariableDefinition();
+            return new RegisterOffset(varDef.getOffset(), Register.LB);
+        }
+        throw new DecacInternalError("getAdress() pour " + definition.getNature() + " pas implémenté");
     }
     
     
