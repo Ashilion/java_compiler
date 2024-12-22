@@ -1,0 +1,6 @@
+// Test des déclarations de variables
+{
+    int x;
+    int y, z;
+    int a = 3;
+}

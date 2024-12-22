@@ -1,0 +1,21 @@
+{
+    "print_float.deca": "success",
+    "div_int_float.deca": "success",
+    "minus_float_int.deca": "success",
+    "print_string.deca": "success",
+    "minus_int_float.deca": "success",
+    "minus_float_float.deca": "success",
+    "plus_int_float.deca": "success",
+    "plus_float_int.deca": "success",
+    "div_int_int.deca": "success",
+    "times_float_int.deca": "success",
+    "times_float_float.deca": "success",
+    "times_int_int.deca": "success",
+    "print_int.deca": "success",
+    "plus_float_float.deca": "success",
+    "div_float_int.deca": "success",
+    "minus_int_int.deca": "success",
+    "div_float_float.deca": "success",
+    "times_int_float.deca": "success",
+    "plus_int_int.deca": "success"
+}

@@ -25,7 +25,12 @@ public class SymbolTable {
      * this Symbol. Otherwise, create a new Symbol and add it to the table.
      */
     public Symbol create(String name) {
-        throw new UnsupportedOperationException("Symbol creation");
+        if (this.map.containsKey(name)){
+            return this.map.get(name);
+        }
+        Symbol newSymb= new Symbol(name);
+        this.map.put(name,newSymb);
+        return newSymb;
     }
 
     public static class Symbol {

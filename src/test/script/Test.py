@@ -5,6 +5,8 @@ import subprocess
 from pathlib import Path
 from colorama import Fore, Style, init
 
+init(autoreset=True)
+
 valid_dir = Path("src/test/deca/milestones/no-obj-lang/valid")
 output_dir = Path("src/test/deca/milestones/no-obj-lang/output")
 
