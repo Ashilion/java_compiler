@@ -2,12 +2,14 @@ package fr.ensimag.deca.tree;
 
 
 import fr.ensimag.deca.DecacCompiler;
+import fr.ensimag.deca.codegen.DivisionByZeroError;
 import fr.ensimag.deca.context.ClassDefinition;
 import fr.ensimag.deca.context.ContextualError;
 import fr.ensimag.deca.context.EnvironmentExp;
 import fr.ensimag.deca.context.Type;
 import fr.ensimag.ima.pseudocode.GPRegister;
 import fr.ensimag.ima.pseudocode.RegisterOffset;
+import fr.ensimag.ima.pseudocode.instructions.BOV;
 import fr.ensimag.ima.pseudocode.instructions.DIV;
 import fr.ensimag.ima.pseudocode.instructions.QUO;
 import fr.ensimag.ima.pseudocode.instructions.SUBSP;
@@ -36,9 +38,11 @@ public class Divide extends AbstractOpArith {
          */
         if (getType().isInt()) {
             compiler.addInstruction(new QUO(new RegisterOffset(0, GPRegister.SP), GPRegister.R1));
+
         } else {
             compiler.addInstruction(new DIV(new RegisterOffset(0, GPRegister.SP), GPRegister.R1));
         }
+        compiler.addInstruction(new BOV(DivisionByZeroError.getInstance().getLabel()));
         compiler.addInstruction(new SUBSP(1));
     }
 
