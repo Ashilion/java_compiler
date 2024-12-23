@@ -24,7 +24,9 @@ public class Multiply extends AbstractOpArith {
         super.codeGenInst(compiler);
 
         compiler.addInstruction(new MUL(new RegisterOffset(0, GPRegister.SP), GPRegister.R1));
-        compiler.addInstruction(new BOV(OverflowError.getInstance().getLabel()));
+        if(getType().isFloat()){
+            compiler.addInstruction(new BOV(OverflowError.getInstance().getLabel()));
+        }
         compiler.addInstruction(new SUBSP(1));
     }
 
