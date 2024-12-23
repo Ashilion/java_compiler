@@ -2,6 +2,8 @@ package fr.ensimag.deca.context;
 
 import fr.ensimag.deca.tools.SymbolTable.Symbol;
 
+import java.util.HashMap;
+
 /**
  * Dictionary associating identifier's ExpDefinition to their names.
  * 
@@ -20,14 +22,20 @@ import fr.ensimag.deca.tools.SymbolTable.Symbol;
  * @date 01/01/2025
  */
 public class EnvironmentExp {
-    // A FAIRE : implémenter la structure de donnée représentant un
-    // environnement (association nom -> définition, avec possibilité
-    // d'empilement).
+    /*
+     * Ajouté.
+     * Utilisé pour calculer l'adresse des variables locales dans la pile (décalage par
+     * rapport à la local-base du bloc).
+     * Sera MAJ par la méthode `getVarOffset()`
+     */
+    private int nbVariables = 0;
 
+    private HashMap<Symbol, ExpDefinition> currentEnvironment;
     EnvironmentExp parentEnvironment;
     
     public EnvironmentExp(EnvironmentExp parentEnvironment) {
         this.parentEnvironment = parentEnvironment;
+        this.currentEnvironment=new HashMap<>();
     }
 
     public static class DoubleDefException extends Exception {
@@ -39,8 +47,16 @@ public class EnvironmentExp {
      * symbol is undefined.
      */
     public ExpDefinition get(Symbol key) {
-        throw new UnsupportedOperationException("not yet implemented");
+        ExpDefinition res = currentEnvironment.get(key);
+        if (res != null) return res;
+
+        /* Sinon on cherche dans l'environnement parent */
+        if (parentEnvironment != null) return parentEnvironment.get(key);
+
+        /* Sinon on a rien trouvé */
+        return null;
     }
+
 
     /**
      * Add the definition def associated to the symbol name in the environment.
@@ -58,7 +74,22 @@ public class EnvironmentExp {
      *
      */
     public void declare(Symbol name, ExpDefinition def) throws DoubleDefException {
-        throw new UnsupportedOperationException("not yet implemented");
+        // Vérifie si le symbole existe déjà dans l'environnement courant
+        if (currentEnvironment.containsKey(name)) {
+            throw new DoubleDefException();
+        }
+        // Ajoute le symbole dans l'environnement courant
+        currentEnvironment.put(name, def);
     }
 
+    /**
+     * Retourne le nombre de variables courant.
+     * Incrémente également ce compteur.
+     * @return
+     */
+    public int getVarOffset() {
+        return ++nbVariables;
+    }
 }
+
+

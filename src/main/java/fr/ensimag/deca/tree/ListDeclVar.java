@@ -16,7 +16,10 @@ public class ListDeclVar extends TreeList<AbstractDeclVar> {
 
     @Override
     public void decompile(IndentPrintStream s) {
-        throw new UnsupportedOperationException("Not yet implemented");
+        for (AbstractDeclVar c : getList()) {
+            c.decompile(s);
+            s.println();
+        }
     }
 
     /**
@@ -33,6 +36,15 @@ public class ListDeclVar extends TreeList<AbstractDeclVar> {
      */    
     void verifyListDeclVariable(DecacCompiler compiler, EnvironmentExp localEnv,
             ClassDefinition currentClass) throws ContextualError {
+        for (AbstractDeclVar c : getList()) {
+            c.verifyDeclVar(compiler, localEnv, currentClass);
+        }
+    }
+
+    public void codeGenDeclVar(DecacCompiler compiler) {
+        for (AbstractDeclVar c : getList()) {
+            c.codeGenDeclVar(compiler);
+        }
     }
 
 

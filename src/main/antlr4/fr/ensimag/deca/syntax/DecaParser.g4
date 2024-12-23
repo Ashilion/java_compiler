@@ -87,12 +87,19 @@ list_decl_var[ListDeclVar l, AbstractIdentifier t]
 
 decl_var[AbstractIdentifier t] returns[AbstractDeclVar tree]
 @init   {
+            // Par défaut, pas d'initialisation
+            AbstractInitialization initVar = new NoInitialization();
         }
     : i=ident {
         }
       (EQUALS e=expr {
+            // Si il y a une initialisation, on met à jour
+            initVar = new Initialization($e.tree);
+            initVar.setLocation($e.tree.getLocation());
         }
       )? {
+            $tree = new DeclVar($t, $i.tree, initVar);
+            $tree.setLocation($i.tree.getLocation());
         }
     ;
 
@@ -109,6 +116,7 @@ list_inst returns[ListInst tree]
 inst returns[AbstractInst tree]
     : e1=expr SEMI {
             assert($e1.tree != null);
+            $tree = $e1.tree;
         }
     | SEMI {
         }
@@ -193,15 +201,19 @@ expr returns[AbstractExpr tree]
 assign_expr returns[AbstractExpr tree]
     : e=or_expr (
         /* condition: expression e must be a "LVALUE" */ {
-            if (! ($e.tree instanceof AbstractLValue)) {
+            if (!($e.tree instanceof AbstractLValue)) {
                 throw new InvalidLValue(this, $ctx);
             }
 
             $tree = $e.tree;
+            $tree.prettyPrint();
         }
         EQUALS e2=assign_expr {
             assert($e.tree != null);
             assert($e2.tree != null);
+
+            $tree = new Assign((AbstractLValue) $e.tree, $e2.tree);
+            setLocation($tree, $EQUALS);
         }
       | /* epsilon */ {
             assert($e.tree != null);
@@ -418,6 +430,8 @@ primary_expr returns[AbstractExpr tree]
 type returns[AbstractIdentifier tree]
     : ident {
             assert($ident.tree != null);
+            $tree = $ident.tree;
+            $tree.setDefinition(getDecacCompiler().environmentType.defOfType($ident.tree.getName()));
         }
     ;
 
@@ -441,7 +455,7 @@ literal returns[AbstractExpr tree]
             }
         }
     | STRING {
-            $tree = new StringLiteral($STRING.text);
+            $tree = new StringLiteral($STRING.text.replace("\\\"", "\"\"").substring(1, $STRING.text.length() - 1));
             setLocation($tree, $STRING);
         }
     | TRUE {
@@ -460,6 +474,8 @@ literal returns[AbstractExpr tree]
 
 ident returns[AbstractIdentifier tree]
     : IDENT {
+            $tree = new Identifier(getDecacCompiler().createSymbol($IDENT.text));
+            setLocation($tree, $IDENT);
         }
     ;
 

@@ -26,4 +26,12 @@ public abstract class AbstractInitialization extends Tree {
             Type t, EnvironmentExp localEnv, ClassDefinition currentClass)
             throws ContextualError;
 
+    /**
+     * Génère le code permettant correspondant à l'expression utilisée pour initialiser une variable.
+     * Comme on peut ne pas avoir d'initialisation, cette méthode renvoie true si du code a été généré.
+     * @param compiler
+     * @return
+     */
+    public abstract boolean codeGenInitialization(DecacCompiler compiler);
+
 }
