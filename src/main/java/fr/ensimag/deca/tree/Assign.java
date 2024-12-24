@@ -31,13 +31,21 @@ public class Assign extends AbstractBinaryExpr {
     @Override
     public Type verifyExpr(DecacCompiler compiler, EnvironmentExp localEnv,
             ClassDefinition currentClass) throws ContextualError {
-        /* On vérifie que le symbole est déclaré et que les types matchent */
+        /* On vérifie que le symbole est déclaré */
         Type idType = getLeftOperand().verifyExpr(compiler, localEnv, currentClass);
-        Type expType = getRightOperand().verifyExpr(compiler, localEnv, currentClass);
 
+        /* Cast implicit si nécessaire */
+        Type expType = getRightOperand().verifyExpr(compiler, localEnv, currentClass);
+        Type.implicitCastIfNeeded(this, getRightOperand(), idType, compiler, localEnv, currentClass);
+
+        /* Car il a potentiellement changé à cause du cast implicite */
+        expType = getRightOperand().getType();
+
+        /* On vérifie que les types matchent */
         if (!idType.sameType(expType)) {
             throw new ContextualError(
-                    "Le type de l'expression ne correspond pas à celui de l'identifiant",
+                    "Le type de l'expression ne correspond pas à celui de l'identifiant "
+                    + " (" + idType + " <- " + expType + ")",
                     getLocation()
             );
         }
