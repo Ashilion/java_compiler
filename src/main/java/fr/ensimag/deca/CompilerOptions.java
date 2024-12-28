@@ -33,7 +33,7 @@ public class CompilerOptions {
         return printBanner;
     }
 
-    public boolean getNocheck() {
+    public boolean getNoCheck() {
         return nocheck;
     }
 
@@ -104,7 +104,7 @@ public class CompilerOptions {
             verification = cmd.hasOption("v");
             nocheck = cmd.hasOption("n");
             try {
-                Integer temp = Integer.parseInt(cmd.getOptionValue("registers")); // verifier que ça appartient à 4-16
+                int temp = Integer.parseInt(cmd.getOptionValue("registers")); // verifier que ça appartient à 4-16
                 if(temp>16 || temp<4){throw new NumberFormatException();}
                 registers = temp;
                 logger.info("le nombre de registre est fixé à "+registers);
@@ -115,6 +115,7 @@ public class CompilerOptions {
 
             }
             parallel = cmd.hasOption("P");
+            warnings = cmd.hasOption("w");
 
             // Options cumulables pour -d (gestion personnalisée)
             for (String arg : args) {
