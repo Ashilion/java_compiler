@@ -64,7 +64,7 @@ public class CompilerOptions {
     private int debug = 0;
     private boolean parallel = false;
     private boolean warnings = false;
-    private List<File> sourceFiles = new ArrayList<>();
+    private final List<File> sourceFiles = new ArrayList<>();
 
     public void parseArgs(String[] args) throws CLIException {
         Logger logger = Logger.getRootLogger();
