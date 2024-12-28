@@ -46,7 +46,7 @@ public class Main extends AbstractMain {
     
     @Override
     public void decompile(IndentPrintStream s) {
-        s.println("{");
+        s.print("{");
         s.indent();
 //        declVariables.decompile(s);
         insts.decompile(s);
