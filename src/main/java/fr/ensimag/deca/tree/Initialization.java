@@ -35,9 +35,11 @@ public class Initialization extends AbstractInitialization {
     protected void verifyInitialization(DecacCompiler compiler, Type t,
             EnvironmentExp localEnv, ClassDefinition currentClass)
             throws ContextualError {
-        /* On vérifie que l'expression est du bon type */
-        Type exprType = expression.verifyExpr(compiler, localEnv, currentClass);
-        if (t.sameType(exprType)) return;
+        /* On vérifie que l'expression est du bon type (cast implicit si nécessaire) */
+        expression.verifyExpr(compiler, localEnv, currentClass);
+        Type.implicitCastIfNeeded(this, expression, t, compiler, localEnv, currentClass);
+
+        if (t.sameType(expression.getType())) return;
 
         /* Si ça n'est pas le cas, on lève une erreur */
         throw new ContextualError(
@@ -50,6 +52,18 @@ public class Initialization extends AbstractInitialization {
     public boolean codeGenInitialization(DecacCompiler compiler) {
         expression.codeGenInst(compiler);
         return true;
+    }
+
+    @Override
+    public boolean exists() {
+        return true;
+    }
+
+    @Override
+    public void replaceChildWith(Tree child, Tree replacement) {
+        if (child == expression) {
+            expression = (AbstractExpr) replacement;
+        }
     }
 
 
