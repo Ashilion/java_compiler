@@ -35,6 +35,16 @@ public abstract class Tree {
     private Location location;
 
     /**
+     * Permet de remplacer un noeud enfant par un autre noeud.
+     * Sera principalement utilisé pour les cast implicites et les optimisations
+     * @param child Le noeud fils à remplacer
+     * @param replacement Le nouveau noeud.
+     */
+    public void replaceChildWith(Tree child, Tree replacement) {
+        throw new UnsupportedOperationException("Pas encore implémenté");
+    }
+
+    /**
      * Display the tree as a (compilable) source program
      *
      * @param s Buffer to which the result will be written.

@@ -6,8 +6,13 @@ import fr.ensimag.deca.context.ClassDefinition;
 import fr.ensimag.deca.context.ContextualError;
 import fr.ensimag.deca.context.EnvironmentExp;
 import fr.ensimag.deca.tools.IndentPrintStream;
+import fr.ensimag.ima.pseudocode.GPRegister;
 import fr.ensimag.ima.pseudocode.Label;
 import java.io.PrintStream;
+
+import fr.ensimag.ima.pseudocode.instructions.BEQ;
+import fr.ensimag.ima.pseudocode.instructions.BRA;
+import fr.ensimag.ima.pseudocode.instructions.CMP;
 import org.apache.commons.lang.Validate;
 
 /**
@@ -35,15 +40,30 @@ public class While extends AbstractInst {
     }
 
     @Override
-    protected void codeGenInst(DecacCompiler compiler) {
-        throw new UnsupportedOperationException("not yet implemented");
-    }
-
-    @Override
     protected void verifyInst(DecacCompiler compiler, EnvironmentExp localEnv,
             ClassDefinition currentClass, Type returnType)
             throws ContextualError {
+        Type type  = condition.verifyExpr(compiler, localEnv, currentClass);
+        if(!type.isBoolean()){
+            throw new ContextualError("L’expression évaluée dans la condition du while doit-être de type booléen", getLocation());
+        }
+        body.verifyListInst(compiler, localEnv, currentClass, returnType);
     }
+
+    @Override
+    protected void codeGenInst(DecacCompiler compiler) {
+        Location pos = getLocation();
+        Label condLabel = new Label("CONDITION"+pos.toStringEscape());
+        Label finWhileLabel = new Label("FIN_WHILE"+pos.toStringEscape());
+        compiler.addLabel(condLabel);
+        condition.codeGenInst(compiler);
+        compiler.addInstruction(new CMP(0, GPRegister.R1));
+        compiler.addInstruction(new BEQ(finWhileLabel));
+        body.codeGenListInst(compiler);
+        compiler.addInstruction(new BRA(condLabel));
+        compiler.addLabel(finWhileLabel);
+    }
+
 
     @Override
     public void decompile(IndentPrintStream s) {

@@ -27,8 +27,6 @@ public class IfThenElse extends AbstractInst {
     private final ListInst thenBranch;
     private ListInst elseBranch;
 
-    private static int compteur=0;
-
     public void setElseBranch(ListInst elseBranch) {
         Validate.notNull(elseBranch);
         this.elseBranch = elseBranch;
@@ -63,10 +61,9 @@ public class IfThenElse extends AbstractInst {
 
     @Override
     protected void codeGenInst(DecacCompiler compiler) {
-        Label elseLabel = new Label("END_IF"+compteur);
-        compteur++;
-        Label finLabel = new Label("FIN"+compteur);
-        compteur++;
+        Location pos = this.getLocation();
+        Label elseLabel = new Label("END_IF"+pos.toStringEscape());
+        Label finLabel = new Label("FIN"+pos.toStringEscape());
         condition.codeGenInst(compiler);
         compiler.addInstruction(new CMP(0, GPRegister.R1));
         compiler.addInstruction(new BEQ(elseLabel));

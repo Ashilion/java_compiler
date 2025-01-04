@@ -19,6 +19,35 @@ import fr.ensimag.deca.tools.SymbolTable;
  */
 public abstract class AbstractIdentifier extends AbstractLValue {
 
+    /* Pour les optimisations / warnings + tard */
+    private boolean used = false;
+    private boolean modified = false;
+    private boolean initialized = false;
+
+    public boolean isUsed() {
+        return used;
+    }
+
+    public boolean isModified() {
+        return modified;
+    }
+
+    public boolean isInitialized() {
+        return initialized;
+    }
+
+    public void setUsed() {
+        used = true;
+    }
+
+    public void setModified() {
+        modified = true;
+    }
+
+    public void setInitialized() {
+        initialized = true;
+    }
+
     /**
      * Like {@link #getDefinition()}, but works only if the definition is a
      * ClassDefinition.
