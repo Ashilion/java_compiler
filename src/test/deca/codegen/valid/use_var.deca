@@ -1,3 +1,7 @@
+//Resultats:
+//y = 2.50000e+00
+//  y - 1 = 1.50000e+00
+
 {
     int x = 3;    // cf. déclaration des variables
     float y = x / 2.0 + x / 3;

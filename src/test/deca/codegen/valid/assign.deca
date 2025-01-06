@@ -1,3 +1,7 @@
+//Resultats:
+//          (x, y) = (6, 3)
+//           x vaut maintenant 2
+//
 {
     int x, y = 3;
 

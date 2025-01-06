@@ -1,5 +1,0 @@
-// Fichier ne compilant pas à cause des quotes
-// qui ne sont pas echappées
-{
-    println("Nous sommes l'équipe "GL HF"");
-}

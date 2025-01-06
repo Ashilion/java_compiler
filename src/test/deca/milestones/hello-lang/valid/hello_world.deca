@@ -1,4 +1,0 @@
-// Programme hello world classique
-{
-    println("Hello, world!");
-}
