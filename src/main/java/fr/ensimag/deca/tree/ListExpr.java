@@ -19,9 +19,11 @@ public class ListExpr extends TreeList<AbstractExpr> {
 
     @Override
     public void decompile(IndentPrintStream s) {
+        int i = 0;
+        int size = getList().size();
         for (AbstractExpr expr : getList()){
             expr.decompile(s);
-//            s.print(',');
+            if (i++ < size -1 ) s.print(',');
         }
 
     }
