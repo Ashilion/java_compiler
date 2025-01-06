@@ -16,11 +16,12 @@ if [ "$GL_EVALUATION_ONGOING" = "" ];
  echo "$DECAC";
  test_dir=$(dirname "$DECAC")/../../test/deca;
  cd "$test_dir" 2> /dev/null || die "repertoire $test_dir inaccessible";
+# echo "$test_dir";
  (cd "$test_dir" && find . -name '*.deca' | egrep -v '^[0-9ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz_/.+-]*$' 2> /dev/null) && die "caracteres illicites dans les noms des tests ou des repertoires";
 
  decac () {    (ulimit -t 10 -f 100 2>/dev/null || true; "$DECAC" "$@" 2>&1);};
  tmpdir=.minimal-test.$$;mkdir "$tmpdir" || die "Impossible de créer le répertoire de test";
- echo $tmpdir;
+# echo "$tmpdir";
  (    cd "$tmpdir";
      mkdir source || die "Impossible de créer un répertoire dans $PWD";
      echo '{println(}' > source/syntax-ko.deca;
@@ -48,5 +49,5 @@ if [ "$GL_EVALUATION_ONGOING" = "" ];
                diff sortie attendu || die "L'exécution du code généré pour un hello-world est incorrecte";
                    echo "Les fonctionnalités de base semblent opérationnelles.";);
    status=$?;
-   rm -fr "$tmpdir";
+   rm -fr "$tmpdir"; # quite a le commenter pour voir le dossier produit
    exit "$status";
