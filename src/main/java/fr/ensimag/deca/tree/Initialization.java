@@ -37,9 +37,9 @@ public class Initialization extends AbstractInitialization {
             throws ContextualError {
         /* On vérifie que l'expression est du bon type (cast implicit si nécessaire) */
         expression.verifyExpr(compiler, localEnv, currentClass);
-        Type.implicitCastIfNeeded(this, expression, t, compiler, localEnv, currentClass);
+       Type.implicitCastIfNeeded(this, expression, t, compiler, localEnv, currentClass);
 
-        if (t.sameType(expression.getType())) return;
+        if ((t.sameType(expression.getType()))) return;
 
         /* Si ça n'est pas le cas, on lève une erreur */
         throw new ContextualError(

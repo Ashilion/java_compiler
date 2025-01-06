@@ -2,10 +2,7 @@ package fr.ensimag.deca.context;
 
 import fr.ensimag.deca.DecacCompiler;
 import fr.ensimag.deca.tools.SymbolTable.Symbol;
-import fr.ensimag.deca.tree.AbstractExpr;
-import fr.ensimag.deca.tree.ConvFloat;
-import fr.ensimag.deca.tree.Location;
-import fr.ensimag.deca.tree.Tree;
+import fr.ensimag.deca.tree.*;
 
 /**
  * Deca Type (internal representation of the compiler)
@@ -78,6 +75,7 @@ public abstract class Type {
      * @param compiler
      * @param localEnv
      * @param currentClass
+     * @return boolean true si un cast a eu lieu
      */
     public static void implicitCastIfNeeded(Tree parent, AbstractExpr toConvert, Type targetType,
                                             DecacCompiler compiler, EnvironmentExp localEnv,
