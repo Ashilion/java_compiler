@@ -18,7 +18,6 @@ public class ListDeclVar extends TreeList<AbstractDeclVar> {
     public void decompile(IndentPrintStream s) {
         for (AbstractDeclVar c : getList()) {
             c.decompile(s);
-            s.println();
         }
     }
 
