@@ -68,4 +68,19 @@ public class Register extends DVal {
         return res;
     }
 
+    public GPRegister getRegister() {
+        for (GPRegister reg : R) {
+            if(!reg.isUsed()){
+                reg.setIsUsed(true);
+                return reg;
+            }
+        }
+        // soit on retourne NULL
+        return null;
+        // soit on push nous meme et on retourne le registre
+//        GPRegister R2 = getR(2);
+//        R2.setIsUsed(true); // inutile normalement
+//        return R2;
+        // ou alors on trouve nous meme le plus ancien et on le push
+    }
 }

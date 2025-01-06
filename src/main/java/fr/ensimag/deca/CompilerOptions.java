@@ -60,7 +60,7 @@ public class CompilerOptions {
     private boolean parse = false;
     private boolean  verification = false;
     private boolean nocheck = false;
-    private int registers =4;
+    private int registers =16;
     private int debug = 0;
     private boolean parallel = false;
     private boolean warnings = false;
