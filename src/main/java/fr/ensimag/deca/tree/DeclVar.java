@@ -84,6 +84,13 @@ public class DeclVar extends AbstractDeclVar {
     @Override
     public void decompile(IndentPrintStream s) {
         this.type.decompile(s);
+        s.print(" ");
+        this.varName.decompile(s);
+        if (this.initialization.exists()) {
+            s.print(" = ");
+            this.initialization.decompile(s);
+        }
+        s.print(';');
     }
 
     @Override
