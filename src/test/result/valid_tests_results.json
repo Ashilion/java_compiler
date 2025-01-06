@@ -10,6 +10,7 @@
     "neq_float_int.deca": "success",
     "ge_float_int.deca": "success",
     "print_string.deca": "success",
+    "boolean_variable.deca": "success",
     "while_with_bool.deca": "success",
     "eq_int_int.deca": "success",
     "le_int_int.deca": "success",

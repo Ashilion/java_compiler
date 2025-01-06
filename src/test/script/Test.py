@@ -7,7 +7,7 @@ from colorama import Fore, Style, init
 
 init(autoreset=True)
 
-valid_dir = Path("src/test/deca/milestones/no-obj-lang/valid")
+valid_dir = Path("src/test/deca/codegen/valid")
 output_dir = Path("src/test/deca/milestones/no-obj-lang/output")
 
 # Variables pour le resume
