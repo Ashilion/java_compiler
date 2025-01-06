@@ -2,10 +2,7 @@ package fr.ensimag.deca.context;
 
 import fr.ensimag.deca.DecacCompiler;
 import fr.ensimag.deca.tools.SymbolTable.Symbol;
-import fr.ensimag.deca.tree.AbstractExpr;
-import fr.ensimag.deca.tree.ConvFloat;
-import fr.ensimag.deca.tree.Location;
-import fr.ensimag.deca.tree.Tree;
+import fr.ensimag.deca.tree.*;
 
 /**
  * Deca Type (internal representation of the compiler)
@@ -101,6 +98,12 @@ public abstract class Type {
              *                                            Exp(type int)
              */
             ConvFloat newChild = new ConvFloat(toConvert);
+            newChild.verifyExpr(compiler, localEnv, currentClass);
+            parent.replaceChildWith(toConvert, newChild);
+        } else if ((toConvert.getType().isFloat() && targetType.isInt())) {
+
+            // De même
+            ConvInt newChild = new ConvInt(toConvert);
             newChild.verifyExpr(compiler, localEnv, currentClass);
             parent.replaceChildWith(toConvert, newChild);
         }
