@@ -107,12 +107,9 @@ public class CompilerOptions {
                 int temp = Integer.parseInt(cmd.getOptionValue("registers")); // verifier que ça appartient à 4-16
                 if(temp>16 || temp<4){throw new NumberFormatException();}
                 registers = temp;
-                logger.info("le nombre de registre est fixé à "+registers);
             }
             catch (NumberFormatException e) {
-                registers = 4;
-                logger.info("le nombre de registre est fixé à 4");
-
+                registers = 16;
             }
             parallel = cmd.hasOption("P");
             warnings = cmd.hasOption("w");
