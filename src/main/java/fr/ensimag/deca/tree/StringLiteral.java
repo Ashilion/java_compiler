@@ -35,8 +35,7 @@ public class StringLiteral extends AbstractStringLiteral {
          * préfère le faire ici pour éviter de surcharger le lexer et le laisser
          * lisible.
          */
-        String tmp = value.replace("\\\"", "\"");
-        this.value = tmp.substring(1, tmp.length() - 1);
+        this.value = value.substring(1, value.length() - 1);
     }
 
     @Override
