@@ -16,8 +16,18 @@ public class GPRegister extends Register {
 
     private int number;
 
+    private boolean isUsedBool;
+    public boolean isUsed() {
+        return isUsedBool;
+    }
+    public void setIsUsed(boolean bool) {
+        isUsedBool=bool;
+    }
+
+
     GPRegister(String name, int number) {
         super(name);
         this.number = number;
+        this.isUsedBool = false;
     }
 }
