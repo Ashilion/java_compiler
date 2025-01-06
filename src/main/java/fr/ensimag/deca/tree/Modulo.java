@@ -47,7 +47,7 @@ public class Modulo extends AbstractOpArith {
         super.codeGenInst(compiler);
 
         compiler.addInstruction(new REM(new RegisterOffset(0, GPRegister.SP), GPRegister.R1));
-        compiler.addInstruction(new BOV(DivisionByZeroError.getInstance().getLabel()));
+        compiler.addInstruction(new BOV(DivisionByZeroError.getInstance().getLabel(compiler)));
         compiler.addInstruction(new SUBSP(1));
     }
 

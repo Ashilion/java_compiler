@@ -16,8 +16,8 @@ public abstract class AbstractError {
     /*
     Quand on va get le label pour le placer dans un BOV, cela va considérer l'erreur comme utilisé et on l'ajoutera a la fin du code
      */
-    public Label getLabel() {
-        ErrorRegister.getInstance().registerError(this);
+    public Label getLabel(DecacCompiler compiler) {
+        compiler.getErrorManager().registerError(this);
         return label;
     }
 

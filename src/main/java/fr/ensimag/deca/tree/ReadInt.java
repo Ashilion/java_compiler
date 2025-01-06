@@ -30,7 +30,7 @@ public class ReadInt extends AbstractReadExpr {
     @Override
     protected void codeGenInst(DecacCompiler compiler) {
         compiler.addInstruction(new RINT());
-        compiler.addInstruction(new BOV(IoError.getInstance().getLabel()));
+        compiler.addInstruction(new BOV(IoError.getInstance().getLabel(compiler)));
     }
 
     @Override

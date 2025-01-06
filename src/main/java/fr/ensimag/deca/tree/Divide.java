@@ -42,7 +42,7 @@ public class Divide extends AbstractOpArith {
         } else {
             compiler.addInstruction(new DIV(new RegisterOffset(0, GPRegister.SP), GPRegister.R1));
         }
-        compiler.addInstruction(new BOV(DivisionByZeroError.getInstance().getLabel()));
+        compiler.addInstruction(new BOV(DivisionByZeroError.getInstance().getLabel(compiler)));
         compiler.addInstruction(new SUBSP(1));
     }
 

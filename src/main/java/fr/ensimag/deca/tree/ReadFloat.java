@@ -30,7 +30,7 @@ public class ReadFloat extends AbstractReadExpr {
     @Override
     protected void codeGenInst(DecacCompiler compiler) {
         compiler.addInstruction(new RFLOAT());
-        compiler.addInstruction(new BOV(IoError.getInstance().getLabel()));
+        compiler.addInstruction(new BOV(IoError.getInstance().getLabel(compiler)));
     }
     @Override
     protected void codeGenPrint(DecacCompiler compiler) {

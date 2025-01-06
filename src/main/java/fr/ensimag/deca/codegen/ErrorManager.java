@@ -5,16 +5,12 @@ import fr.ensimag.deca.DecacCompiler;
 import java.util.HashSet;
 import java.util.Set;
 
-public class ErrorRegister {
-    private static final ErrorRegister instance = new ErrorRegister();
+public class ErrorManager {
+
     private final Set<AbstractError> setUsedErrors;
 
-    private ErrorRegister() {
+    public ErrorManager() {
         this.setUsedErrors = new HashSet<>();
-    }
-
-    public static ErrorRegister getInstance() {
-        return instance;
     }
 
     public void registerError(AbstractError error) {

@@ -1,5 +1,6 @@
 package fr.ensimag.deca;
 
+import fr.ensimag.deca.codegen.ErrorManager;
 import fr.ensimag.deca.context.EnvironmentType;
 import fr.ensimag.deca.syntax.DecaLexer;
 import fr.ensimag.deca.syntax.DecaParser;
@@ -44,10 +45,19 @@ public class DecacCompiler {
      */
     private static final String nl = System.getProperty("line.separator", "\n");
     public final SymbolTable symbolTable= new SymbolTable();
+    private final ErrorManager errorManager = new ErrorManager();
+
     public DecacCompiler(CompilerOptions compilerOptions, File source) {
         super();
         this.compilerOptions = compilerOptions;
         this.source = source;
+    }
+
+    /**
+     * Error manager pour savoir quelle erreur placé a la fin
+     */
+    public ErrorManager getErrorManager() {
+        return errorManager;
     }
 
     /**
