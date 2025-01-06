@@ -455,7 +455,7 @@ literal returns[AbstractExpr tree]
             }
         }
     | STRING {
-            $tree = new StringLiteral($STRING.text.replace("\\\"", "\"\"").substring(1, $STRING.text.length() - 1));
+            $tree = new StringLiteral($STRING.text);
             setLocation($tree, $STRING);
         }
     | TRUE {
