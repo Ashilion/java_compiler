@@ -77,7 +77,7 @@ public abstract class Type {
      * @param currentClass
      * @return boolean true si un cast a eu lieu
      */
-    public static boolean implicitCastIfNeeded(Tree parent, AbstractExpr toConvert, Type targetType,
+    public static void implicitCastIfNeeded(Tree parent, AbstractExpr toConvert, Type targetType,
                                             DecacCompiler compiler, EnvironmentExp localEnv,
                                             ClassDefinition currentClass) {
         /* Check pour les nombres */
@@ -101,16 +101,7 @@ public abstract class Type {
             ConvFloat newChild = new ConvFloat(toConvert);
             newChild.verifyExpr(compiler, localEnv, currentClass);
             parent.replaceChildWith(toConvert, newChild);
-            return true;
-        } else if ((toConvert.getType().isFloat() && targetType.isInt())) {
-
-            // De même
-            ConvInt newChild = new ConvInt(toConvert);
-            newChild.verifyExpr(compiler, localEnv, currentClass);
-            parent.replaceChildWith(toConvert, newChild);
-            return true;
         }
-        return false;
 
     }
 
