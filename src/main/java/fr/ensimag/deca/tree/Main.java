@@ -49,7 +49,7 @@ public class Main extends AbstractMain {
     public void decompile(IndentPrintStream s) {
         s.print("{");
         s.indent();
-//        declVariables.decompile(s);
+        declVariables.decompile(s);
         insts.decompile(s);
         s.unindent();
         s.println("}");
