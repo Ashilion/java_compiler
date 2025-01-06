@@ -109,7 +109,11 @@ for deca_file in valid_dir.glob("*.deca"):
 
 # Display summary
 print("\n" + "="*80)
-print(f"{Fore.GREEN}Tests passed: {passed_tests}")
-print(f"{Fore.RED}Tests failed: {failed_tests}")
-print(f"{Fore.YELLOW}Tests skipped: {skipped_tests}")
+print(f"{Fore.GREEN}Tests passed for decompile of the decompiled: {passed_tests}")
+print(f"{Fore.RED}Tests failed for decompile of the decompiled: {failed_tests}")
+print("="*80)
+# Display summary ima
+print(f"{Fore.GREEN}Tests passed for assembly (ima): {passed_tests_ima}")
+print(f"{Fore.RED}Tests failed for assembly (ima): {failed_tests_ima}")
+print(f"{Fore.YELLOW}Tests skipped for both (decompile and ima): {skipped_tests}")
 print("="*80)
