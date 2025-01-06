@@ -1,6 +1,11 @@
 package fr.ensimag.deca;
 
 import java.io.File;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.concurrent.*;
+
+import fr.ensimag.ima.pseudocode.Register;
 import org.apache.log4j.Logger;
 
 /**
@@ -40,6 +45,8 @@ public class DecacMain {
         if (options.getSourceFiles().isEmpty()) {
             options.displayUsage();
         }
+        Register.setup(options.getRegisters());
+        LOG.info("le nombre de registre est fixé à "+options.getRegisters());
         if (options.getParallel()) {
             // A FAIRE : instancier DecacCompiler pour chaque fichier à
             // compiler, et lancer l'exécution des méthodes compile() de chaque
