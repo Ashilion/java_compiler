@@ -25,6 +25,7 @@ fragment FLOATX: ('0x' | '0X') NUMX '.' NUMX ('P' | 'p') SIGN NUM ('F' | 'f' | /
 fragment STRING_CAR: ~('"' | '\\' | '\n');
 fragment SIGN: '+' | '-' | /* epsilon */;
 fragment EXP: ('e' | 'E') SIGN NUM;
+fragment FILENAME: (LETTER | DIGIT | '.' | '-' | '_')+;
 
 // Symboles
 OBRACE: '{';
@@ -76,6 +77,10 @@ RETURN: 'return';
 INSTANCEOF: 'instanceof';
 IF: 'if';
 ELSE: 'else';
+
+INCLUDE: '#include' (' ')*'"' FILENAME '"' {
+    doInclude(getText());
+};
 
 // Identificateurs (doit-être APRÈS les mots réservés)
 IDENT: (LETTER | '$' | '_')(LETTER | DIGIT | '$' | '_')*;

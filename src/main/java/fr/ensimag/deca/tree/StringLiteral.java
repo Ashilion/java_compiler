@@ -35,7 +35,7 @@ public class StringLiteral extends AbstractStringLiteral {
          * préfère le faire ici pour éviter de surcharger le lexer et le laisser
          * lisible.
          */
-        this.value = value;
+        this.value = value.substring(1, value.length() - 1);
     }
 
     @Override
