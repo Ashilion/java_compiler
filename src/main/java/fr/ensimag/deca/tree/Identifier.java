@@ -16,6 +16,7 @@ import fr.ensimag.deca.tools.SymbolTable.Symbol;
 import java.io.PrintStream;
 
 import fr.ensimag.ima.pseudocode.DAddr;
+import fr.ensimag.ima.pseudocode.GPRegister;
 import fr.ensimag.ima.pseudocode.Register;
 import fr.ensimag.ima.pseudocode.RegisterOffset;
 import fr.ensimag.ima.pseudocode.instructions.LOAD;
@@ -211,7 +212,8 @@ public class Identifier extends AbstractIdentifier {
 
         if (definition.isVariable()) {
             int offset = getVariableDefinition().getOffset();
-            compiler.addInstruction(new LOAD(new RegisterOffset(offset, Register.LB), Register.R1));
+            GPRegister reg = compiler.getRegisterManager().getAvailableRegister();
+            compiler.addInstruction(new LOAD(new RegisterOffset(offset, Register.LB), reg));
         }
     }
 

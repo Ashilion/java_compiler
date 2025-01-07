@@ -5,6 +5,7 @@ import fr.ensimag.deca.DecacCompiler;
 import fr.ensimag.deca.tools.IndentPrintStream;
 import java.io.PrintStream;
 
+import fr.ensimag.ima.pseudocode.GPRegister;
 import fr.ensimag.ima.pseudocode.Register;
 import fr.ensimag.ima.pseudocode.RegisterOffset;
 import fr.ensimag.ima.pseudocode.instructions.ADDSP;
@@ -76,7 +77,8 @@ public class DeclVar extends AbstractDeclVar {
         compiler.addInstruction(new ADDSP(1));
 
         if (initialization.codeGenInitialization(compiler)) {
-            compiler.addInstruction(new STORE(Register.R1, varName.getAdress()));
+            GPRegister reg = compiler.getRegisterManager().popRegister();
+            compiler.addInstruction(new STORE(reg, varName.getAdress()));
         }
     }
 

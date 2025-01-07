@@ -74,7 +74,7 @@ public class Assign extends AbstractBinaryExpr {
 
         /* On stocke à l'adresse de la l-value */
         compiler.addInstruction(new STORE(
-                Register.R1,
+                compiler.getRegisterManager().popRegister(),
                 getLeftOperand().getAdress()
         ));
     }
