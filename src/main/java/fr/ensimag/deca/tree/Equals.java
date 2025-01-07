@@ -27,7 +27,6 @@ public class Equals extends AbstractOpExactCmp {
     protected void codeGenInst(DecacCompiler compiler) {
         super.codeGenInst(compiler);
 
-        compiler.addInstruction(new SEQ(Register.R1));
-        compiler.addInstruction(new SUBSP(1));
+        compiler.addInstruction(new SEQ(compiler.getRegisterManager().peekRegister()));
     }
 }

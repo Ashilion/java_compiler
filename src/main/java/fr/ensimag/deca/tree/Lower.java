@@ -29,8 +29,7 @@ public class Lower extends AbstractOpIneq {
     protected void codeGenInst(DecacCompiler compiler) {
         super.codeGenInst(compiler);
 
-        compiler.addInstruction(new SLT(Register.R1));
-        compiler.addInstruction(new SUBSP(1));
+        compiler.addInstruction(new SLT(compiler.getRegisterManager().peekRegister()));
     }
 
 }

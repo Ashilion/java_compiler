@@ -27,8 +27,7 @@ public class LowerOrEqual extends AbstractOpIneq {
     protected void codeGenInst(DecacCompiler compiler) {
         super.codeGenInst(compiler);
 
-        compiler.addInstruction(new SLE(Register.R1));
-        compiler.addInstruction(new SUBSP(1));
+        compiler.addInstruction(new SLE(compiler.getRegisterManager().peekRegister()));
     }
 
 }

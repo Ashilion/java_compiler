@@ -38,14 +38,16 @@ public abstract class AbstractOpCmp extends AbstractBinaryExpr {
          * Le patron est toujours le même pour les opérateurs
          * arithmétiques:
          *  1 - On génère le résultat de l'opérande droit
-         *  2 - On l'empile
-         *  3 - On génère le résultat de l'opérande gauche
-         *  4 - On applique l'opération (donc dans la sous-classe fille)
+         *  2 - On génère le résultat de l'opérande gauche
+         *  3 - On applique l'opération (donc dans la sous-classe fille)
          */
-        getRightOperand().codeGenInst(compiler);
-        compiler.addInstruction(new PUSH(GPRegister.R1));
         getLeftOperand().codeGenInst(compiler);
-        compiler.addInstruction(new CMP(new RegisterOffset(0, GPRegister.SP), GPRegister.R1));
+        getRightOperand().codeGenInst(compiler);
+
+        GPRegister rightReg = compiler.getRegisterManager().popRegister();
+        GPRegister leftReg = compiler.getRegisterManager().peekRegister();
+
+        compiler.addInstruction(new CMP(rightReg, leftReg));
 
         // Chaque classe fille implémentera sa partie spécifique
 

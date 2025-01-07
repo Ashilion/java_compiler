@@ -29,8 +29,7 @@ public class GreaterOrEqual extends AbstractOpIneq {
     protected void codeGenInst(DecacCompiler compiler) {
         super.codeGenInst(compiler);
 
-        compiler.addInstruction(new SGE(Register.R1));
-        compiler.addInstruction(new SUBSP(1));
+        compiler.addInstruction(new SGE(compiler.getRegisterManager().peekRegister()));
     }
 
 
