@@ -57,7 +57,7 @@ public class While extends AbstractInst {
         Label finWhileLabel = new Label("FIN_WHILE"+pos.toStringEscape());
         compiler.addLabel(condLabel);
         condition.codeGenInst(compiler);
-        compiler.addInstruction(new CMP(0, GPRegister.R1));
+        compiler.addInstruction(new CMP(0, compiler.getRegisterManager().popRegister()));
         compiler.addInstruction(new BEQ(finWhileLabel));
         body.codeGenListInst(compiler);
         compiler.addInstruction(new BRA(condLabel));
