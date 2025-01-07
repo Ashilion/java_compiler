@@ -1,0 +1,115 @@
+package fr.ensimag.deca.codegen;
+
+import fr.ensimag.deca.DecacCompiler;
+import fr.ensimag.ima.pseudocode.GPRegister;
+import fr.ensimag.ima.pseudocode.instructions.POP;
+import fr.ensimag.ima.pseudocode.instructions.PUSH;
+
+import java.util.LinkedList;
+
+public class RegisterManager {
+    private GPRegister[] registers; // tous les registres existant
+
+    /*
+     * usedRegisters sera utilisé comme remplacement de la pile:
+     * Tant qu'il y a des registres disponibles, on les utilise pour simuler une pile
+     * (on met dans R2, puis R3, etc.)
+     *
+     * Une fois que tous les registre sont utilisés, on applique une politique LRU
+     * pour déplacer un registre dans la vraie pile. Ce registre est donc re-disponible
+     * et est réempilé au sommet de la "fausse" pile. Une fois qu'il est libéré, si nécessaire
+     * on remet la valeur qui avait été empilée dans le bon registre, puis on replace ce registre tout
+     * en bas de la pile (usedRegisters est à la fois une pile et une file de priorité).
+     *
+     * │          │
+     * │          │
+     * ├──────────┤ ◄──── head / nouveau
+     * │   RMAX   │
+     * ├──────────┤
+     * │          │
+     * │   ....   │
+     * │          │
+     * ├──────────┤
+     * │    R3    │
+     * ├──────────┤
+     * │    R2    │
+     * └──────────┘ ◄────tails / ancien
+     */
+    public LinkedList<GPRegister> usedRegisters;
+    private int nbPushed; // nombre de registres mis dans la stack
+    private final DecacCompiler compiler; // compiler pour l
+
+    public RegisterManager(int nbRegisters, DecacCompiler compiler) {
+        registers = new GPRegister[nbRegisters];
+        nbPushed = 0;
+        this.compiler = compiler;
+        this.usedRegisters = new LinkedList<>();
+
+        /* R0 et R1 ne sont pas gérés ici */
+        registers[0] = null;
+        registers[1] = null;
+
+        /* On créé les registres de R2 à RMAX */
+        for (int i = 2; i < nbRegisters; i++) {
+            registers[i] = new GPRegister("R" + i, i);
+        }
+    }
+
+    /**
+     * @return le registre le plus récent
+     */
+    public GPRegister popRegister() {
+        GPRegister res = usedRegisters.pop();
+
+        /* Il faut remettre la bonne valeur dans le registre */
+        if (nbPushed > 0) {
+            /*
+             * On charge la valeur au sommet de la pile dans le registre qui
+             * vient d'être libéré.
+             * Ensuite, on replace ce registre en bas de la pile.
+             */
+            compiler.addInstruction(new POP(res));
+            usedRegisters.add(res);
+            nbPushed--;
+        } else res.setIsUsed(false);
+
+        return res;
+    }
+
+    public GPRegister peekRegister() {
+        return usedRegisters.isEmpty() ? getAvailableRegister() : usedRegisters.peek();
+    }
+
+
+
+
+    public GPRegister getAvailableRegister() {
+        /*
+         * On cherche parmi les registres utilisés pour stocker des sous-expression.
+         * Si on en trouve un libre, on le marque comme utilisé et on le retourne.
+         */
+        for (int i = 2; i < registers.length; i++) {
+
+            GPRegister reg = registers[i];
+            if (!reg.isUsed()) {
+                reg.setIsUsed(true);
+                usedRegisters.push(reg);
+
+                return reg;
+            }
+        }
+
+        /*
+         * Si on a pas trouvé de registre , on trouve le plus ancien on le push
+         * dans la pile puis on renvoie le registre qui vient d'être libéré.
+         * Le registre le + ancien est simplement le + bas dans la pile.
+         */
+        GPRegister ancien = usedRegisters.removeLast();
+        compiler.addInstruction(new PUSH(ancien));
+        ancien.setIsUsed(true);
+        usedRegisters.push(ancien);
+        nbPushed++;
+
+        return ancien;
+    }
+}
