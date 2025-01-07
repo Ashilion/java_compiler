@@ -1,6 +1,7 @@
 package fr.ensimag.deca;
 
 import fr.ensimag.deca.codegen.ErrorManager;
+import fr.ensimag.deca.codegen.RegisterManager;
 import fr.ensimag.deca.context.EnvironmentType;
 import fr.ensimag.deca.syntax.DecaLexer;
 import fr.ensimag.deca.syntax.DecaParser;
@@ -39,7 +40,7 @@ import org.apache.log4j.Logger;
  */
 public class DecacCompiler {
     private static final Logger LOG = Logger.getLogger(DecacCompiler.class);
-    
+    private RegisterManager registerManager;
     /**
      * Portable newline character.
      */
@@ -51,6 +52,14 @@ public class DecacCompiler {
         super();
         this.compilerOptions = compilerOptions;
         this.source = source;
+
+        /* À cause de TestGenCodeHello */
+        int nbReg = compilerOptions == null ? 16 : compilerOptions.getRegisters();
+        this.registerManager = new RegisterManager(nbReg, this);
+    }
+
+    public RegisterManager getRegisterManager() {
+        return registerManager;
     }
 
     /**

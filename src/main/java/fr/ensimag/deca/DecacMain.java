@@ -45,7 +45,6 @@ public class DecacMain {
         if (options.getSourceFiles().isEmpty()) {
             options.displayUsage();
         }
-        Register.setup(options.getRegisters());
         LOG.info("le nombre de registre est fixé à "+options.getRegisters());
         if (options.getParallel()) {
             ExecutorService executor = Executors.newFixedThreadPool(Runtime.getRuntime().availableProcessors());
