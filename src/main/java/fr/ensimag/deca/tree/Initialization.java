@@ -36,8 +36,15 @@ public class Initialization extends AbstractInitialization {
             EnvironmentExp localEnv, ClassDefinition currentClass)
             throws ContextualError {
         /* On vérifie que l'expression est du bon type (cast implicit si nécessaire) */
-        expression.verifyExpr(compiler, localEnv, currentClass);
-       Type.implicitCastIfNeeded(this, expression, t, compiler, localEnv, currentClass);
+        Type expType = expression.verifyExpr(compiler, localEnv, currentClass);
+        Type.implicitCastIfNeeded(this, expression, t, compiler, localEnv, currentClass);
+
+        /* Si on a un int qui reçoit un float on fait un cast implicit */
+        if ((expType.isFloat() && t.isInt())){
+            ConvInt newChild = new ConvInt(expression);
+            newChild.verifyExpr(compiler, localEnv, currentClass);
+            this.replaceChildWith(expression, newChild);
+        }
 
         if ((t.sameType(expression.getType()))) return;
 
