@@ -6,6 +6,7 @@ import fr.ensimag.deca.DecacCompiler;
 import fr.ensimag.deca.context.ClassDefinition;
 import fr.ensimag.deca.context.EnvironmentExp;
 import fr.ensimag.deca.tools.DecacInternalError;
+import fr.ensimag.ima.pseudocode.GPRegister;
 import fr.ensimag.ima.pseudocode.Register;
 import fr.ensimag.ima.pseudocode.instructions.BOV;
 import fr.ensimag.ima.pseudocode.instructions.FLOAT;
@@ -42,8 +43,8 @@ public class ConvFloat extends AbstractUnaryExpr {
         /* Il suffit de générer l'expression et de la convertir */
         getOperand().codeGenInst(compiler);
 
-        /* On convertit la valeur de l'ACC */
-        compiler.addInstruction(new FLOAT(Register.R1, Register.R1));
+        GPRegister reg = compiler.getRegisterManager().peekRegister();
+        compiler.addInstruction(new FLOAT(reg, reg));
 
         /* Si jamais il y a une erreur de cast */
         compiler.addInstruction(new BOV(CastError.getInstance().getLabel(compiler)));

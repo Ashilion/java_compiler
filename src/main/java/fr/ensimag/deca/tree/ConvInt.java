@@ -5,6 +5,7 @@ import fr.ensimag.deca.context.ClassDefinition;
 import fr.ensimag.deca.context.EnvironmentExp;
 import fr.ensimag.deca.context.Type;
 import fr.ensimag.deca.tools.DecacInternalError;
+import fr.ensimag.ima.pseudocode.GPRegister;
 import fr.ensimag.ima.pseudocode.Register;
 import fr.ensimag.ima.pseudocode.instructions.INT;
 
@@ -41,7 +42,8 @@ public class ConvInt extends AbstractUnaryExpr {
         getOperand().codeGenInst(compiler);
 
         /* On convertit la valeur de l'ACC */
-        compiler.addInstruction(new INT(Register.R1, Register.R1));
+        GPRegister register = compiler.getRegisterManager().peekRegister();
+        compiler.addInstruction(new INT(register,register));
     }
 
 
