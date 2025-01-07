@@ -278,7 +278,7 @@
                     <execution>
                         <id>idempotence-decompile</id>
                         <configuration>
-                            <executable>./src/test/script/TestIdemPotence.py</executable>
+                            <executable>./src/test/script/TestIdempotence.py</executable>
                         </configuration>
                         <phase>test</phase>
                         <goals>
