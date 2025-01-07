@@ -9,6 +9,9 @@ import fr.ensimag.deca.tools.DecacInternalError;
 import fr.ensimag.deca.tools.IndentPrintStream;
 import java.io.PrintStream;
 
+import fr.ensimag.ima.pseudocode.GPRegister;
+import fr.ensimag.ima.pseudocode.Register;
+import fr.ensimag.ima.pseudocode.instructions.LOAD;
 import fr.ensimag.ima.pseudocode.instructions.WFLOAT;
 import fr.ensimag.ima.pseudocode.instructions.WINT;
 import org.apache.commons.lang.Validate;
@@ -122,9 +125,12 @@ public abstract class AbstractExpr extends AbstractInst {
          *  1 - On calcule l'expression (codeGenInst)
          *  2 - On affiche l'expression.
          *
-         * Par convention on pose R1 comme l'ACC (
+         * Il faut récupérer le registre dans lequel est stocké le résultat
+         * en utilisant le pop.
          */
         codeGenInst(compiler);
+        GPRegister reg = compiler.getRegisterManager().popRegister();
+        compiler.addInstruction(new LOAD(reg, Register.R1));
 
         /* On affiche avec le bon type */
         Type t = getType();
