@@ -2,7 +2,7 @@
 //    tests conditionnelle
 //
 // Resultats:
-//    erreur
+//    ok
 //
 // Historique:
 //    cree le 01/01/2025
@@ -11,7 +11,7 @@
    if (false) {
       println("nul");
    }
-   else if (false){
+   else if (true){
       println("ok");
    }
    else {
