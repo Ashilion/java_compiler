@@ -7,8 +7,12 @@ import fr.ensimag.deca.context.ClassDefinition;
 import fr.ensimag.deca.context.ContextualError;
 import fr.ensimag.deca.context.EnvironmentExp;
 import fr.ensimag.deca.tools.IndentPrintStream;
+import fr.ensimag.ima.pseudocode.NullaryInstruction;
+import fr.ensimag.ima.pseudocode.Register;
+import fr.ensimag.ima.pseudocode.RegisterOffset;
 import fr.ensimag.ima.pseudocode.instructions.BOV;
 import fr.ensimag.ima.pseudocode.instructions.RINT;
+import fr.ensimag.ima.pseudocode.instructions.STORE;
 import fr.ensimag.ima.pseudocode.instructions.WNL;
 
 import java.io.PrintStream;
@@ -28,16 +32,10 @@ public class ReadInt extends AbstractReadExpr {
     }
 
     @Override
-    protected void codeGenInst(DecacCompiler compiler) {
-        compiler.addInstruction(new RINT());
-        compiler.addInstruction(new BOV(IoError.getInstance().getLabel(compiler)));
+    public NullaryInstruction getInstruction() {
+        return new RINT();
     }
 
-    @Override
-    protected void codeGenPrint(DecacCompiler compiler) {
-        codeGenInst(compiler);
-        compiler.addInstruction(new WNL());
-    }
 
     @Override
     public void decompile(IndentPrintStream s) {
