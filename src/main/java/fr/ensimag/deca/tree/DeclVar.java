@@ -79,6 +79,7 @@ public class DeclVar extends AbstractDeclVar {
         if (initialization.codeGenInitialization(compiler)) {
             GPRegister reg = compiler.getRegisterManager().popRegister();
             compiler.addInstruction(new STORE(reg, varName.getAdress()));
+            compiler.getRegisterManager().switchPoppedRegisters();
         }
     }
 

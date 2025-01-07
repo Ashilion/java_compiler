@@ -5,9 +5,6 @@ import fr.ensimag.deca.DecacCompiler;
 import fr.ensimag.deca.context.ClassDefinition;
 import fr.ensimag.deca.context.ContextualError;
 import fr.ensimag.deca.context.EnvironmentExp;
-import fr.ensimag.ima.pseudocode.GPRegister;
-import fr.ensimag.ima.pseudocode.instructions.PUSH;
-
 
 /**
  * Arithmetic binary operations (+, -, /, ...)
@@ -42,8 +39,6 @@ public abstract class AbstractOpArith extends AbstractBinaryExpr {
          */
         getLeftOperand().codeGenInst(compiler);
         getRightOperand().codeGenInst(compiler);
-        compiler.addInstruction(new PUSH(GPRegister.R1));
-        getLeftOperand().codeGenInst(compiler);
 
         // Chaque classe fille implémentera sa partie spécifique
 

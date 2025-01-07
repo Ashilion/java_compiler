@@ -32,6 +32,8 @@ public class Multiply extends AbstractOpArith {
         if(getType().isFloat()){
             compiler.addInstruction(new BOV(OverflowError.getInstance().getLabel(compiler)));
         }
+        compiler.getRegisterManager().switchPoppedRegisters();
+
     }
 
     @Override

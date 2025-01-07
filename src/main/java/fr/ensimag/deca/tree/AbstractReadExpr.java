@@ -1,6 +1,13 @@
 package fr.ensimag.deca.tree;
 
 
+import fr.ensimag.deca.DecacCompiler;
+import fr.ensimag.deca.codegen.IoError;
+import fr.ensimag.ima.pseudocode.NullaryInstruction;
+import fr.ensimag.ima.pseudocode.Register;
+import fr.ensimag.ima.pseudocode.instructions.BOV;
+import fr.ensimag.ima.pseudocode.instructions.LOAD;
+
 /**
  * read...() statement.
  *
@@ -13,5 +20,16 @@ public abstract class AbstractReadExpr extends AbstractExpr {
         super();
     }
 
+    public NullaryInstruction getInstruction() {
+        throw new UnsupportedOperationException();
+    }
 
+    @Override
+    protected void codeGenInst(DecacCompiler compiler) {
+        compiler.addInstruction(getInstruction());
+        compiler.addInstruction(new BOV(IoError.getInstance().getLabel(compiler)));
+
+        /* On stocke dans un registre disponible */
+        compiler.addInstruction(new LOAD(Register.R1, compiler.getRegisterManager().getAvailableRegister()));
+    }
 }

@@ -131,6 +131,7 @@ public abstract class AbstractExpr extends AbstractInst {
         codeGenInst(compiler);
         GPRegister reg = compiler.getRegisterManager().popRegister();
         compiler.addInstruction(new LOAD(reg, Register.R1));
+        compiler.getRegisterManager().switchPoppedRegisters();
 
         /* On affiche avec le bon type */
         Type t = getType();

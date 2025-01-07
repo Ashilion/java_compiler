@@ -42,6 +42,7 @@ public class Divide extends AbstractOpArith {
             compiler.addInstruction(new DIV(rightReg, leftReg));
         }
         compiler.addInstruction(new BOV(DivisionByZeroError.getInstance().getLabel(compiler)));
+        compiler.getRegisterManager().switchPoppedRegisters();
     }
 
     @Override

@@ -53,6 +53,7 @@ public class Modulo extends AbstractOpArith {
 
         compiler.addInstruction(new REM(rightReg, leftReg));
         compiler.addInstruction(new BOV(DivisionByZeroError.getInstance().getLabel(compiler)));
+        compiler.getRegisterManager().switchPoppedRegisters();
     }
 
 

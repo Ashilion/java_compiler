@@ -37,6 +37,7 @@ public class Or extends AbstractOpBool {
         this.getLeftOperand().codeGenInst(compiler);
         compiler.addInstruction(new CMP(0, compiler.getRegisterManager().popRegister()));
         compiler.addInstruction(new BEQ(firstFalse)); // si le premier dans le ou est faux on test le 2e
+        compiler.getRegisterManager().switchPoppedRegisters();
 
         // si c'est vrai on met 1 dans R1 pui on termine
         compiler.addInstruction(new LOAD(1, compiler.getRegisterManager().peekRegister()));
@@ -47,6 +48,7 @@ public class Or extends AbstractOpBool {
         this.getRightOperand().codeGenInst(compiler);
         compiler.addInstruction(new CMP(0, compiler.getRegisterManager().popRegister()));
         compiler.addInstruction(new BEQ(returnFalse)); // si le deuxieme est faux on ret faux
+        compiler.getRegisterManager().switchPoppedRegisters();
 
         compiler.addInstruction(new LOAD(1, compiler.getRegisterManager().peekRegister()));
         compiler.addInstruction(new BRA(finOR));

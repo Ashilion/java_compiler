@@ -37,11 +37,13 @@ public class And extends AbstractOpBool {
         this.getLeftOperand().codeGenInst(compiler);
         compiler.addInstruction(new CMP(0, compiler.getRegisterManager().popRegister()));
         compiler.addInstruction(new BEQ(returnFalse)); // si le premier dans le et est faux ontermine
+        compiler.getRegisterManager().switchPoppedRegisters();
 
         // on teste le 2e opérande
         this.getRightOperand().codeGenInst(compiler);
         compiler.addInstruction(new CMP(0, compiler.getRegisterManager().popRegister()));
         compiler.addInstruction(new BEQ(returnFalse)); // si le deuxieme est faux on ret faux
+        compiler.getRegisterManager().switchPoppedRegisters();
 
         compiler.addInstruction(new LOAD(1, compiler.getRegisterManager().peekRegister()));
         compiler.addInstruction(new BRA(finAND));

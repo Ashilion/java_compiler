@@ -38,12 +38,14 @@ public class RegisterManager {
     public LinkedList<GPRegister> usedRegisters;
     private int nbPushed; // nombre de registres mis dans la stack
     private final DecacCompiler compiler; // compiler pour l
+    private LinkedList<GPRegister> poppedRegisters;
 
     public RegisterManager(int nbRegisters, DecacCompiler compiler) {
         registers = new GPRegister[nbRegisters];
         nbPushed = 0;
         this.compiler = compiler;
         this.usedRegisters = new LinkedList<>();
+        this.poppedRegisters = new LinkedList<>();
 
         /* R0 et R1 ne sont pas gérés ici */
         registers[0] = null;
@@ -61,19 +63,30 @@ public class RegisterManager {
     public GPRegister popRegister() {
         GPRegister res = usedRegisters.pop();
 
-        /* Il faut remettre la bonne valeur dans le registre */
+        /* Il faudra remettre la bonne valeur dans le registre */
         if (nbPushed > 0) {
             /*
-             * On charge la valeur au sommet de la pile dans le registre qui
-             * vient d'être libéré.
-             * Ensuite, on replace ce registre en bas de la pile.
+             * Si on a du push des valeurs dans la pile, il faudra remettre
+             * cette valeur dans le registre que l'on est entrain de libérer
+             * On ne le fait pas tout de suite (sinon la valeur actuelle du registre
+             * serait immédiatement perdue). Une fois que la valeur du registre
+             * retourné a été "consommée", il faudra y remettre sa valeur originelle
+             * (qui est dans la pile) en utilisant `switchPoppedRegisters`
              */
-            compiler.addInstruction(new POP(res));
             usedRegisters.add(res);
+            poppedRegisters.add(res);
             nbPushed--;
         } else res.setIsUsed(false);
 
         return res;
+    }
+
+
+    public void switchPoppedRegisters() {
+        while (!poppedRegisters.isEmpty()) {
+            GPRegister reg = poppedRegisters.pop();
+            compiler.addInstruction(new POP(reg));
+        }
     }
 
     public GPRegister peekRegister() {

@@ -48,6 +48,7 @@ public abstract class AbstractOpCmp extends AbstractBinaryExpr {
         GPRegister leftReg = compiler.getRegisterManager().peekRegister();
 
         compiler.addInstruction(new CMP(rightReg, leftReg));
+        compiler.getRegisterManager().switchPoppedRegisters();
 
         // Chaque classe fille implémentera sa partie spécifique
 

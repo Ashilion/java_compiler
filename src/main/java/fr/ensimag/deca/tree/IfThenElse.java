@@ -66,6 +66,7 @@ public class IfThenElse extends AbstractInst {
         Label finLabel = new Label("FIN"+pos.toStringEscape());
         condition.codeGenInst(compiler);
         compiler.addInstruction(new CMP(0, compiler.getRegisterManager().popRegister()));
+        compiler.getRegisterManager().switchPoppedRegisters();
         compiler.addInstruction(new BEQ(elseLabel));
         thenBranch.codeGenListInst(compiler);
         compiler.addInstruction(new BRA(finLabel));

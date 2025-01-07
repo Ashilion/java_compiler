@@ -77,6 +77,7 @@ public class Assign extends AbstractBinaryExpr {
                 compiler.getRegisterManager().popRegister(),
                 getLeftOperand().getAdress()
         ));
+        compiler.getRegisterManager().switchPoppedRegisters();
     }
 
 
