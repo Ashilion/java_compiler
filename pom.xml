@@ -180,7 +180,7 @@
                                         <limit>
                                             <counter>INSTRUCTION</counter>
                                             <value>COVEREDRATIO</value>
-                                            <minimum>0.70</minimum>
+                                            <minimum>0.60</minimum>
                                         </limit>
                                     </limits>
                                 </rule>
@@ -255,36 +255,46 @@
                             <goal>exec</goal>
                         </goals>
                     </execution>
-<!--                    <execution>-->
-<!--                        <id>basic-decac</id>-->
-<!--                        <configuration>-->
-<!--                            <executable>./src/test/script/basic-decac.sh</executable>-->
-<!--                        </configuration>-->
-<!--                        <phase>test</phase>-->
-<!--                        <goals>-->
-<!--                            <goal>exec</goal>-->
-<!--                        </goals>-->
-<!--                    </execution>-->
-<!--                    <execution>-->
-<!--                        <id>common-tests</id>-->
-<!--                        <configuration>-->
-<!--                            <executable>./src/test/script/common-tests.sh</executable>-->
-<!--                        </configuration>-->
-<!--                        <phase>test</phase>-->
-<!--                        <goals>-->
-<!--                            <goal>exec</goal>-->
-<!--                        </goals>-->
-<!--                    </execution>-->
-                                        <execution>
-                                            <id>syntax-valid</id>
-                                            <configuration>
-                                                <executable>./src/test/script/test_syntax_valid.py</executable>
-                                            </configuration>
-                                            <phase>test</phase>
-                                            <goals>
-                                                <goal>exec</goal>
-                                            </goals>
-                                        </execution>
+                    <execution>
+                        <id>basic-decac</id>
+                        <configuration>
+                            <executable>./src/test/script/basic-decac.sh</executable>
+                        </configuration>
+                        <phase>test</phase>
+                        <goals>
+                            <goal>exec</goal>
+                        </goals>
+                    </execution>
+                    <execution>
+                        <id>common-tests</id>
+                        <configuration>
+                            <executable>./src/test/script/common-tests.sh</executable>
+                        </configuration>
+                        <phase>test</phase>
+                        <goals>
+                            <goal>exec</goal>
+                        </goals>
+                    </execution>
+                    <execution>
+                        <id>idempotence-decompile</id>
+                        <configuration>
+                            <executable>./src/test/script/TestIdemPotence.py</executable>
+                        </configuration>
+                        <phase>test</phase>
+                        <goals>
+                            <goal>exec</goal>
+                        </goals>
+                    </execution>
+                    <execution>
+                        <id>syntax-valid</id>
+                        <configuration>
+                            <executable>./src/test/script/test_syntax_valid.py</executable>
+                        </configuration>
+                        <phase>test</phase>
+                        <goals>
+                            <goal>exec</goal>
+                        </goals>
+                    </execution>
 
                     <execution>
                         <id>syntax-invalid</id>

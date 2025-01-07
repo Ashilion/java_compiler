@@ -7,8 +7,7 @@ from colorama import Fore, Style, init
 
 init(autoreset=True)
 
-valid_dir = Path("src/test/deca/milestones/no-obj-lang/valid")
-output_dir = Path("src/test/deca/milestones/no-obj-lang/output")
+valid_dir = Path("src/test/deca/codegen/valid")
 
 # Variables pour le resume
 passed_tests = 0
@@ -48,7 +47,7 @@ for deca_file in valid_dir.glob("*.deca"):
         # Comparer les résultats des deux exécutions
         if recompile_process.stdout == compile_process.stdout:
             print(f"{Fore.GREEN}Test passed for {deca_file.name}. Output matches")
-            print(f"{Fore.WHITE}Both: {compile_process.stdout}")
+            # print(f"{Fore.WHITE}Both: {compile_process.stdout}")
             passed_tests+=1
         else:
             print(f"{Fore.RED}Test failed for {deca_file.name}.")
@@ -93,7 +92,7 @@ for deca_file in valid_dir.glob("*.deca"):
 
             if original_content == recompiled_content:
                 print(f"{Fore.GREEN}Test passed for {deca_file.name} (without -p). .ass files match.")
-                print(f"{Fore.WHITE}Both: {original_content}")
+                # print(f"{Fore.WHITE}Both: {original_content}")
                 passed_tests_ima += 1
             else:
                 print(f"{Fore.RED}Test failed for {deca_file.name} (without -p). .ass files differ.")

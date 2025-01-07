@@ -1,5 +1,5 @@
 // Affiche des quotes dans le string
-// Résultats
+// Resultats:
 // Nous sommes l'équipe "GL HF"
 {
     println("Nous sommes l'équipe \"GL HF\"");
