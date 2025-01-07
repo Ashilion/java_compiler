@@ -43,22 +43,4 @@ public abstract class AbstractOpBool extends AbstractBinaryExpr {
         setType(compiler.environmentType.BOOLEAN);
         return compiler.environmentType.BOOLEAN;
     }
-    @Override
-    protected void codeGenInst(DecacCompiler compiler) {
-        /*
-         * Le patron est toujours le même pour les opérateurs
-         * arithmétiques:
-         *  1 - On génère le résultat de l'opérande droit
-         *  2 - On l'empile
-         *  3 - On génère le résultat de l'opérande gauche
-         *  4 - On applique l'opération (donc dans la sous-classe fille)
-         */
-        getRightOperand().codeGenInst(compiler);
-        compiler.addInstruction(new PUSH(GPRegister.R1));
-        getLeftOperand().codeGenInst(compiler);
-
-        // Chaque classe fille implémentera sa partie spécifique
-
-    }
-
 }

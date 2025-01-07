@@ -2,11 +2,11 @@ package fr.ensimag.deca.tree;
 
 
 import fr.ensimag.deca.DecacCompiler;
-import fr.ensimag.ima.pseudocode.GPRegister;
 import fr.ensimag.ima.pseudocode.Label;
 import fr.ensimag.ima.pseudocode.instructions.BEQ;
 import fr.ensimag.ima.pseudocode.instructions.BRA;
 import fr.ensimag.ima.pseudocode.instructions.CMP;
+import fr.ensimag.ima.pseudocode.instructions.LOAD;
 
 /**
  *
@@ -35,19 +35,19 @@ public class And extends AbstractOpBool {
         BooleanLiteral falseLiteral = new BooleanLiteral(false);
 
         this.getLeftOperand().codeGenInst(compiler);
-        compiler.addInstruction(new CMP(0, GPRegister.R1));
+        compiler.addInstruction(new CMP(0, compiler.getRegisterManager().popRegister()));
         compiler.addInstruction(new BEQ(returnFalse)); // si le premier dans le et est faux ontermine
 
         // on teste le 2e opérande
         this.getRightOperand().codeGenInst(compiler);
-        compiler.addInstruction(new CMP(0, GPRegister.R1));
+        compiler.addInstruction(new CMP(0, compiler.getRegisterManager().popRegister()));
         compiler.addInstruction(new BEQ(returnFalse)); // si le deuxieme est faux on ret faux
 
-        trueLiteral.codeGenInst(compiler);
+        compiler.addInstruction(new LOAD(1, compiler.getRegisterManager().peekRegister()));
         compiler.addInstruction(new BRA(finAND));
 
         compiler.addLabel(returnFalse);
-        falseLiteral.codeGenInst(compiler);
+        compiler.addInstruction(new LOAD(0, compiler.getRegisterManager().peekRegister()));
 
         compiler.addLabel(finAND);
     }

@@ -5,10 +5,7 @@ import fr.ensimag.deca.DecacCompiler;
 import fr.ensimag.ima.pseudocode.GPRegister;
 import fr.ensimag.ima.pseudocode.Label;
 import fr.ensimag.ima.pseudocode.RegisterOffset;
-import fr.ensimag.ima.pseudocode.instructions.BEQ;
-import fr.ensimag.ima.pseudocode.instructions.BRA;
-import fr.ensimag.ima.pseudocode.instructions.CMP;
-import fr.ensimag.ima.pseudocode.instructions.SUBSP;
+import fr.ensimag.ima.pseudocode.instructions.*;
 import org.antlr.v4.runtime.atn.SemanticContext;
 
 /**
@@ -38,24 +35,24 @@ public class Or extends AbstractOpBool {
         BooleanLiteral falseLiteral = new BooleanLiteral(false);
 
         this.getLeftOperand().codeGenInst(compiler);
-        compiler.addInstruction(new CMP(0, GPRegister.R1));
+        compiler.addInstruction(new CMP(0, compiler.getRegisterManager().popRegister()));
         compiler.addInstruction(new BEQ(firstFalse)); // si le premier dans le ou est faux on test le 2e
 
         // si c'est vrai on met 1 dans R1 pui on termine
-        trueLiteral.codeGenInst(compiler);
+        compiler.addInstruction(new LOAD(1, compiler.getRegisterManager().peekRegister()));
         compiler.addInstruction(new BRA(finOR));
 
         // on teste le 2e opérande
         compiler.addLabel(firstFalse);
         this.getRightOperand().codeGenInst(compiler);
-        compiler.addInstruction(new CMP(0, GPRegister.R1));
+        compiler.addInstruction(new CMP(0, compiler.getRegisterManager().popRegister()));
         compiler.addInstruction(new BEQ(returnFalse)); // si le deuxieme est faux on ret faux
 
-        trueLiteral.codeGenInst(compiler);
+        compiler.addInstruction(new LOAD(1, compiler.getRegisterManager().peekRegister()));
         compiler.addInstruction(new BRA(finOR));
 
         compiler.addLabel(returnFalse);
-        falseLiteral.codeGenInst(compiler);
+        compiler.addInstruction(new LOAD(0, compiler.getRegisterManager().peekRegister()));
 
         compiler.addLabel(finOR);
     }

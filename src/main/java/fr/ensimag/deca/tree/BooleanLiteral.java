@@ -40,7 +40,7 @@ public class BooleanLiteral extends AbstractExpr {
 
     @Override
     protected void codeGenInst(DecacCompiler compiler) {
-        compiler.addInstruction(new LOAD(new ImmediateInteger(value ? 1 : 0), GPRegister.R1));
+        compiler.addInstruction(new LOAD(new ImmediateInteger(value ? 1 : 0), compiler.getRegisterManager().getAvailableRegister()));
     }
 
     @Override
