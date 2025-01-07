@@ -1,8 +1,0 @@
-{
-    int x, y = 3;
-
-    x = y * 2;
-    println("(x, y) = (", x, ", ", y, ")");
-    x = 2;
-    println("x vaut maintenant ", x);
-}

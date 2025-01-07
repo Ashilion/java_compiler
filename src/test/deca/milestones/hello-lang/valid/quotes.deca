@@ -1,4 +1,0 @@
-// Affiche des quotes dans le string
-{
-    println("Nous sommes l'équipe \"GL HF\"");
-}
