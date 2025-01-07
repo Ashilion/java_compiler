@@ -4,10 +4,11 @@ import os
 import subprocess
 from pathlib import Path
 from colorama import Fore, Style, init
+import re
 
 init(autoreset=True)
 
-valid_dir = Path("src/test/deca/milestones/no-obj-lang/valid")
+valid_dir = Path("src/test/deca/codegen/valid")
 output_dir = Path("src/test/deca/milestones/no-obj-lang/output")
 
 # Variables pour le resume
@@ -19,6 +20,31 @@ skipped_tests = 0
 if not valid_dir.is_dir():
     print(f"{Fore.RED}Error: {valid_dir} does not exist.")
     exit(1)
+
+def extract_results(text):
+    if "Resultats:" not in text:
+        return None
+
+    lines = text.split('\n')
+    results = []
+    in_results = False
+
+    for line in lines:
+        line = line.strip()
+
+        if "Resultats:" in line:
+            in_results = True
+            continue
+
+        if in_results and ("Historique:" in line or not line.startswith("//")):
+            break
+
+        if in_results:
+            clean_line = line.replace("//", "").strip()
+            if clean_line:
+                results.append(clean_line)
+
+    return "" if not results else "\n".join(results)
 
 # parcourir tous les fichiers deca du dossier correspondant
 for deca_file in valid_dir.glob("*.deca"):
@@ -64,10 +90,32 @@ for deca_file in valid_dir.glob("*.deca"):
 
 
 
-        # Lire le fichier output
-        expected_file = output_dir / deca_file.with_suffix(".output").name
-        if not expected_file.is_file():
-            # Compare output to "ok" if no expected file exists
+#         # Lire le fichier output
+#         expected_file = output_dir / deca_file.with_suffix(".output").name
+#         if not expected_file.is_file():
+#             # Compare output to "ok" if no expected file exists
+#             if actual_output.strip() == "ok":
+#                 print(f"{Fore.GREEN}Test passed for {deca_file.name}. Output matches 'ok'.")
+#                 passed_tests += 1
+#             else:
+#                 print(f"{Fore.RED}Test failed for {deca_file.name}.")
+#                 print(f"{Fore.CYAN}Expected: 'ok'")
+#                 print(f"{Fore.YELLOW}Actual: {actual_output}")
+#                 failed_tests += 1
+#             # Supprimer le .ass généré
+#             ass_file.unlink()
+#             continue
+#
+#
+#         with expected_file.open("r", encoding="utf-8") as f:
+#             expected_output = f.read().strip()
+
+        with open(deca_file, 'r') as f:
+            content = f.read()
+
+        expected_val = extract_results(content)
+
+        if expected_val is None:
             if actual_output.strip() == "ok":
                 print(f"{Fore.GREEN}Test passed for {deca_file.name}. Output matches 'ok'.")
                 passed_tests += 1
@@ -76,22 +124,17 @@ for deca_file in valid_dir.glob("*.deca"):
                 print(f"{Fore.CYAN}Expected: 'ok'")
                 print(f"{Fore.YELLOW}Actual: {actual_output}")
                 failed_tests += 1
-            # Supprimer le .ass généré
-            ass_file.unlink()
-            continue
 
 
-        with expected_file.open("r", encoding="utf-8") as f:
-            expected_output = f.read().strip()
 
         # Comparer les sorties
-        if actual_output.strip() == expected_output:
+        if actual_output.strip() == expected_val:
             print(f"{Fore.GREEN}Test passed for {deca_file.name}.")
             passed_tests += 1
         else:
             print(f"{Fore.RED}Test failed for {deca_file.name}.")
             print(f"{Fore.CYAN}Expected:")
-            print(f"{Fore.YELLOW}{expected_output}")
+            print(f"{Fore.YELLOW}{expected_val}")
             print(f"{Fore.CYAN}Actual:")
             print(f"{Fore.YELLOW}{actual_output}")
             failed_tests += 1

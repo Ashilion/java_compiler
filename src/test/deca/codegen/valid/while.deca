@@ -1,0 +1,11 @@
+// Description:
+//    boucle while
+// Resultats:
+//    ok
+
+{
+   while(false){
+      println("marche");
+   }
+   println("ok");
+}

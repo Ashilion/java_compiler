@@ -11,7 +11,7 @@
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <java-version>8</java-version>
-        <jacoco.skip>true</jacoco.skip>
+        <jacoco.skip>false</jacoco.skip>
         <jacoco.report_dir>${project.build.directory}/site/jacoco</jacoco.report_dir>
     </properties>
 
@@ -255,10 +255,41 @@
                             <goal>exec</goal>
                         </goals>
                     </execution>
+<!--                    <execution>-->
+<!--                        <id>basic-decac</id>-->
+<!--                        <configuration>-->
+<!--                            <executable>./src/test/script/basic-decac.sh</executable>-->
+<!--                        </configuration>-->
+<!--                        <phase>test</phase>-->
+<!--                        <goals>-->
+<!--                            <goal>exec</goal>-->
+<!--                        </goals>-->
+<!--                    </execution>-->
+<!--                    <execution>-->
+<!--                        <id>common-tests</id>-->
+<!--                        <configuration>-->
+<!--                            <executable>./src/test/script/common-tests.sh</executable>-->
+<!--                        </configuration>-->
+<!--                        <phase>test</phase>-->
+<!--                        <goals>-->
+<!--                            <goal>exec</goal>-->
+<!--                        </goals>-->
+<!--                    </execution>-->
+                                        <execution>
+                                            <id>syntax-valid</id>
+                                            <configuration>
+                                                <executable>./src/test/script/test_syntax_valid.py</executable>
+                                            </configuration>
+                                            <phase>test</phase>
+                                            <goals>
+                                                <goal>exec</goal>
+                                            </goals>
+                                        </execution>
+
                     <execution>
-                        <id>basic-decac</id>
+                        <id>syntax-invalid</id>
                         <configuration>
-                            <executable>./src/test/script/basic-decac.sh</executable>
+                            <executable>./src/test/script/test_syntax_invalid.py</executable>
                         </configuration>
                         <phase>test</phase>
                         <goals>
@@ -266,15 +297,36 @@
                         </goals>
                     </execution>
                     <execution>
-                        <id>common-tests</id>
+                        <id>context-valid</id>
                         <configuration>
-                            <executable>./src/test/script/common-tests.sh</executable>
+                            <executable>./src/test/script/test_context_valid.py</executable>
                         </configuration>
                         <phase>test</phase>
                         <goals>
                             <goal>exec</goal>
                         </goals>
                     </execution>
+                    <execution>
+                        <id>context-invalid</id>
+                        <configuration>
+                            <executable>./src/test/script/test_context_invalid.py</executable>
+                        </configuration>
+                        <phase>test</phase>
+                        <goals>
+                            <goal>exec</goal>
+                        </goals>
+                    </execution>
+                    <execution>
+                        <id>codegen</id>
+                        <configuration>
+                            <executable>./src/test/script/Test.py</executable>
+                        </configuration>
+                        <phase>test</phase>
+                        <goals>
+                            <goal>exec</goal>
+                        </goals>
+                    </execution>
+
                 </executions>
             </plugin>
 

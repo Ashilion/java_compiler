@@ -2,9 +2,11 @@ package fr.ensimag.deca.tree;
 
 
 import fr.ensimag.deca.DecacCompiler;
+import fr.ensimag.deca.codegen.OverflowError;
 import fr.ensimag.ima.pseudocode.GPRegister;
 import fr.ensimag.ima.pseudocode.RegisterOffset;
 import fr.ensimag.ima.pseudocode.instructions.ADD;
+import fr.ensimag.ima.pseudocode.instructions.BOV;
 import fr.ensimag.ima.pseudocode.instructions.SUBSP;
 
 /**
@@ -24,6 +26,9 @@ public class Plus extends AbstractOpArith {
 
 
         compiler.addInstruction(new ADD(new RegisterOffset(0, GPRegister.SP), GPRegister.R1));
+        if(getType().isFloat()){
+            compiler.addInstruction(new BOV(OverflowError.getInstance().getLabel(compiler)));
+        }
         compiler.addInstruction(new SUBSP(1));
     }
 

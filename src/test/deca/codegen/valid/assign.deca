@@ -1,0 +1,12 @@
+//Resultats:
+//          (x, y) = (6, 3)
+//           x vaut maintenant 2
+//
+{
+    int x, y = 3;
+
+    x = y * 2;
+    println("(x, y) = (", x, ", ", y, ")");
+    x = 2;
+    println("x vaut maintenant ", x);
+}

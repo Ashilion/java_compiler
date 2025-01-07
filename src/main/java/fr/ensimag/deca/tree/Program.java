@@ -1,6 +1,7 @@
 package fr.ensimag.deca.tree;
 
 import fr.ensimag.deca.DecacCompiler;
+import fr.ensimag.deca.codegen.ErrorManager;
 import fr.ensimag.deca.context.ContextualError;
 import fr.ensimag.deca.tools.IndentPrintStream;
 import fr.ensimag.ima.pseudocode.instructions.*;
@@ -47,6 +48,9 @@ public class Program extends AbstractProgram {
         compiler.addComment("Main program");
         main.codeGenMain(compiler);
         compiler.addInstruction(new HALT());
+
+        //ajouter les erreurs après le code d'erreur / créer une classe erreur pour pouvoir quelles erreurs ont été utilisé et donc lesquels placer ?
+        compiler.getErrorManager().generateAllErrors(compiler);
     }
 
     @Override
