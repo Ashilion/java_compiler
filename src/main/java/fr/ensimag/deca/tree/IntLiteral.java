@@ -39,7 +39,8 @@ public class IntLiteral extends AbstractExpr {
 
     @Override
     protected void codeGenInst(DecacCompiler compiler) {
-        compiler.addInstruction(new LOAD(new ImmediateInteger(value), GPRegister.R1));
+        GPRegister reg = compiler.getRegisterManager().getAvailableRegister();
+        compiler.addInstruction(new LOAD(new ImmediateInteger(value), reg));
     }
 
 

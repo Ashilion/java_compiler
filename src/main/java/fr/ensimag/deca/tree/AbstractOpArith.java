@@ -40,6 +40,7 @@ public abstract class AbstractOpArith extends AbstractBinaryExpr {
          *  3 - On génère le résultat de l'opérande gauche
          *  4 - On applique l'opération (donc dans la sous-classe fille)
          */
+        getLeftOperand().codeGenInst(compiler);
         getRightOperand().codeGenInst(compiler);
         compiler.addInstruction(new PUSH(GPRegister.R1));
         getLeftOperand().codeGenInst(compiler);

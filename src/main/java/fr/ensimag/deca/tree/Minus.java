@@ -24,11 +24,15 @@ public class Minus extends AbstractOpArith {
         /* On génère le code pour les opérandes droites et gauches */
         super.codeGenInst(compiler);
 
-        compiler.addInstruction(new SUB(new RegisterOffset(0, GPRegister.SP), GPRegister.R1));
+        // partie de droite le plus récent - libéré
+        GPRegister rightReg = compiler.getRegisterManager().popRegister();
+        // partie de gauche ou le resultat sera stocké - reste utilisé
+        GPRegister leftReg = compiler.getRegisterManager().peekRegister();
+
+        compiler.addInstruction(new SUB(rightReg,leftReg));
         if(getType().isFloat()){
             compiler.addInstruction(new BOV(OverflowError.getInstance().getLabel(compiler)));
         }
-        compiler.addInstruction(new SUBSP(1));
     }
 
     @Override

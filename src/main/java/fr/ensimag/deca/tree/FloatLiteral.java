@@ -45,7 +45,7 @@ public class FloatLiteral extends AbstractExpr {
 
     @Override
     protected void codeGenInst(DecacCompiler compiler) {
-        compiler.addInstruction(new LOAD(new ImmediateFloat(value), GPRegister.R1));
+        compiler.addInstruction(new LOAD(new ImmediateFloat(value), compiler.getRegisterManager().getAvailableRegister()));
     }
 
 

@@ -23,11 +23,15 @@ public class Multiply extends AbstractOpArith {
         /* On génère le code pour les opérandes droites et gauches */
         super.codeGenInst(compiler);
 
-        compiler.addInstruction(new MUL(new RegisterOffset(0, GPRegister.SP), GPRegister.R1));
+        // partie de droite le plus récent - libéré
+        GPRegister rightReg = compiler.getRegisterManager().popRegister();
+        // partie de gauche ou le resultat sera stocké - reste utilisé
+        GPRegister leftReg = compiler.getRegisterManager().peekRegister();
+
+        compiler.addInstruction(new MUL(rightReg,leftReg));
         if(getType().isFloat()){
             compiler.addInstruction(new BOV(OverflowError.getInstance().getLabel(compiler)));
         }
-        compiler.addInstruction(new SUBSP(1));
     }
 
     @Override
