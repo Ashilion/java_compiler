@@ -336,6 +336,16 @@
                             <goal>exec</goal>
                         </goals>
                     </execution>
+                    <execution>
+                        <id>interactive</id>
+                        <configuration>
+                            <executable>./src/test/script/test_interactif.py</executable>
+                        </configuration>
+                        <phase>test</phase>
+                        <goals>
+                            <goal>exec</goal>
+                        </goals>
+                    </execution>
 
                 </executions>
             </plugin>

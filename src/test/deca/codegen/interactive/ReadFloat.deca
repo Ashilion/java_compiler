@@ -1,12 +1,16 @@
 // Description:
-//    affichage après un ReadFloat
+//    affichage après un readint
 //
 // Resultats:
-//    erreur
+//    4
 //
 // Historique:
 //    cree le 19/12/2024
+//
+// Input:
+//    1.5
 
 {
-   println("100 / nb_que_vous_voulez = ", 100/readFloat());
+    int x = 2.5+readFloat();
+   println(x);
 }
