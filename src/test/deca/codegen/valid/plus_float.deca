@@ -1,0 +1,7 @@
+// Test du plus float
+// Resultats:
+// 2
+{
+    int x = 0.1 + 1.9;
+    print(x);
+}
