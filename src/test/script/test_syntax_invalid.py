@@ -2,10 +2,7 @@
 
 import subprocess
 from pathlib import Path
-from colorama import Fore, Style, init
-
-# initialise colorama
-init(autoreset=True)
+import sys
 
 
 invalid_dir = Path("src/test/deca/syntax/invalid")
@@ -17,7 +14,7 @@ skipped_tests = 0
 
 
 if not invalid_dir.is_dir():
-    print(f"{Fore.RED}Error: The directory {invalid_dir} does not exist.")
+    print(f"Error: The directory {invalid_dir} does not exist.")
     exit(1)
 
 # parcourir tous les fichiers .deca
@@ -33,19 +30,21 @@ for deca_file in invalid_dir.glob("*.deca"):
 
         # Test du résultat de la commande
         if result.returncode != 0 or "Exception" in result.stderr:
-            print(f"{Fore.GREEN}Expected error detected for {deca_file.name}.")
+            print(f"Expected error detected for {deca_file.name}.")
+            sys.stdout.flush()
             expected_errors_count += 1
         else:
-            print(f"{Fore.RED}Unexpected success for {deca_file.name}!")
+            print(f"Unexpected success for {deca_file.name}!")
+            sys.stdout.flush()
             unexpected_success_count += 1
 
     except Exception as e:
-        print(f"{Fore.RED}Unexpected error while testing {deca_file.name}: {e}")
+        print(f"Unexpected error while testing {deca_file.name}: {e}")
         skipped_tests += 1
 
 # Afficher résumé
 print("\n" + "="*80)
-print(f"{Fore.GREEN}Tests with expected errors: {expected_errors_count}")
-print(f"{Fore.RED}Unexpected successes: {unexpected_success_count}")
-print(f"{Fore.YELLOW}Skipped tests: {skipped_tests}")
+print(f"Tests with expected errors: {expected_errors_count}")
+print(f"Unexpected successes: {unexpected_success_count}")
+print(f"=Skipped tests: {skipped_tests}")
 print("="*80)

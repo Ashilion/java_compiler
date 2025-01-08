@@ -2,10 +2,7 @@
 
 import subprocess
 from pathlib import Path
-from colorama import Fore, Style, init
-
-# Initialisation colorama
-init(autoreset=True)
+import sys
 
 # Paths du repertoire contenant les fichiers .deca
 deca_dir = Path("src/test/deca/syntax/valid")
@@ -16,7 +13,7 @@ error_count = 0
 
 # Verification de l'existence du répertoire
 if not deca_dir.is_dir():
-    print(f"{Fore.RED}Error: The directory {deca_dir} does not exist.")
+    print(f"Error: The directory {deca_dir} does not exist.")
     exit(1)
 
 # Parcourir tous les fichiers deca
@@ -32,21 +29,23 @@ for deca_file in deca_dir.glob("*.deca"):
 
         # Verification de l'output ou du code de retour du test
         if result.returncode == 0 and "Exception" not in result.stderr:
-            print(f"{Fore.GREEN}Success: {deca_file.name}")
+            print(f"Success: {deca_file.name}")
+            sys.stdout.flush()
             success_count += 1
         else:
-            print(f"{Fore.RED}Error in {deca_file.name}:")
+            print(f"Error in {deca_file.name}:")
             # Afficher seulement une ligne de l'erreur
             first_error_line = result.stderr.strip().splitlines()[0]
-            print(f"{Fore.YELLOW}{first_error_line}")
+            print(f"{first_error_line}")
+            sys.stdout.flush()
             error_count += 1
 
     except Exception as e:
-        print(f"{Fore.RED}Unexpected error while testing {deca_file.name}: {e}")
+        print(f"Unexpected error while testing {deca_file.name}: {e}")
         error_count += 1
 
 # resumé des tests
 print("\n" + "="*80)
-print(f"{Fore.GREEN}Successes: {success_count}")
-print(f"{Fore.RED}Errors: {error_count}")
+print(f"Successes: {success_count}")
+print(f"Errors: {error_count}")
 print("="*80)
