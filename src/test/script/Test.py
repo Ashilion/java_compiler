@@ -1,12 +1,9 @@
 #!/usr/bin/python3
 
-import os
+import sys
 import subprocess
 from pathlib import Path
-from colorama import Fore, Style, init
 import re
-
-init(autoreset=True)
 
 valid_dir = Path("src/test/deca/codegen/valid")
 output_dir = Path("src/test/deca/milestones/no-obj-lang/output")
@@ -18,7 +15,7 @@ skipped_tests = 0
 
 
 if not valid_dir.is_dir():
-    print(f"{Fore.RED}Error: {valid_dir} does not exist.")
+    print(f"Error: {valid_dir} does not exist.")
     exit(1)
 
 def extract_results(text):
@@ -62,8 +59,9 @@ for deca_file in valid_dir.glob("*.deca"):
 
         # Verifie qu'il n'y a pas d'erreur a la compilation
         if compile_process.returncode != 0:
-            print(f"{Fore.RED}Compilation failed for {deca_file.name}:")
-            print(f"{Fore.YELLOW}{compile_process.stderr}")
+            print(f"Compilation failed for {deca_file.name}:")
+            print(f"{compile_process.stderr}")
+            sys.stdout.flush()
             skipped_tests += 1
             continue
 
@@ -80,8 +78,9 @@ for deca_file in valid_dir.glob("*.deca"):
 
         # Vérifie que la commande ima marche
         if ima_process.returncode != 0:
-            print(f"{Fore.RED}Execution failed for {ass_file.name}:")
-            print(f"{Fore.YELLOW}{ima_process.stderr}")
+            print(f"Execution failed for {ass_file.name}:")
+            print(f"{ima_process.stderr}")
+            sys.stdout.flush()
             failed_tests += 1
 
             # Supprimer le .ass généré
@@ -99,7 +98,7 @@ for deca_file in valid_dir.glob("*.deca"):
 #                 passed_tests += 1
 #             else:
 #                 print(f"{Fore.RED}Test failed for {deca_file.name}.")
-#                 print(f"{Fore.CYAN}Expected: 'ok'")
+#                 print(f"Expected: 'ok'")
 #                 print(f"{Fore.YELLOW}Actual: {actual_output}")
 #                 failed_tests += 1
 #             # Supprimer le .ass généré
@@ -117,26 +116,30 @@ for deca_file in valid_dir.glob("*.deca"):
 
         if expected_val is None:
             if actual_output.strip() == "ok":
-                print(f"{Fore.GREEN}Test passed for {deca_file.name}. Output matches 'ok'.")
+                print(f"Test passed for {deca_file.name}. Output matches 'ok'.")
+                sys.stdout.flush()
                 passed_tests += 1
             else:
-                print(f"{Fore.RED}Test failed for {deca_file.name}.")
-                print(f"{Fore.CYAN}Expected: 'ok'")
-                print(f"{Fore.YELLOW}Actual: {actual_output}")
+                print(f"Test failed for {deca_file.name}.")
+                print(f"Expected: 'ok'")
+                print(f"Actual: {actual_output}")
+                sys.stdout.flush()
                 failed_tests += 1
 
 
 
         # Comparer les sorties
         if actual_output.strip() == expected_val:
-            print(f"{Fore.GREEN}Test passed for {deca_file.name}.")
+            print(f"Test passed for {deca_file.name}.")
+            sys.stdout.flush()
             passed_tests += 1
         else:
-            print(f"{Fore.RED}Test failed for {deca_file.name}.")
-            print(f"{Fore.CYAN}Expected:")
-            print(f"{Fore.YELLOW}{expected_val}")
-            print(f"{Fore.CYAN}Actual:")
-            print(f"{Fore.YELLOW}{actual_output}")
+            print(f"Test failed for {deca_file.name}.")
+            print(f"Expected:")
+            print(f"{expected_val}")
+            print(f"Actual:")
+            print(f"{actual_output}")
+            sys.stdout.flush()
             failed_tests += 1
 
         # Supprimer le .ass généré
@@ -148,7 +151,7 @@ for deca_file in valid_dir.glob("*.deca"):
 
 # Display summary
 print("\n" + "="*80)
-print(f"{Fore.GREEN}Tests passed: {passed_tests}")
-print(f"{Fore.RED}Tests failed: {failed_tests}")
-print(f"{Fore.YELLOW}Tests skipped: {skipped_tests}")
+print(f"Tests passed: {passed_tests}")
+print(f"Tests failed: {failed_tests}")
+print(f"Tests skipped: {skipped_tests}")
 print("="*80)

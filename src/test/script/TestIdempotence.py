@@ -1,11 +1,8 @@
 #!/usr/bin/python3
 
-import os
+import sys
 import subprocess
 from pathlib import Path
-from colorama import Fore, Style, init
-
-init(autoreset=True)
 
 valid_dir = Path("src/test/deca/codegen/valid")
 
@@ -18,7 +15,7 @@ passed_tests_ima = 0
 failed_tests_ima = 0
 
 if not valid_dir.is_dir():
-    print(f"{Fore.RED}Error: {valid_dir} does not exist.")
+    print(f"Error: {valid_dir} does not exist.")
     exit(1)
 
 # parcourir tous les fichiers deca du dossier correspondant
@@ -46,14 +43,16 @@ for deca_file in valid_dir.glob("*.deca"):
 
         # Comparer les résultats des deux exécutions
         if recompile_process.stdout == compile_process.stdout:
-            print(f"{Fore.GREEN}Test passed for {deca_file.name}. Output matches")
+            print(f"Test passed for {deca_file.name}. Output matches")
+            sys.stdout.flush()
             # print(f"{Fore.WHITE}Both: {compile_process.stdout}")
             passed_tests+=1
         else:
-            print(f"{Fore.RED}Test failed for {deca_file.name}.")
-            print(f"{Fore.CYAN}First: {compile_process.stdout}")
-            print(f"{Fore.YELLOW}Second: {recompile_process.stdout}")
+            print(f"Test failed for {deca_file.name}.")
+            print(f"First: {compile_process.stdout}")
+            print(f"Second: {recompile_process.stdout}")
             failed_tests+=1
+            sys.stdout.flush()
 
 # Compiler sans le paramètre `-p` (génère un fichier .ass)
         compile_process_withoutArg = subprocess.run(
@@ -66,7 +65,7 @@ for deca_file in valid_dir.glob("*.deca"):
         # Vérifier si le fichier .ass a été généré
         generated_ass_file = valid_dir / f"{deca_file.stem}.ass"
         if not generated_ass_file.exists():
-            print(f"{Fore.RED}Compilation failed for {deca_file.name} (no .ass file created).")
+            print(f"Compilation failed for {deca_file.name} (no .ass file created).")
             failed_tests_ima += 1
             continue
 
@@ -91,13 +90,13 @@ for deca_file in valid_dir.glob("*.deca"):
             recompiled_content = recompiled_ass.read()
 
             if original_content == recompiled_content:
-                print(f"{Fore.GREEN}Test passed for {deca_file.name} (without -p). .ass files match.")
+                print(f"Test passed for {deca_file.name} (without -p). .ass files match.")
                 # print(f"{Fore.WHITE}Both: {original_content}")
                 passed_tests_ima += 1
             else:
-                print(f"{Fore.RED}Test failed for {deca_file.name} (without -p). .ass files differ.")
-                print(f"{Fore.CYAN}Original .ass:\n{original_content}")
-                print(f"{Fore.YELLOW}Recompiled .ass:\n{recompiled_content}")
+                print(f"Test failed for {deca_file.name} (without -p). .ass files differ.")
+                print(f"Original .ass:\n{original_content}")
+                print(f"Recompiled .ass:\n{recompiled_content}")
                 failed_tests_ima += 1
 
     except Exception as e:
@@ -108,11 +107,11 @@ for deca_file in valid_dir.glob("*.deca"):
 
 # Display summary
 print("\n" + "="*80)
-print(f"{Fore.GREEN}Tests passed for decompile of the decompiled: {passed_tests}")
-print(f"{Fore.RED}Tests failed for decompile of the decompiled: {failed_tests}")
+print(f"Tests passed for decompile of the decompiled: {passed_tests}")
+print(f"Tests failed for decompile of the decompiled: {failed_tests}")
 print("="*80)
 # Display summary ima
-print(f"{Fore.GREEN}Tests passed for assembly (ima): {passed_tests_ima}")
-print(f"{Fore.RED}Tests failed for assembly (ima): {failed_tests_ima}")
-print(f"{Fore.YELLOW}Tests skipped for both (decompile and ima): {skipped_tests}")
+print(f"Tests passed for assembly (ima): {passed_tests_ima}")
+print(f"Tests failed for assembly (ima): {failed_tests_ima}")
+print(f"Tests skipped for both (decompile and ima): {skipped_tests}")
 print("="*80)
