@@ -7,8 +7,13 @@ import fr.ensimag.deca.context.ContextualError;
 import fr.ensimag.deca.context.EnvironmentExp;
 import fr.ensimag.deca.tools.DecacInternalError;
 import fr.ensimag.deca.tools.IndentPrintStream;
-import fr.ensimag.ima.pseudocode.Label;
 import java.io.PrintStream;
+
+import fr.ensimag.ima.pseudocode.GPRegister;
+import fr.ensimag.ima.pseudocode.Register;
+import fr.ensimag.ima.pseudocode.instructions.LOAD;
+import fr.ensimag.ima.pseudocode.instructions.WFLOAT;
+import fr.ensimag.ima.pseudocode.instructions.WINT;
 import org.apache.commons.lang.Validate;
 
 /**
@@ -114,7 +119,24 @@ public abstract class AbstractExpr extends AbstractInst {
      * @param compiler
      */
     protected void codeGenPrint(DecacCompiler compiler) {
-        throw new UnsupportedOperationException("not yet implemented");
+
+        /*
+         * Pour afficher une expression on fait toujours la même chose:
+         *  1 - On calcule l'expression (codeGenInst)
+         *  2 - On affiche l'expression.
+         *
+         * Il faut récupérer le registre dans lequel est stocké le résultat
+         * en utilisant le pop.
+         */
+        codeGenInst(compiler);
+        GPRegister reg = compiler.getRegisterManager().popRegister();
+        compiler.addInstruction(new LOAD(reg, Register.R1));
+        compiler.getRegisterManager().switchPoppedRegisters();
+
+        /* On affiche avec le bon type */
+        Type t = getType();
+        if (t.isFloat()) compiler.addInstruction(new WFLOAT());
+        else compiler.addInstruction(new WINT());
     }
 
     @Override

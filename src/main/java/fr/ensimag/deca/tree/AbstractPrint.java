@@ -1,14 +1,12 @@
 package fr.ensimag.deca.tree;
 
 import fr.ensimag.deca.context.Type;
-import fr.ensimag.deca.context.FloatType;
-import fr.ensimag.deca.context.IntType;
 import fr.ensimag.deca.DecacCompiler;
 import fr.ensimag.deca.context.ClassDefinition;
 import fr.ensimag.deca.context.ContextualError;
 import fr.ensimag.deca.context.EnvironmentExp;
 import fr.ensimag.deca.tools.IndentPrintStream;
-import fr.ensimag.ima.pseudocode.Label;
+
 import java.io.PrintStream;
 import org.apache.commons.lang.Validate;
 
@@ -39,7 +37,16 @@ public abstract class AbstractPrint extends AbstractInst {
     protected void verifyInst(DecacCompiler compiler, EnvironmentExp localEnv,
             ClassDefinition currentClass, Type returnType)
             throws ContextualError {
-        throw new UnsupportedOperationException("not yet implemented");
+        for (AbstractExpr a : arguments.getList()) {
+            /* Il faut vérifier le type des expressions affichées */
+            Type typeExpr = a.verifyExpr(compiler, localEnv, currentClass);
+            if (!(typeExpr.isInt() || typeExpr.isFloat() || typeExpr.isString())) {
+                throw new ContextualError(
+                        "Le type n'est pas affichable",
+                        a.getLocation()
+                );
+            }
+        }
     }
 
     @Override
@@ -55,7 +62,10 @@ public abstract class AbstractPrint extends AbstractInst {
 
     @Override
     public void decompile(IndentPrintStream s) {
-        throw new UnsupportedOperationException("not yet implemented");
+            String hexaString = printHex ? "x" : "";
+            s.print("print" + getSuffix() + hexaString +  "(");
+            getArguments().decompile(s);
+            s.print(");");
     }
 
     @Override

@@ -1,0 +1,16 @@
+{
+     float x=8.6;
+     float y=4.5;
+     int z=0;
+     z=z+x;
+     println(z); //8
+     z=0;
+     z=z+x;
+     z=z+y;
+     println(z); //12
+     z=0;
+     z=z+x+y;
+     println(z); //13
+
+
+ }

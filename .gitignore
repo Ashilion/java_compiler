@@ -8,3 +8,10 @@
 .project
 .metadata
 .settings
+
+# Fichiers des IDEs
+.idea
+.vscode
+
+# Fichiers assembleurs produits
+*.ass

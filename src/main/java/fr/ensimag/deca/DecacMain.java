@@ -1,6 +1,11 @@
 package fr.ensimag.deca;
 
 import java.io.File;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.concurrent.*;
+
+import fr.ensimag.ima.pseudocode.Register;
 import org.apache.log4j.Logger;
 
 /**
@@ -26,17 +31,55 @@ public class DecacMain {
             System.exit(1);
         }
         if (options.getPrintBanner()) {
-            throw new UnsupportedOperationException("decac -b not yet implemented");
+            System.out.println("------------------------------------------------------");
+            System.out.println("|            GROUPE DE TD 10 - GROUPE 52             |");
+            System.out.println("|Compose de :                                        |");
+            System.out.println("|          EUZEBY Raphael (Chef de Projet)           |");
+            System.out.println("|        AROCK Elodie (Responsable des suivis)       |");
+            System.out.println("|      HAVET Leonard (Responsable des reunions)      |");
+            System.out.println("|         LEGRAND Hugo (Responsable Qualite)         |");
+            System.out.println("|       SEDKAOUI Mathis (Responsable Technique)      |");
+            System.out.println("------------------------------------------------------");
+            System.exit(0);
         }
         if (options.getSourceFiles().isEmpty()) {
-            throw new UnsupportedOperationException("decac without argument not yet implemented");
+            options.displayUsage();
         }
+        LOG.info("le nombre de registre est fixé à "+options.getRegisters());
         if (options.getParallel()) {
-            // A FAIRE : instancier DecacCompiler pour chaque fichier à
-            // compiler, et lancer l'exécution des méthodes compile() de chaque
-            // instance en parallèle. Il est conseillé d'utiliser
-            // java.util.concurrent de la bibliothèque standard Java.
-            throw new UnsupportedOperationException("Parallel build not yet implemented");
+            ExecutorService executor = Executors.newFixedThreadPool(Runtime.getRuntime().availableProcessors());
+            List<Future<Boolean>> futures = new ArrayList<>();
+
+            try {
+                for (File source : options.getSourceFiles()) {
+                    Future<Boolean> future = executor.submit(() -> {
+                        LOG.info("Thread lancé : " + Thread.currentThread().getName());
+                        DecacCompiler compiler = new DecacCompiler(options, source);
+                        return compiler.compile();
+                    });
+                    futures.add(future);
+                }
+
+                for (Future<Boolean> future : futures) {
+                    try {
+                        if (future.get()) {
+                            error = true;
+                        }
+                    } catch (ExecutionException e) {
+                        LOG.error("Erreur lors de la compilation : " + e.getCause());
+                        error = true;
+                    }
+                }
+
+                if (error) {
+                    LOG.error("Compilation échouée pour un ou plusieurs fichiers.");
+                }
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+                LOG.error("La compilation a été interrompue.");
+            } finally {
+                executor.shutdown();
+            }
         } else {
             for (File source : options.getSourceFiles()) {
                 DecacCompiler compiler = new DecacCompiler(options, source);

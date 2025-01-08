@@ -1,5 +1,10 @@
 package fr.ensimag.deca.tree;
 
+import fr.ensimag.deca.DecacCompiler;
+import fr.ensimag.deca.context.ClassDefinition;
+import fr.ensimag.deca.context.ContextualError;
+import fr.ensimag.deca.context.EnvironmentExp;
+import fr.ensimag.deca.context.Type;
 import fr.ensimag.deca.tools.IndentPrintStream;
 import java.io.PrintStream;
 import org.apache.commons.lang.Validate;
@@ -42,6 +47,15 @@ public abstract class AbstractBinaryExpr extends AbstractExpr {
         this.rightOperand = rightOperand;
     }
 
+    @Override
+    public void replaceChildWith(Tree child, Tree replacement) {
+        if (leftOperand == child) {
+            setLeftOperand((AbstractExpr) replacement);
+        } else if (rightOperand == child) {
+            setRightOperand((AbstractExpr) replacement);
+        }
+    }
+
 
     @Override
     public void decompile(IndentPrintStream s) {
@@ -64,6 +78,33 @@ public abstract class AbstractBinaryExpr extends AbstractExpr {
     protected void prettyPrintChildren(PrintStream s, String prefix) {
         leftOperand.prettyPrint(s, prefix, false);
         rightOperand.prettyPrint(s, prefix, true);
+    }
+
+    public Type verifyExpr(DecacCompiler compiler, EnvironmentExp localEnv,
+                           ClassDefinition currentClass) throws ContextualError {
+        //cette fonction doit être appelée par les sous types pour pouvoir return le bon type(selon OpComp ou OpArith)
+        /* On décore les sous arbres */
+        Type leftType = getLeftOperand().verifyExpr(compiler, localEnv, currentClass);
+        Type rightType = getRightOperand().verifyExpr(compiler, localEnv, currentClass);
+
+        /* On vérifie que les expressions sont des nombres */
+        if (!(leftType.isFloat() || leftType.isInt())) {
+            throw new ContextualError(
+                    "L'expression " + getLeftOperand().decompile() + " n'est pas un nombre",
+                    getLeftOperand().getLocation()
+            );
+        }
+
+        if (!(rightType.isFloat() || rightType.isInt())) {
+            throw new ContextualError(
+                    "L'expression " + getRightOperand().decompile() + " n'est pas un nombre",
+                    getRightOperand().getLocation()
+            );
+        }
+
+        Type.implicitCastIfNeeded(this, getLeftOperand(), rightType, compiler, localEnv, currentClass);
+        Type.implicitCastIfNeeded(this, getRightOperand(), leftType, compiler, localEnv, currentClass);
+        return null;
     }
 
 }

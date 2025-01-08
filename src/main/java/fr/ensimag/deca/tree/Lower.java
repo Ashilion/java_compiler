@@ -1,6 +1,12 @@
 package fr.ensimag.deca.tree;
 
 
+import fr.ensimag.deca.DecacCompiler;
+import fr.ensimag.ima.pseudocode.Register;
+import fr.ensimag.ima.pseudocode.instructions.SGT;
+import fr.ensimag.ima.pseudocode.instructions.SLT;
+import fr.ensimag.ima.pseudocode.instructions.SUBSP;
+
 /**
  *
  * @author gl52
@@ -16,6 +22,14 @@ public class Lower extends AbstractOpIneq {
     @Override
     protected String getOperatorName() {
         return "<";
+    }
+
+
+    @Override
+    protected void codeGenInst(DecacCompiler compiler) {
+        super.codeGenInst(compiler);
+
+        compiler.addInstruction(new SLT(compiler.getRegisterManager().peekRegister()));
     }
 
 }

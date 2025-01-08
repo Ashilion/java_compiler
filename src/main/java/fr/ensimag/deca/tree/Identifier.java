@@ -1,7 +1,6 @@
 package fr.ensimag.deca.tree;
 
 import fr.ensimag.deca.context.Type;
-import fr.ensimag.deca.context.ClassType;
 import fr.ensimag.deca.DecacCompiler;
 import fr.ensimag.deca.context.ClassDefinition;
 import fr.ensimag.deca.context.ContextualError;
@@ -15,8 +14,13 @@ import fr.ensimag.deca.tools.DecacInternalError;
 import fr.ensimag.deca.tools.IndentPrintStream;
 import fr.ensimag.deca.tools.SymbolTable.Symbol;
 import java.io.PrintStream;
+
+import fr.ensimag.ima.pseudocode.DAddr;
+import fr.ensimag.ima.pseudocode.GPRegister;
+import fr.ensimag.ima.pseudocode.Register;
+import fr.ensimag.ima.pseudocode.RegisterOffset;
+import fr.ensimag.ima.pseudocode.instructions.LOAD;
 import org.apache.commons.lang.Validate;
-import org.apache.log4j.Logger;
 
 /**
  * Deca Identifier
@@ -159,6 +163,7 @@ public class Identifier extends AbstractIdentifier {
 
     private Symbol name;
 
+
     public Identifier(Symbol name) {
         Validate.notNull(name);
         this.name = name;
@@ -167,7 +172,23 @@ public class Identifier extends AbstractIdentifier {
     @Override
     public Type verifyExpr(DecacCompiler compiler, EnvironmentExp localEnv,
             ClassDefinition currentClass) throws ContextualError {
-        throw new UnsupportedOperationException("not yet implemented");
+
+        /* On vérifie qu'il existe */
+        ExpDefinition def = localEnv.get(name);
+        if (def == null) {
+            throw new ContextualError(
+                    "L'identifiant " + name + " n'est pas déclaré",
+                    getLocation()
+            );
+        }
+
+        setDefinition(def);
+        setType(def.getType());
+
+        /* verifyExpr ne sera appelé que lorsque l'identifier est utilisé dans une expression, donc utilisé */
+        setUsed();
+
+        return getType();
     }
 
     /**
@@ -176,7 +197,38 @@ public class Identifier extends AbstractIdentifier {
      */
     @Override
     public Type verifyType(DecacCompiler compiler) throws ContextualError {
-        throw new UnsupportedOperationException("not yet implemented");
+        // ToDo: Attention !!! A vérifier
+        setType(getDefinition().getType());
+        return getType();
+        //throw new UnsupportedOperationException("not yet implemented");
+    }
+
+    @Override
+    protected void codeGenInst(DecacCompiler compiler) {
+        /* On charge la variable à partir de son adresse calculée */
+        if (!definition.isExpression()) {
+            throw new DecacInternalError("Identifier " + getName() + " is not an expression");
+        }
+
+        if (definition.isVariable()) {
+            int offset = getVariableDefinition().getOffset();
+            GPRegister reg = compiler.getRegisterManager().getAvailableRegister();
+            compiler.addInstruction(new LOAD(new RegisterOffset(offset, Register.LB), reg));
+        }
+    }
+
+    @Override
+    public DAddr getAdress() {
+        if (definition.isVariable()) {
+            /*
+             * Pour connaître la bonne adresse :
+             * On utilise l'offset que l'on a calculé lors de l'étape B.
+             * Il représente le décalage par rapport à la local-base du bloc courant.
+             */
+            VariableDefinition varDef = getVariableDefinition();
+            return new RegisterOffset(varDef.getOffset(), Register.LB);
+        }
+        throw new DecacInternalError("getAdress() pour " + definition.getNature() + " pas implémenté");
     }
     
     

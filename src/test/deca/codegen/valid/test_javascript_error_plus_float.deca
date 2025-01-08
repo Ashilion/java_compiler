@@ -1,0 +1,11 @@
+//Test de la précision d'operation sur les floats
+//Resultats:
+//ok
+{
+    if(0.1+0.2==0.3){
+        print("ok");
+    }
+    else{
+        print("not ok");
+    }
+}

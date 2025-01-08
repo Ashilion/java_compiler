@@ -9,8 +9,23 @@ import fr.ensimag.deca.tree.Location;
  * @date 01/01/2025
  */
 public class VariableDefinition extends ExpDefinition {
+    /* Décalage depuis la local-base du contexte contenant la variable */
+    private int offset;
     public VariableDefinition(Type type, Location location) {
         super(type, location);
+    }
+
+    public void setOffset(int offset) {
+        this.offset = offset;
+    }
+
+    public int getOffset() {
+        return offset;
+    }
+
+    @Override
+    public boolean isVariable() {
+        return true;
     }
 
     @Override

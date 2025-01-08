@@ -1,5 +1,4 @@
 package fr.ensimag.deca.tree;
-
 /**
  * @author gl52
  * @date 01/01/2025

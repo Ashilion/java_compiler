@@ -1,0 +1,5 @@
+//Test du infinite d'un float pour le assert
+//
+{
+    float a = 1.0e39;
+}

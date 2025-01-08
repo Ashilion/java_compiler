@@ -21,6 +21,26 @@ public abstract class AbstractOpArith extends AbstractBinaryExpr {
     @Override
     public Type verifyExpr(DecacCompiler compiler, EnvironmentExp localEnv,
             ClassDefinition currentClass) throws ContextualError {
-        throw new UnsupportedOperationException("not yet implemented");
+
+        super.verifyExpr(compiler, localEnv, currentClass);
+        setType(getLeftOperand().getType());
+        return getType();
+    }
+
+    @Override
+    protected void codeGenInst(DecacCompiler compiler) {
+        /*
+         * Le patron est toujours le même pour les opérateurs
+         * arithmétiques:
+         *  1 - On génère le résultat de l'opérande droit
+         *  2 - On l'empile
+         *  3 - On génère le résultat de l'opérande gauche
+         *  4 - On applique l'opération (donc dans la sous-classe fille)
+         */
+        getLeftOperand().codeGenInst(compiler);
+        getRightOperand().codeGenInst(compiler);
+
+        // Chaque classe fille implémentera sa partie spécifique
+
     }
 }

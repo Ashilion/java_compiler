@@ -1,0 +1,206 @@
+{
+    int a;
+    int b;
+    int c;
+
+    int d;
+    int e;
+    int f;
+
+    int g;
+    int h;
+    int i;
+
+    int case;
+    int tour;
+    boolean modified;
+    boolean pas_fini;
+    pas_fini = true;
+
+
+
+    a=0;
+    b=0;
+    c=0;
+
+    d=0;
+    e=0;
+    f=0;
+
+    g=0;
+    h=0;
+    i=0;
+
+    tour = 1;
+
+
+    while(pas_fini){
+
+        print(" ");
+        if(a==0){
+            print(" ");
+        }
+        else if(a== 1){
+            print("X");
+        }
+        else{
+            print("O");
+        }
+
+        print(" | ");
+
+        if(b==0){
+                    print(" ");
+                }
+                else if(b== 1){
+                    print("X");
+                }
+                else{
+                    print("O");
+                }
+
+        print(" | ");
+
+        if(c==0){
+                    print(" ");
+                }
+                else if(c== 1){
+                    print("X");
+                }
+                else{
+                    print("O");
+                }
+
+        println("");
+        println("---+---+---");
+        print(" ");
+        if(d==0){
+                    print(" ");
+                }
+                else if(d== 1){
+                    print("X");
+                }
+                else{
+                    print("O");
+                }
+
+                print(" | ");
+
+                if(e==0){
+                            print(" ");
+                        }
+                        else if(e== 1){
+                            print("X");
+                        }
+                        else{
+                            print("O");
+                        }
+
+                print(" | ");
+
+                if(f==0){
+                            print(" ");
+                        }
+                        else if(f== 1){
+                            print("X");
+                        }
+                        else{
+                            print("O");
+                        }
+
+
+        println("");
+        println("---+---+---");
+        print(" ");
+        if(g==0){
+                    print(" ");
+                }
+                else if(g== 1){
+                    print("X");
+                }
+                else{
+                    print("O");
+                }
+
+                print(" | ");
+
+                if(h==0){
+                            print(" ");
+                        }
+                        else if(h== 1){
+                            print("X");
+                        }
+                        else{
+                            print("O");
+                        }
+
+                print(" | ");
+
+                if(i==0){
+                            print(" ");
+                        }
+                        else if(i== 1){
+                            print("X");
+                        }
+                        else{
+                            print("O");
+                        }
+
+
+      println("");
+      println("Entrez une case entre 1 et 9");
+      case = readInt();
+
+      modified = false;
+
+      if(case==1 && a==0){
+        a=tour;
+        modified = true;
+      }
+      else if(case==2 && b == 0 ){
+        b=tour;
+        modified = true;
+      }
+      else if(case==3 && c == 0 ){
+              c=tour;
+              modified = true;
+            }
+      else if(case==4 && d== 0){
+              d=tour;
+              modified = true;
+            }
+      else if(case==5 && e==0){
+              e=tour;
+              modified = true;
+            }
+      else if(case==6 && f ==0 ){
+              f=tour;
+              modified = true;
+            }
+      else if(case==7 && g==0){
+              g=tour;
+              modified = true;
+            }
+      else if(case==8 && h==0){
+              h=tour;
+              modified = true;
+            }
+      else if(case==9 && i==0){
+              i=tour;
+              modified = true;
+            }
+
+      if(tour== 1 && modified){
+        tour = 2;
+      }
+      else if (modified){
+        tour = 1;
+       }
+
+      if(a!=0 && b!=0 && c!=0 && d!=0 && e!=0 && f!=0 && g!=0 && h!= 0 && i!=0){
+        pas_fini = false;
+       }
+    }
+
+    println("Terminé");
+}

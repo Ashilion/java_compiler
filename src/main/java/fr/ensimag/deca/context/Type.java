@@ -1,9 +1,8 @@
 package fr.ensimag.deca.context;
 
-import fr.ensimag.deca.context.ClassType;
-import fr.ensimag.deca.context.ContextualError;
+import fr.ensimag.deca.DecacCompiler;
 import fr.ensimag.deca.tools.SymbolTable.Symbol;
-import fr.ensimag.deca.tree.Location;
+import fr.ensimag.deca.tree.*;
 
 /**
  * Deca Type (internal representation of the compiler)
@@ -67,6 +66,46 @@ public abstract class Type {
     public boolean isClassOrNull() {
         return false;
     }
+
+    /**
+     * Réalise un cast implicit int -> float si nécessaire
+     * @param parent Le noeud parent du noeud à convertir
+     * @param toConvert Le noeud à convertir
+     * @param targetType Le type vers lequel convertir le noeud
+     * @param compiler
+     * @param localEnv
+     * @param currentClass
+     * @return boolean true si un cast a eu lieu
+     */
+    public static void implicitCastIfNeeded(Tree parent, AbstractExpr toConvert, Type targetType,
+                                            DecacCompiler compiler, EnvironmentExp localEnv,
+                                            ClassDefinition currentClass) {
+        /* Check pour les nombres */
+        if (toConvert.getType().isInt() && targetType.isFloat()) {
+            /*
+             * Les instructions arithmétiques d'ima ne s'appliquent qu'à des nombres
+             * du même type (i.e entier avec entier ou float avec float).
+             * Si les expressions n'ont pas le même type, on convertit celle qui est
+             * un entier en float.
+             *
+             * On remplace le noeud concerné par un noed ConvFloat, par exemple:
+             *
+             *              OpArith                                  OpArith
+             *                 │               devient:                 │
+             *        ┌────────┴────────┐                      ┌────────┴────────┐
+             *        │                 │                      │                 │
+             *   Exp(type int)    Exp(type float)           CONVFLOAT      Exp(type float)
+             *                                                 │
+             *                                            Exp(type int)
+             */
+            ConvFloat newChild = new ConvFloat(toConvert);
+            newChild.verifyExpr(compiler, localEnv, currentClass);
+            parent.replaceChildWith(toConvert, newChild);
+        }
+
+    }
+
+
 
     /**
      * Returns the same object, as type ClassType, if possible. Throws

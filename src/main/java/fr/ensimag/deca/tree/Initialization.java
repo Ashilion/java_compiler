@@ -35,13 +35,48 @@ public class Initialization extends AbstractInitialization {
     protected void verifyInitialization(DecacCompiler compiler, Type t,
             EnvironmentExp localEnv, ClassDefinition currentClass)
             throws ContextualError {
-        throw new UnsupportedOperationException("not yet implemented");
+        /* On vérifie que l'expression est du bon type (cast implicit si nécessaire) */
+        Type expType = expression.verifyExpr(compiler, localEnv, currentClass);
+        Type.implicitCastIfNeeded(this, expression, t, compiler, localEnv, currentClass);
+
+        /* Si on a un int qui reçoit un float on fait un cast implicit */
+        if ((expType.isFloat() && t.isInt())){
+            ConvInt newChild = new ConvInt(expression);
+            newChild.verifyExpr(compiler, localEnv, currentClass);
+            this.replaceChildWith(expression, newChild);
+        }
+
+        if ((t.sameType(expression.getType()))) return;
+
+        /* Si ça n'est pas le cas, on lève une erreur */
+        throw new ContextualError(
+                "L'initialisation n'a pas le même type que la variable",
+                getLocation()
+        );
+    }
+
+    @Override
+    public boolean codeGenInitialization(DecacCompiler compiler) {
+        expression.codeGenInst(compiler);
+        return true;
+    }
+
+    @Override
+    public boolean exists() {
+        return true;
+    }
+
+    @Override
+    public void replaceChildWith(Tree child, Tree replacement) {
+        if (child == expression) {
+            expression = (AbstractExpr) replacement;
+        }
     }
 
 
     @Override
     public void decompile(IndentPrintStream s) {
-        throw new UnsupportedOperationException("Not yet implemented");
+        this.expression.decompile(s);
     }
 
     @Override

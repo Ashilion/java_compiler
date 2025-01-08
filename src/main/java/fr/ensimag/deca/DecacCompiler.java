@@ -1,5 +1,7 @@
 package fr.ensimag.deca;
 
+import fr.ensimag.deca.codegen.ErrorManager;
+import fr.ensimag.deca.codegen.RegisterManager;
 import fr.ensimag.deca.context.EnvironmentType;
 import fr.ensimag.deca.syntax.DecaLexer;
 import fr.ensimag.deca.syntax.DecaParser;
@@ -38,16 +40,36 @@ import org.apache.log4j.Logger;
  */
 public class DecacCompiler {
     private static final Logger LOG = Logger.getLogger(DecacCompiler.class);
-    
+    private RegisterManager registerManager;
     /**
      * Portable newline character.
      */
     private static final String nl = System.getProperty("line.separator", "\n");
+    public final SymbolTable symbolTable= new SymbolTable();
+    private final ErrorManager errorManager = new ErrorManager();
 
     public DecacCompiler(CompilerOptions compilerOptions, File source) {
         super();
-        this.compilerOptions = compilerOptions;
         this.source = source;
+
+        /* À cause de TestGenCodeHello ... */
+        if (compilerOptions == null) {
+            compilerOptions = new CompilerOptions();
+        }
+        this.compilerOptions = compilerOptions;
+
+        this.registerManager = new RegisterManager(compilerOptions.getRegisters(), this);
+    }
+
+    public RegisterManager getRegisterManager() {
+        return registerManager;
+    }
+
+    /**
+     * Error manager pour savoir quelle erreur placé a la fin
+     */
+    public ErrorManager getErrorManager() {
+        return errorManager;
     }
 
     /**
@@ -123,11 +145,10 @@ public class DecacCompiler {
 
     /** The global environment for types (and the symbolTable) */
     public final EnvironmentType environmentType = new EnvironmentType(this);
-    public final SymbolTable symbolTable = new SymbolTable();
+
 
     public Symbol createSymbol(String name) {
-        return null; // A FAIRE: remplacer par la ligne en commentaire ci-dessous
-        // return symbolTable.create(name);
+         return this.symbolTable.create(name);
     }
 
     /**
@@ -137,9 +158,18 @@ public class DecacCompiler {
      */
     public boolean compile() {
         String sourceFile = source.getAbsolutePath();
-        String destFile = null;
-        // A FAIRE: calculer le nom du fichier .ass à partir du nom du
-        // A FAIRE: fichier .deca.
+
+        /*
+         * Pour calculer le fichier cible, on remplace seulement le .deca par .ass
+         * On utilise une regex pour être sûr d'uniquement modifier l'extension.
+         *
+         * Par exemple si on utilisait sourceFile.replace(".deca", ".ass) le chemin:
+         * mon.super.deca.fichier.deca deviendrait mon.super.ass.fichier.ass
+         * (en théorie les gens ne nomment pas leurs fichiers comme ça, mais on ne sait jamais).
+         *
+         * Avec la regex ce fichier devient mon.super.deca.fichier.ass
+         */
+        String destFile = sourceFile.replaceFirst("\\.deca$", ".ass");
         PrintStream err = System.err;
         PrintStream out = System.out;
         LOG.debug("Compiling file " + sourceFile + " to assembly file " + destFile);
@@ -183,6 +213,10 @@ public class DecacCompiler {
             PrintStream out, PrintStream err)
             throws DecacFatalError, LocationException {
         AbstractProgram prog = doLexingAndParsing(sourceName, err);
+        if(this.compilerOptions.getParse()){
+            prog.decompile(System.out);
+            return false;
+        }
 
         if (prog == null) {
             LOG.info("Parsing failed");
@@ -192,6 +226,9 @@ public class DecacCompiler {
 
 
         prog.verifyProgram(this);
+        if(this.compilerOptions.getVerification()){
+            return false;
+        }
         assert(prog.checkAllDecorations());
 
         addComment("start main program");

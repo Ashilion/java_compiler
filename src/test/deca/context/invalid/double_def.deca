@@ -1,0 +1,8 @@
+/*
+ * Test type: COMPILE_ERROR
+ */
+
+{
+    int x, y;
+    int y;
+}
