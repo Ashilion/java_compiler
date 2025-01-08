@@ -50,12 +50,15 @@ public class DecacCompiler {
 
     public DecacCompiler(CompilerOptions compilerOptions, File source) {
         super();
-        this.compilerOptions = compilerOptions;
         this.source = source;
 
-        /* À cause de TestGenCodeHello */
-        int nbReg = compilerOptions == null ? 16 : compilerOptions.getRegisters();
-        this.registerManager = new RegisterManager(nbReg, this);
+        /* À cause de TestGenCodeHello ... */
+        if (compilerOptions == null) {
+            compilerOptions = new CompilerOptions();
+        }
+        this.compilerOptions = compilerOptions;
+
+        this.registerManager = new RegisterManager(compilerOptions.getRegisters(), this);
     }
 
     public RegisterManager getRegisterManager() {
