@@ -1,0 +1,16 @@
+// Description:
+//    tests conditionnelle
+//
+// Resultats:
+//    ok
+//
+// Historique:
+//    cree le 01/01/2025
+
+{
+   if (false && false) {
+      print("erreur");
+   } else {
+      print("ok");
+   }
+}
