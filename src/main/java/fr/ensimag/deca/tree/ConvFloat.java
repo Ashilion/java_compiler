@@ -47,7 +47,7 @@ public class ConvFloat extends AbstractUnaryExpr {
         compiler.addInstruction(new FLOAT(reg, reg));
 
         /* Si jamais il y a une erreur de cast */
-        compiler.addInstruction(new BOV(CastError.getInstance().getLabel(compiler)));
+        compiler.getErrorManager().addBOV(CastError.getInstance(), compiler);
     }
 
 

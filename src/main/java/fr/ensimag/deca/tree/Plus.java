@@ -31,7 +31,7 @@ public class Plus extends AbstractOpArith {
 
         compiler.addInstruction(new ADD(rightReg, leftReg));
         if(getType().isFloat()) {
-            compiler.addInstruction(new BOV(OverflowError.getInstance().getLabel(compiler)));
+            compiler.getErrorManager().addBOV(OverflowError.getInstance(), compiler);
         }
         compiler.getRegisterManager().switchPoppedRegisters();
     }

@@ -3,6 +3,7 @@ package fr.ensimag.deca.tree;
 
 import fr.ensimag.deca.DecacCompiler;
 import fr.ensimag.deca.codegen.DivisionByZeroError;
+import fr.ensimag.deca.codegen.ErrorManager;
 import fr.ensimag.ima.pseudocode.GPRegister;
 import fr.ensimag.ima.pseudocode.instructions.BOV;
 import fr.ensimag.ima.pseudocode.instructions.DIV;
@@ -41,7 +42,7 @@ public class Divide extends AbstractOpArith {
         } else {
             compiler.addInstruction(new DIV(rightReg, leftReg));
         }
-        compiler.addInstruction(new BOV(DivisionByZeroError.getInstance().getLabel(compiler)));
+        compiler.getErrorManager().addBOV(DivisionByZeroError.getInstance(), compiler);
         compiler.getRegisterManager().switchPoppedRegisters();
     }
 

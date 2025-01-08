@@ -27,7 +27,7 @@ public abstract class AbstractReadExpr extends AbstractExpr {
     @Override
     protected void codeGenInst(DecacCompiler compiler) {
         compiler.addInstruction(getInstruction());
-        compiler.addInstruction(new BOV(IoError.getInstance().getLabel(compiler)));
+        compiler.getErrorManager().addBOV(IoError.getInstance(), compiler);
 
         /* On stocke dans un registre disponible */
         compiler.addInstruction(new LOAD(Register.R1, compiler.getRegisterManager().getAvailableRegister()));

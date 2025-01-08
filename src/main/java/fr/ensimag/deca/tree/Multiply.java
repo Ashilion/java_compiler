@@ -30,7 +30,7 @@ public class Multiply extends AbstractOpArith {
 
         compiler.addInstruction(new MUL(rightReg,leftReg));
         if(getType().isFloat()){
-            compiler.addInstruction(new BOV(OverflowError.getInstance().getLabel(compiler)));
+            compiler.getErrorManager().addBOV(OverflowError.getInstance(), compiler);
         }
         compiler.getRegisterManager().switchPoppedRegisters();
 
