@@ -17,6 +17,7 @@ public class ClassBody extends AbstractClassBody{
     public void decompile(IndentPrintStream s) {
         fields.decompile(s);
         methods.decompile(s);
+        s.println();
     }
 
     @Override
