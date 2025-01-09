@@ -92,13 +92,18 @@ public class IfThenElse extends AbstractInst {
 
     @Override
     public void decompile(IndentPrintStream s) {
-        s.print("if(");
+        s.print("if (");
         condition.decompile(s);
-        s.print("){");
+        s.println(") {");
+        s.indent();
         thenBranch.decompile(s);
+        s.unindent();
         s.print("} else {");
+        s.println();
+        s.indent();
         elseBranch.decompile(s);
-        s.print("}");
+        s.unindent();
+        s.println("}");
     }
 
     @Override

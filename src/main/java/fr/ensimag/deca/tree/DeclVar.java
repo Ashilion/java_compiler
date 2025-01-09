@@ -98,7 +98,7 @@ public class DeclVar extends AbstractDeclVar {
             s.print(" = ");
             this.initialization.decompile(s);
         }
-        s.print(';');
+        s.println(";");
     }
 
     @Override
