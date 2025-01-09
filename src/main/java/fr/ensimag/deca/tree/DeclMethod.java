@@ -14,7 +14,7 @@ public class DeclMethod extends AbstractDeclMethod{
     final private AbstractIdentifier methodName;
     final private ListParam listParam;
 
-    private ListDeclVar declVariables;
+    private final ListDeclVar declVariables;
 
     public DeclMethod(AbstractIdentifier returnType, AbstractIdentifier methodName,ListParam listParam, ListDeclVar declVariables, ListInst insts) {
         Validate.notNull(returnType);

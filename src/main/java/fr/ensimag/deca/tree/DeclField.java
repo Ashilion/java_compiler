@@ -15,6 +15,7 @@ public class DeclField extends AbstractDeclField{
     final private AbstractIdentifier varName;
     final private AbstractInitialization initialization;
     final private Visibility visibility;
+
     public DeclField(AbstractIdentifier type, AbstractIdentifier varName, AbstractInitialization initialization, Visibility visibility) {
         Validate.notNull(type);
         Validate.notNull(varName);

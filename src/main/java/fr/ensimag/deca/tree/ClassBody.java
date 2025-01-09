@@ -5,8 +5,8 @@ import fr.ensimag.deca.tools.IndentPrintStream;
 import java.io.PrintStream;
 
 public class ClassBody extends AbstractClassBody{
-    private ListDeclField fields;
-    private ListDeclMethod methods;
+    private final ListDeclField fields;
+    private final ListDeclMethod methods;
 
     public ClassBody(ListDeclField fields, ListDeclMethod methods) {
         this.fields = fields;
