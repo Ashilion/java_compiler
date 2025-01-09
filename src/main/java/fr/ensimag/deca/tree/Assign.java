@@ -4,9 +4,8 @@ import fr.ensimag.deca.context.Type;
 import fr.ensimag.deca.DecacCompiler;
 import fr.ensimag.deca.context.ClassDefinition;
 import fr.ensimag.deca.context.ContextualError;
-import fr.ensimag.deca.context.Definition;
 import fr.ensimag.deca.context.EnvironmentExp;
-import fr.ensimag.ima.pseudocode.Register;
+import fr.ensimag.deca.tools.DecacInternalError;
 import fr.ensimag.ima.pseudocode.instructions.STORE;
 
 /**
@@ -59,6 +58,13 @@ public class Assign extends AbstractBinaryExpr {
         setType(idType);
 
         return getType();
+    }
+
+    @Override
+    public KnownValue<?> applyOp(AbstractExpr leftVal, AbstractExpr rightVal) {
+        throw new DecacInternalError(
+                "[constant-folding] Pas d'opérateur pour le assign"
+        );
     }
 
     @Override

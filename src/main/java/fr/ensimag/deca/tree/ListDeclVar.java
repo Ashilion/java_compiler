@@ -46,5 +46,11 @@ public class ListDeclVar extends TreeList<AbstractDeclVar> {
         }
     }
 
+    public void optimizeBasic(DecacCompiler compiler) {
+        for (AbstractDeclVar c : getList()) {
+            c.optimizeBasic(compiler);
+        }
+    }
+
 
 }
