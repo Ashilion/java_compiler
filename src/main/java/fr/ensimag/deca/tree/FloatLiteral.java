@@ -48,6 +48,11 @@ public class FloatLiteral extends AbstractExpr {
         compiler.addInstruction(new LOAD(new ImmediateFloat(value), compiler.getRegisterManager().getAvailableRegister()));
     }
 
+    @Override
+    protected AbstractExpr tryConstantFolding() {
+        return new KnownValue<Float>(value);
+    }
+
 
     @Override
     public void decompile(IndentPrintStream s) {

@@ -44,6 +44,11 @@ public class BooleanLiteral extends AbstractExpr {
     }
 
     @Override
+    protected AbstractExpr tryConstantFolding() {
+        return new KnownValue<Boolean>(value);
+    }
+
+    @Override
     public void decompile(IndentPrintStream s) {
         s.print(Boolean.toString(value));
     }

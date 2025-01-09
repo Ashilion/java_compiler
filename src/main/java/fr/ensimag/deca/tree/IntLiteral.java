@@ -43,6 +43,11 @@ public class IntLiteral extends AbstractExpr {
         compiler.addInstruction(new LOAD(new ImmediateInteger(value), reg));
     }
 
+    @Override
+    protected AbstractExpr tryConstantFolding() {
+        return new KnownValue<Integer>(value);
+    }
+
 
     @Override
     String prettyPrintNode() {
