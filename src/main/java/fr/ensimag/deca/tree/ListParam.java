@@ -7,6 +7,11 @@ public class ListParam extends TreeList<Param> {
 
     @Override
     public void decompile(IndentPrintStream s) {
-        throw new UnsupportedOperationException("Not supported yet.");
+        int i = 0;
+        int size = getList().size();
+        for (Param p : getList()){
+            p.decompile(s);
+            if (i++ < size -1 ) s.print(", ");
+        }
     }
 }

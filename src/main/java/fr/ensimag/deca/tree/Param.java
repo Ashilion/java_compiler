@@ -15,7 +15,9 @@ public class Param extends Tree{
 
     @Override
     public void decompile(IndentPrintStream s) {
-        throw  new UnsupportedOperationException("Not implemented yet");
+        type.decompile(s);
+        s.print(" ");
+        identifier.decompile(s);
     }
 
     @Override
