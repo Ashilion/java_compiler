@@ -234,12 +234,13 @@ public class DecacCompiler {
         LOG.info("Optimizing with -O" + getCompilerOptions().getOptimLevel());
 
         switch (getCompilerOptions().getOptimLevel()) {
-            case 1:
-                prog.optimizeBasic(this);
-            case 2:
-                // ToDo: optimizeIntermediate
             case 3:
                 // ToDo: optimizeAdvanced
+            case 2:
+                // ToDo: optimizeIntermediate
+            case 1:
+                prog.optimizeBasic(this);
+
             default:
                 break;
         }
