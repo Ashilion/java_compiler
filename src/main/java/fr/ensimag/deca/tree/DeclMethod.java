@@ -15,6 +15,7 @@ public class DeclMethod extends AbstractDeclMethod{
     final private ListParam listParam;
 
     private final ListDeclVar declVariables;
+    private final ListInst inst;
 
     public DeclMethod(AbstractIdentifier returnType, AbstractIdentifier methodName,ListParam listParam, ListDeclVar declVariables, ListInst insts) {
         Validate.notNull(returnType);
@@ -23,18 +24,23 @@ public class DeclMethod extends AbstractDeclMethod{
         this.methodName = methodName;
         this.listParam = listParam;
         this.declVariables = declVariables;
+        this.inst = insts;
     }
 
     @Override
     public void decompile(IndentPrintStream s) {
-        s.println("return type : ");
         returnType.decompile(s);
-        s.println("method name : ");
         s.print(" ");
         methodName.decompile(s);
         s.print("(");
+        listParam.decompile(s);
+        s.println(") {");
+        s.indent();
         declVariables.decompile(s);
-        s.print(")");
+        inst.decompile(s);
+        s.unindent();
+        s.println("}");
+
     }
 
     @Override

@@ -1,8 +1,10 @@
 class A{
-    int returnCinq(){
-        return 5;
+
+    int cinq(){
+        5;
     }
-    int returnPlusCinq(int x){
-        return x+5;
+
+    void afficheX(int x){
+        print(x);
     }
 }
