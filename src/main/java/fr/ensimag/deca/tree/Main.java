@@ -44,6 +44,12 @@ public class Main extends AbstractMain {
         compiler.addComment("Beginning of main instructions:");
         insts.codeGenListInst(compiler);
     }
+
+    @Override
+    protected void optimizeBasic(DecacCompiler compiler) {
+        declVariables.optimizeBasic(compiler);
+        insts.optimizeBasic(compiler);
+    }
     
     @Override
     public void decompile(IndentPrintStream s) {

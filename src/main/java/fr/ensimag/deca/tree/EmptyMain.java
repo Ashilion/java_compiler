@@ -18,6 +18,11 @@ public class EmptyMain extends AbstractMain {
     }
 
     @Override
+    protected void optimizeBasic(DecacCompiler compiler) {
+        /* Rien à faire */
+    }
+
+    @Override
     protected void codeGenMain(DecacCompiler compiler) {
         //rien a faire
     }
