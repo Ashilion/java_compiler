@@ -1,0 +1,8 @@
+// Programme de test pour nommer une variable selon un type
+//Resultats:
+//3
+{
+    int int;
+    int = 3;
+    println(int);
+}

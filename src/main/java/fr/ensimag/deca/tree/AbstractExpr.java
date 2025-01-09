@@ -13,6 +13,7 @@ import fr.ensimag.ima.pseudocode.GPRegister;
 import fr.ensimag.ima.pseudocode.Register;
 import fr.ensimag.ima.pseudocode.instructions.LOAD;
 import fr.ensimag.ima.pseudocode.instructions.WFLOAT;
+import fr.ensimag.ima.pseudocode.instructions.WFLOATX;
 import fr.ensimag.ima.pseudocode.instructions.WINT;
 import org.apache.commons.lang.Validate;
 
@@ -118,7 +119,7 @@ public abstract class AbstractExpr extends AbstractInst {
      *
      * @param compiler
      */
-    protected void codeGenPrint(DecacCompiler compiler) {
+    protected void codeGenPrint(DecacCompiler compiler, boolean printHex) {
 
         /*
          * Pour afficher une expression on fait toujours la même chose:
@@ -135,8 +136,9 @@ public abstract class AbstractExpr extends AbstractInst {
 
         /* On affiche avec le bon type */
         Type t = getType();
-        if (t.isFloat()) compiler.addInstruction(new WFLOAT());
-        else compiler.addInstruction(new WINT());
+        if (t.isFloat() && printHex) compiler.addInstruction(new WFLOATX());
+        else if (t.isFloat()) compiler.addInstruction(new WFLOAT());
+        else if (t.isInt()) compiler.addInstruction(new WINT());
     }
 
     @Override
