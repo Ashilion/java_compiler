@@ -346,6 +346,16 @@
                             <goal>exec</goal>
                         </goals>
                     </execution>
+                    <execution>
+                        <id>optimisations</id>
+                        <configuration>
+                            <executable>./src/test/script/test_optim.py</executable>
+                        </configuration>
+                        <phase>test</phase>
+                        <goals>
+                            <goal>exec</goal>
+                        </goals>
+                    </execution>
 
                 </executions>
             </plugin>
