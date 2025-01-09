@@ -60,6 +60,13 @@ public abstract class AbstractPrint extends AbstractInst {
         }
     }
 
+    @Override
+    public void optimizeBasic(DecacCompiler compiler) {
+        for (AbstractExpr a : arguments.getList()) {
+            a.tryConstantFolding();
+        }
+    }
+
     private boolean getPrintHex() {
         return printHex;
     }

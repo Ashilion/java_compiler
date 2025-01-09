@@ -65,6 +65,19 @@ public class While extends AbstractInst {
         compiler.addLabel(finWhileLabel);
     }
 
+    @Override
+    public void optimizeBasic(DecacCompiler compiler) {
+        body.optimizeBasic(compiler);
+
+        /* Constant folding */
+        AbstractExpr cond = condition.tryConstantFolding();
+        if (cond == null) return;
+
+        this.condition = cond;
+
+        /* ToDo: dead-code removal ici */
+    }
+
 
     @Override
     public void decompile(IndentPrintStream s) {

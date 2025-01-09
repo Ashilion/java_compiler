@@ -37,6 +37,12 @@ public class ListInst extends TreeList<AbstractInst> {
         }
     }
 
+    public void optimizeBasic(DecacCompiler compiler) {
+        for (AbstractInst i : getList()) {
+            i.optimizeBasic(compiler);
+        }
+    }
+
     @Override
     public void decompile(IndentPrintStream s) {
         for (AbstractInst i : getList()) {

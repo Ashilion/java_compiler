@@ -23,7 +23,7 @@ import org.apache.commons.lang.Validate;
  */
 public class IfThenElse extends AbstractInst {
     
-    private final AbstractExpr condition; 
+    private AbstractExpr condition;
     private final ListInst thenBranch;
     private ListInst elseBranch;
 
@@ -73,6 +73,21 @@ public class IfThenElse extends AbstractInst {
         compiler.addLabel(elseLabel);
         elseBranch.codeGenListInst(compiler);
         compiler.addLabel(finLabel);
+    }
+
+    @Override
+    public void optimizeBasic(DecacCompiler compiler) {
+        thenBranch.optimizeBasic(compiler);
+        elseBranch.optimizeBasic(compiler);
+
+        /* Constant folding */
+        AbstractExpr cond = condition.tryConstantFolding();
+        if (cond == null) return;
+
+        this.condition = cond;
+
+        /* ToDo: dead-code removal ici */
+
     }
 
     @Override
