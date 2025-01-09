@@ -48,7 +48,8 @@ public class StringLiteral extends AbstractStringLiteral {
     }
 
     @Override
-    protected void codeGenPrint(DecacCompiler compiler) {
+    protected void codeGenPrint(DecacCompiler compiler, boolean printHex) {
+        //on utilise pas printHex car seulement utilisé dans codeGenPrint de abstractExpr
         compiler.addInstruction(new WSTR(new ImmediateString(value)));
     }
 
