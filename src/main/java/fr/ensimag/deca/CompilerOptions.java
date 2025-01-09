@@ -21,6 +21,8 @@ public class CompilerOptions {
     public static final int TRACE = 3;
     private Options optionsInternes;
 
+    public static int optimLevel = 0;
+
     public int getDebug() {
         return debug;
     }
@@ -39,6 +41,10 @@ public class CompilerOptions {
 
     public int getRegisters() {
         return registers;
+    }
+
+    public int getOptimLevel() {
+        return optimLevel;
     }
 
     public boolean getParse() {
@@ -84,7 +90,7 @@ public class CompilerOptions {
         options.addOption("d", "debug", false, "Active les traces de debug. Cumulable");
         options.addOption("P", "parallel", false, "Lance la compilation en parallèle");
         options.addOption("w", "warnings", false, "Permet d'afficher les warnings de la compilation");
-
+        options.addOption("O", null, true, "Modifie le niveau d'optimisation (1 à 3)");
 
         CommandLineParser parser = new DefaultParser();
         try {
@@ -122,6 +128,14 @@ public class CompilerOptions {
             // Récupération des fichiers source
             for (String arg : cmd.getArgList()) {
                 sourceFiles.add(new File(arg));
+            }
+
+            // Récupération du niveau d'optimisation
+            if (cmd.hasOption("O")) {
+                optimLevel = Integer.parseInt(cmd.getOptionValue("O"));
+
+                if (optimLevel > 3) optimLevel = 3;
+                if (optimLevel < 0) optimLevel = 0;
             }
 
             // Validation des options
