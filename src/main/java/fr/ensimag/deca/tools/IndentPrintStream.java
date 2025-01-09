@@ -20,7 +20,7 @@ public class IndentPrintStream {
             return;
         }
         for (int i = 0; i < indent; i++) {
-            stream.print("\t");
+            stream.print("    ");
         }
         indented = true;
     }
