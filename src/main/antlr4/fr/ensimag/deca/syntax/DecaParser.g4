@@ -493,13 +493,22 @@ list_classes returns[ListDeclClass tree]
 }
     :
       (c1=class_decl {
+        assert($c1.tree != null);
+        $tree.add($c1.tree);
         }
       )*
     ;
 
 class_decl
+@init{
+    ListDeclAttribut attributs = new ListDeclAttribut();
+    ListDeclMethod methods = new ListDeclMethod();
+}
     : CLASS name=ident superclass=class_extension OBRACE class_body CBRACE {
-        }
+        assert($name.tree != null);
+        $tree=new DeclClass($name.tree);
+        setLocation($tree,$name.start);
+       }
     ;
 
 class_extension returns[AbstractIdentifier tree]
@@ -560,7 +569,7 @@ list_params
         }
       )*)?
     ;
-    
+
 multi_line_string returns[String text, Location location]
     : s=STRING {
             $text = $s.text;
