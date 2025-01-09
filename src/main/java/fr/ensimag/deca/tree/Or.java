@@ -2,11 +2,10 @@ package fr.ensimag.deca.tree;
 
 
 import fr.ensimag.deca.DecacCompiler;
-import fr.ensimag.ima.pseudocode.GPRegister;
 import fr.ensimag.ima.pseudocode.Label;
-import fr.ensimag.ima.pseudocode.RegisterOffset;
 import fr.ensimag.ima.pseudocode.instructions.*;
-import org.antlr.v4.runtime.atn.SemanticContext;
+
+import java.util.function.BiFunction;
 
 /**
  *
@@ -57,6 +56,67 @@ public class Or extends AbstractOpBool {
         compiler.addInstruction(new LOAD(0, compiler.getRegisterManager().peekRegister()));
 
         compiler.addLabel(finOR);
+    }
+
+    /*
+     * On peut suppress les warning car on utilse isKnownValue() avant de cast.
+     * Donc on est sûr qu'ils sont des KnownValue.
+     */
+    @SuppressWarnings("unchecked")
+    @Override       // Optimisation spécifique au ORR, donc on override
+    protected AbstractExpr tryConstantFolding() {
+        AbstractExpr left = getLeftOperand().tryConstantFolding();
+        AbstractExpr right = getRightOperand().tryConstantFolding();
+
+        KnownValue<Boolean> leftVal = null;
+        KnownValue<Boolean> rightVal = null;
+
+        if (left != null && left.isKnownValue()) leftVal = (KnownValue<Boolean>) left;
+        if (right != null && right.isKnownValue()) rightVal = (KnownValue<Boolean>) right;
+
+        /* Si on connait les deux valeurs */
+        if (leftVal != null && rightVal != null) {
+            return applyOp(leftVal, rightVal);
+        }
+
+        /* Cas où seulement la valeur de la partie de gauche est connue */
+        if (leftVal != null) {
+            /* Cas où la partie de gauche est vraie: le or en entier est vraie */
+            if (leftVal.getValue()) {
+                return new KnownValue<>(true);
+            }
+
+            /* Dans le cas où left vaut false, on replace le noeud OR par le noeud de droite */
+            return getRightOperand();
+        }
+
+        /* Cas où seulement la valeur de la partie de droite est connue */
+        if (rightVal != null) {
+            /* Cas où la partie de droite est vraie: le or sera vrai */
+            if (rightVal.getValue()) {
+                return new KnownValue<>(true);
+            }
+
+            /* Dans le cas où right vaut false, on replace le noeud OR par le noeud de gauche */
+            return getLeftOperand();
+        }
+
+        if (left != null) {
+            /* On remplace à gauche par la partie connue */
+            replaceChildWith(getLeftOperand(), left);
+        }
+
+        if (right != null) {
+            replaceChildWith(getRightOperand(), right);
+        }
+
+        /* On ne peut remplacer tout le noeud */
+        return null;
+    }
+
+    @Override
+    public BiFunction<Boolean, Boolean, KnownValue<Boolean>> getOperationBool() {
+        return (a, b) -> new KnownValue<Boolean>(a || b);
     }
 
 }
