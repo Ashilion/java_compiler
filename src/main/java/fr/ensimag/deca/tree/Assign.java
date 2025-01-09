@@ -86,6 +86,16 @@ public class Assign extends AbstractBinaryExpr {
         compiler.getRegisterManager().switchPoppedRegisters();
     }
 
+    @Override
+    public void optimizeBasic(DecacCompiler compiler) {
+        /* Constant folding */
+        AbstractExpr right = getRightOperand().tryConstantFolding();
+        System.out.println("oui " + right);
+        if (right == null) return;
+
+        setRightOperand(right);
+    }
+
 
     @Override
     protected String getOperatorName() {

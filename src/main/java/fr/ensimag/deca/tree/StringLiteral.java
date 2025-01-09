@@ -54,6 +54,11 @@ public class StringLiteral extends AbstractStringLiteral {
     }
 
     @Override
+    protected AbstractExpr tryConstantFolding() {
+        return null;
+    }
+
+    @Override
     public void decompile(IndentPrintStream s) {
         s.print('"');
         s.print(value);

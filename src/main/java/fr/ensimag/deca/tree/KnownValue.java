@@ -1,18 +1,43 @@
 package fr.ensimag.deca.tree;
 
 import fr.ensimag.deca.DecacCompiler;
-import fr.ensimag.deca.context.ClassDefinition;
-import fr.ensimag.deca.context.ContextualError;
-import fr.ensimag.deca.context.EnvironmentExp;
-import fr.ensimag.deca.context.Type;
+import fr.ensimag.deca.context.*;
+import fr.ensimag.deca.tools.DecacInternalError;
 import fr.ensimag.deca.tools.IndentPrintStream;
+import fr.ensimag.deca.tools.SymbolTable;
 
 import java.io.PrintStream;
 
 public class KnownValue<T> extends AbstractExpr {
-    private T value;
+    private final T value;
     public KnownValue(T value) {
         this.value = value;
+
+        /*
+         * Cette SymbolTable sert simplement à créer les symboles pour
+         * pouvoir "décorer" la KnownValue.
+         * En effet, la passe d'optimisation se déroule après l'étape B,
+         * et les KnownValue sont créés à ce moment là.
+         * Il faut quand même les décorer pour le codegen (la décoration
+         * se limite à set le bon type).
+         *
+         * Pour pouvoir avoir le type, il faut un symbol, qui ne peut-être
+         * créé que via une SymbolTable. Cette solution n'est pas très
+         * élégante mais ne pose aucun problème. Je ne veux pas modifier le
+         * fonctionnement de la table des symboles juste pour cette classe.
+         */
+        SymbolTable tmp = new SymbolTable();
+        IntType intType = new IntType(tmp.create("int"));
+        FloatType floatType = new FloatType(tmp.create("float"));
+        BooleanType booleanType = new BooleanType(tmp.create("boolean"));
+
+        Type res;
+        if (isInt()) res = intType;
+        else if (isFloat()) res = floatType;
+        else if (isBoolean()) res = booleanType;
+        else throw new DecacInternalError("Unknown known value type: " + value);
+
+        setType(res);
     }
 
     public T getValue() {
@@ -33,6 +58,17 @@ public class KnownValue<T> extends AbstractExpr {
     }
 
     @Override
+    public Type verifyExpr(DecacCompiler compiler, EnvironmentExp localEnv,
+                           ClassDefinition currentClass) {
+        /*
+         * Ne sera jamais executée car le verifyProgram est fait
+         * avant les optimisations.
+         */
+        return null;
+    }
+
+
+    @Override
     protected void codeGenInst(DecacCompiler compiler) {
         /* ToDo: rendre + propre */
         if (isBoolean()) {
@@ -48,12 +84,6 @@ public class KnownValue<T> extends AbstractExpr {
     @Override
     public boolean isKnownValue() {
         return true;
-    }
-
-
-    @Override
-    public Type verifyExpr(DecacCompiler compiler, EnvironmentExp localEnv, ClassDefinition currentClass) throws ContextualError {
-        return null;
     }
 
 

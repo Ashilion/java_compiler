@@ -4,6 +4,7 @@ import java.io.PrintStream;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Iterator;
+import java.util.ListIterator;
 import java.util.List;
 import org.apache.commons.lang.Validate;
 
@@ -45,6 +46,10 @@ public abstract class TreeList<TreeType extends Tree> extends Tree {
 
     public Iterator<TreeType> iterator() {
         return list.iterator();
+    }
+
+    public ListIterator<TreeType> listIterator() {
+        return list.listIterator();
     }
 
     public int size() {
