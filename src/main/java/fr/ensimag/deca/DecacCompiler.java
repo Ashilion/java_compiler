@@ -244,6 +244,11 @@ public class DecacCompiler {
                 break;
         }
 
+        if (compilerOptions.getODecompile()) {
+            prog.decompile(System.out);
+            return false;
+        }
+
         addComment("start main program");
         prog.codeGenProgram(this);
         addComment("end main program");

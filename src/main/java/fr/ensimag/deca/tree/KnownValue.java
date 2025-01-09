@@ -89,7 +89,7 @@ public class KnownValue<T> extends AbstractExpr {
 
     @Override
     public void decompile(IndentPrintStream s) {
-
+        s.print(value.toString());
     }
 
     @Override

@@ -62,6 +62,11 @@ public class CompilerOptions {
         return Collections.unmodifiableList(sourceFiles);
     }
 
+    public boolean getODecompile() {
+        return oDecompile;
+    }
+
+    private boolean oDecompile = false;
     private boolean printBanner = false;
     private boolean parse = false;
     private boolean  verification = false;
@@ -91,6 +96,7 @@ public class CompilerOptions {
         options.addOption("P", "parallel", false, "Lance la compilation en parallèle");
         options.addOption("w", "warnings", false, "Permet d'afficher les warnings de la compilation");
         options.addOption("O", null, true, "Modifie le niveau d'optimisation (1 à 3)");
+        options.addOption(null, "odecompile", false, "Arrête decac après les optimisations et affiche le programme décompilé correspondant");
 
         CommandLineParser parser = new DefaultParser();
         try {
@@ -137,6 +143,8 @@ public class CompilerOptions {
                 if (optimLevel > 3) optimLevel = 3;
                 if (optimLevel < 0) optimLevel = 0;
             }
+
+            oDecompile = optimLevel > 0 && cmd.hasOption("odecompile");
 
             // Validation des options
             if (sourceFiles.isEmpty() && !printBanner) {
