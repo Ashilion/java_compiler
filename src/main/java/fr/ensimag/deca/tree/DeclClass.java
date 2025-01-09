@@ -30,7 +30,9 @@ public class DeclClass extends AbstractDeclClass {
         s.print(" extends ");
         superclass.decompile(s);
         s.println(" {");
+        s.indent();
         body.decompile(s);
+        s.unindent();
         s.println("}");
     }
 
