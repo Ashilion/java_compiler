@@ -56,7 +56,7 @@ public class Main extends AbstractMain {
         s.println("{");
         s.indent();
         declVariables.decompile(s);
-        s.println();
+        if (!insts.isEmpty()) s.println();
         insts.decompile(s);
         s.unindent();
         s.println("}");
