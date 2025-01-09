@@ -4,10 +4,9 @@ package fr.ensimag.deca.tree;
 import fr.ensimag.deca.DecacCompiler;
 import fr.ensimag.deca.codegen.OverflowError;
 import fr.ensimag.ima.pseudocode.GPRegister;
-import fr.ensimag.ima.pseudocode.RegisterOffset;
-import fr.ensimag.ima.pseudocode.instructions.BOV;
 import fr.ensimag.ima.pseudocode.instructions.SUB;
-import fr.ensimag.ima.pseudocode.instructions.SUBSP;
+
+import java.util.function.BiFunction;
 
 /**
  * @author gl52
@@ -36,9 +35,20 @@ public class Minus extends AbstractOpArith {
         compiler.getRegisterManager().switchPoppedRegisters();
     }
 
+
     @Override
     protected String getOperatorName() {
         return "-";
+    }
+
+    @Override
+    public BiFunction<Integer, Integer, KnownValue<Integer>> getOperationInt() {
+        return (a, b) -> new KnownValue<Integer>(a - b);
+    }
+
+    @Override
+    public BiFunction<Float, Float, KnownValue<Float>> getOperationFloat() {
+        return (a, b) -> new KnownValue<Float>(a - b);
     }
     
 }

@@ -107,4 +107,28 @@ public abstract class AbstractBinaryExpr extends AbstractExpr {
         return null;
     }
 
+    public abstract KnownValue<?> applyOp(AbstractExpr leftVal, AbstractExpr rightVal);
+
+    @Override
+    protected AbstractExpr tryConstantFolding() {
+        AbstractExpr left = leftOperand.tryConstantFolding();
+        AbstractExpr right = rightOperand.tryConstantFolding();
+
+        if (left != null && left.isKnownValue() && right != null && right.isKnownValue()) {
+            return applyOp(left, right);
+        }
+
+        /* Cas où seulement la partie de gauche est connue */
+        if (left != null) {
+            replaceChildWith(getLeftOperand(), left);
+        }
+
+        if (right != null) {
+            replaceChildWith(getRightOperand(), right);
+        }
+
+        /* On ne peut pas remplacer tout le noeud */
+        return null;
+    }
+
 }

@@ -5,8 +5,8 @@ import fr.ensimag.deca.DecacCompiler;
 import fr.ensimag.deca.context.ClassDefinition;
 import fr.ensimag.deca.context.ContextualError;
 import fr.ensimag.deca.context.EnvironmentExp;
+import fr.ensimag.deca.tools.DecacInternalError;
 import fr.ensimag.ima.pseudocode.GPRegister;
-import fr.ensimag.ima.pseudocode.Register;
 import fr.ensimag.ima.pseudocode.instructions.OPP;
 
 /**
@@ -41,6 +41,25 @@ public class UnaryMinus extends AbstractUnaryExpr {
 
         GPRegister reg = compiler.getRegisterManager().peekRegister();
         compiler.addInstruction(new OPP(reg, reg));
+    }
+
+    /*
+     * On peut suppress les warning car on utilse isKnownValue() dans le
+     * tryConstantFolding pour être certain que val est un KnownValue.
+     */
+
+    @Override
+    public KnownValue<?> applyOp(AbstractExpr val) {
+        KnownValue<?> value = (KnownValue<?>) val;
+
+        if (value.isInt()) return new KnownValue<>(-(Integer) value.getValue());
+        else if (value.isFloat()) return new KnownValue<>(-(Float) value.getValue());
+        else {
+            throw new DecacInternalError(
+                    "[constant-folding] Impossible d'appliquer un moins unaire sur "
+                    + value.getValue().getClass()
+            );
+        }
     }
 
 

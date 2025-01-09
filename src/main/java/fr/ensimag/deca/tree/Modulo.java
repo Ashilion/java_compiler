@@ -6,11 +6,11 @@ import fr.ensimag.deca.DecacCompiler;
 import fr.ensimag.deca.context.ClassDefinition;
 import fr.ensimag.deca.context.ContextualError;
 import fr.ensimag.deca.context.EnvironmentExp;
+import fr.ensimag.deca.tools.DecacInternalError;
 import fr.ensimag.ima.pseudocode.GPRegister;
-import fr.ensimag.ima.pseudocode.RegisterOffset;
-import fr.ensimag.ima.pseudocode.instructions.BOV;
 import fr.ensimag.ima.pseudocode.instructions.REM;
-import fr.ensimag.ima.pseudocode.instructions.SUBSP;
+
+import java.util.function.BiFunction;
 
 /**
  *
@@ -54,6 +54,18 @@ public class Modulo extends AbstractOpArith {
         compiler.addInstruction(new REM(rightReg, leftReg));
         compiler.getErrorManager().addBOV(DivisionByZeroError.getInstance(), compiler);
         compiler.getRegisterManager().switchPoppedRegisters();
+    }
+
+    @Override
+    public BiFunction<Integer, Integer, KnownValue<Integer>> getOperationInt() {
+        return (a, b) -> new KnownValue<Integer>(a % b);
+    }
+
+    @Override
+    public BiFunction<Float, Float, KnownValue<Float>> getOperationFloat() {
+        throw new DecacInternalError(
+                "[constant-folding] Impossible de faire un modulo entre deux floats"
+        );
     }
 
 
