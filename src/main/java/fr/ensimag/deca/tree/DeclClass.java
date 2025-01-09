@@ -13,9 +13,14 @@ import java.io.PrintStream;
  * @date 01/01/2025
  */
 public class DeclClass extends AbstractDeclClass {
+    AbstractIdentifier className;
+    AbstractIdentifier superclass;
+    AbstractClassBody body;
 
-    public DeclClass(AbstractIdentifier name) {
-
+    public DeclClass(AbstractIdentifier className, AbstractIdentifier superclass, AbstractClassBody body) {
+        this.className = className;
+        this.superclass = superclass;
+        this.body = body;
     }
 
 
@@ -43,7 +48,9 @@ public class DeclClass extends AbstractDeclClass {
 
     @Override
     protected void prettyPrintChildren(PrintStream s, String prefix) {
-        throw new UnsupportedOperationException("Not yet supported");
+        className.prettyPrint(s, prefix, false);
+        superclass.prettyPrint(s, prefix, false);
+        body.prettyPrint(s, prefix, true);
     }
 
     @Override

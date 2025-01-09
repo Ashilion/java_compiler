@@ -25,6 +25,5 @@ public class ListExpr extends TreeList<AbstractExpr> {
             expr.decompile(s);
             if (i++ < size -1 ) s.print(',');
         }
-
     }
 }
