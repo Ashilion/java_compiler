@@ -2,10 +2,9 @@ package fr.ensimag.deca.tree;
 
 
 import fr.ensimag.deca.DecacCompiler;
-import fr.ensimag.ima.pseudocode.Register;
 import fr.ensimag.ima.pseudocode.instructions.SGE;
-import fr.ensimag.ima.pseudocode.instructions.SGT;
-import fr.ensimag.ima.pseudocode.instructions.SUBSP;
+
+import java.util.function.BiFunction;
 
 /**
  * Operator "x >= y"
@@ -32,5 +31,9 @@ public class GreaterOrEqual extends AbstractOpIneq {
         compiler.addInstruction(new SGE(compiler.getRegisterManager().peekRegister()));
     }
 
+    @Override
+    public BiFunction<Number, Number, KnownValue<Boolean>> getOperationCmp(){
+        return (a, b) -> new KnownValue<Boolean>(a.doubleValue() >= b.doubleValue());
+    }
 
 }

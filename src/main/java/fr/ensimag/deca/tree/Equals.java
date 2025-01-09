@@ -2,10 +2,9 @@ package fr.ensimag.deca.tree;
 
 
 import fr.ensimag.deca.DecacCompiler;
-import fr.ensimag.ima.pseudocode.Register;
 import fr.ensimag.ima.pseudocode.instructions.SEQ;
-import fr.ensimag.ima.pseudocode.instructions.SGT;
-import fr.ensimag.ima.pseudocode.instructions.SUBSP;
+
+import java.util.function.BiFunction;
 
 /**
  *
@@ -29,5 +28,10 @@ public class Equals extends AbstractOpExactCmp {
         super.codeGenInst(compiler);
 
         compiler.addInstruction(new SEQ(compiler.getRegisterManager().peekRegister()));
+    }
+
+    @Override
+    public BiFunction<Number, Number, KnownValue<Boolean>> getOperationCmp(){
+        return (a, b) -> new KnownValue<Boolean>(a.equals(b));
     }
 }

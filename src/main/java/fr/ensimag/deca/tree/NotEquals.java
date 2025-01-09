@@ -2,9 +2,9 @@ package fr.ensimag.deca.tree;
 
 
 import fr.ensimag.deca.DecacCompiler;
-import fr.ensimag.ima.pseudocode.Register;
 import fr.ensimag.ima.pseudocode.instructions.SNE;
-import fr.ensimag.ima.pseudocode.instructions.SUBSP;
+
+import java.util.function.BiFunction;
 
 /**
  *
@@ -28,5 +28,10 @@ public class NotEquals extends AbstractOpExactCmp {
         super.codeGenInst(compiler);
 
         compiler.addInstruction(new SNE(compiler.getRegisterManager().peekRegister()));
+    }
+
+    @Override
+    public BiFunction<Number, Number, KnownValue<Boolean>> getOperationCmp(){
+        return (a, b) -> new KnownValue<Boolean>(!a.equals(b));
     }
 }
