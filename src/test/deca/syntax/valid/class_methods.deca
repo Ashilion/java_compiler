@@ -1,0 +1,8 @@
+class A{
+    int returnCinq(){
+        return 5;
+    }
+    int returnPlusCinq(int x){
+        return x+5;
+    }
+}
