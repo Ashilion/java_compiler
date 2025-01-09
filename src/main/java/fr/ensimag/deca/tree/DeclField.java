@@ -27,7 +27,15 @@ public class DeclField extends AbstractDeclField{
 
     @Override
     public void decompile(IndentPrintStream s) {
-        throw new UnsupportedOperationException("Not supported yet.");
+        // TODO : afficher la visibility
+        type.decompile(s);
+        s.print(" ");
+        varName.decompile(s);
+        if (this.initialization.exists()){
+            s.print(" = ");
+            initialization.decompile(s);
+        }
+        s.print(";");
     }
 
     @Override

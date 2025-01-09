@@ -26,7 +26,13 @@ public class DeclClass extends AbstractDeclClass {
 
     @Override
     public void decompile(IndentPrintStream s) {
-        s.print("class { ... A FAIRE ... }");
+        s.print("class ");
+        className.decompile(s);
+        s.print(" extends ");
+        superclass.decompile(s);
+        s.println(" {");
+        body.decompile(s);
+        s.println("}");
     }
 
     @Override

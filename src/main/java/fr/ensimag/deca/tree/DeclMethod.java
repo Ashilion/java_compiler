@@ -5,6 +5,7 @@ import fr.ensimag.deca.context.ClassDefinition;
 import fr.ensimag.deca.context.ContextualError;
 import fr.ensimag.deca.context.EnvironmentExp;
 import fr.ensimag.deca.tools.IndentPrintStream;
+import org.apache.commons.lang.Validate;
 
 import java.io.PrintStream;
 
@@ -14,24 +15,33 @@ public class DeclMethod extends AbstractDeclMethod{
     final private ListParam listParam;
 
     private ListDeclVar declVariables;
-    private ListInst insts;
 
     public DeclMethod(AbstractIdentifier returnType, AbstractIdentifier methodName,ListParam listParam, ListDeclVar declVariables, ListInst insts) {
+        Validate.notNull(returnType);
+        Validate.notNull(methodName);
         this.returnType = returnType;
         this.methodName = methodName;
         this.listParam = listParam;
         this.declVariables = declVariables;
-        this.insts = insts;
     }
 
     @Override
     public void decompile(IndentPrintStream s) {
-        throw new UnsupportedOperationException("Not supported yet.");
+        s.println("return type : ");
+        returnType.decompile(s);
+        s.println("method name : ");
+        s.print(" ");
+        methodName.decompile(s);
+        s.print("(");
+        declVariables.decompile(s);
+        s.print(")");
     }
 
     @Override
     protected void prettyPrintChildren(PrintStream s, String prefix) {
-        throw new UnsupportedOperationException("Not supported yet.");
+        returnType.prettyPrintChildren(s, prefix);
+        methodName.prettyPrintChildren(s, prefix);
+        listParam.prettyPrintChildren(s, prefix);
     }
 
     @Override

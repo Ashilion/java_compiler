@@ -15,7 +15,8 @@ public class ClassBody extends AbstractClassBody{
 
     @Override
     public void decompile(IndentPrintStream s) {
-        throw new UnsupportedOperationException("Not supported yet.");
+        fields.decompile(s);
+        methods.decompile(s);
     }
 
     @Override

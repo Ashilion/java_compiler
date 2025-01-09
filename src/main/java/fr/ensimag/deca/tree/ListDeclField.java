@@ -9,7 +9,10 @@ public class ListDeclField extends TreeList<AbstractDeclField> {
 
     @Override
     public void decompile(IndentPrintStream s) {
-        throw new UnsupportedOperationException("Not supported yet.");
+        for (AbstractDeclField i : getList()) {
+            i.decompile(s);
+            s.println();
+        }
     }
 
     @Override
