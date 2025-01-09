@@ -46,6 +46,19 @@ public class ConvInt extends AbstractUnaryExpr {
         compiler.addInstruction(new INT(register,register));
     }
 
+    /*
+     * On peut suppress les warning car on utilse isKnownValue() dans le
+     * tryConstantFolding pour être certain que val est un KnownValue.
+     */
+    @SuppressWarnings("unchecked")
+    @Override
+    public KnownValue<?> applyOp(AbstractExpr val) {
+        /* Le type de la valeur ne peut que être float */
+        KnownValue<Float> value = (KnownValue<Float>) val;
+
+        return new KnownValue<Integer>(value.getValue().intValue());
+    }
+
 
     @Override
     protected String getOperatorName() {
