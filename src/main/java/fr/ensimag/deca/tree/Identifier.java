@@ -197,9 +197,12 @@ public class Identifier extends AbstractIdentifier {
      */
     @Override
     public Type verifyType(DecacCompiler compiler) throws ContextualError {
-        // ToDo: Attention !!!  Normalement c'est vérifié , a tester
-        compiler.getEnvironmentType().verifyType(getDefinition().getType().getName(), getLocation());
-        setType(getDefinition().getType());
+        Definition d = getDefinition();
+        if (d == null) {
+            throw new ContextualError("Type not declared",this.getLocation());
+        }
+        compiler.getEnvironmentType().verifyType(d.getType().getName(), getLocation());
+        setType(d.getType());
         return getType();
         //throw new UnsupportedOperationException("not yet implemented");
     }
