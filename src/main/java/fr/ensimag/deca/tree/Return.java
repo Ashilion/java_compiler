@@ -2,6 +2,8 @@ package fr.ensimag.deca.tree;
 
 import fr.ensimag.deca.tools.IndentPrintStream;
 
+import java.io.PrintStream;
+
 public class Return extends AbstractReturn{
     private AbstractExpr returnExpr;
 
@@ -17,5 +19,10 @@ public class Return extends AbstractReturn{
         s.print("return ");
         returnExpr.decompile(s);
         s.println(";");
+    }
+
+    @Override
+    protected void prettyPrintChildren(PrintStream s, String prefix) {
+        returnExpr.prettyPrintChildren(s, prefix);
     }
 }

@@ -22,7 +22,8 @@ public class Param extends Tree{
 
     @Override
     protected void prettyPrintChildren(PrintStream s, String prefix) {
-        throw  new UnsupportedOperationException("Not implemented yet");
+        type.prettyPrintChildren(s,prefix);
+        identifier.prettyPrintChildren(s,prefix);
     }
 
     @Override

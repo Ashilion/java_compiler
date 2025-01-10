@@ -5,6 +5,8 @@ import fr.ensimag.deca.context.ContextualError;
 import fr.ensimag.deca.tools.IndentPrintStream;
 import org.apache.log4j.Logger;
 
+import java.io.PrintStream;
+
 /**
  *
  * @author gl52
@@ -18,6 +20,13 @@ public class ListDeclClass extends TreeList<AbstractDeclClass> {
         for (AbstractDeclClass c : getList()) {
             c.decompile(s);
             s.println();
+        }
+    }
+
+    @Override
+    protected void prettyPrintChildren(PrintStream s, String prefix) {
+        for (AbstractDeclClass c : getList()) {
+            c.prettyPrintChildren(s,prefix);
         }
     }
 

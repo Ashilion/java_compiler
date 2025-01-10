@@ -7,6 +7,8 @@ import fr.ensimag.deca.context.ContextualError;
 import fr.ensimag.deca.context.EnvironmentExp;
 import fr.ensimag.deca.tools.IndentPrintStream;
 
+import java.io.PrintStream;
+
 /**
  * 
  * @author gl52
@@ -42,6 +44,13 @@ public class ListInst extends TreeList<AbstractInst> {
         for (AbstractInst i : getList()) {
             i.decompileInst(s);
             s.println();
+        }
+    }
+
+    @Override
+    protected void prettyPrintChildren(PrintStream s, String prefix) {
+        for (AbstractInst i : getList()) {
+            i.prettyPrintChildren(s,prefix);
         }
     }
 }
