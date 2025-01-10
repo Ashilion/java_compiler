@@ -74,4 +74,42 @@ public class Modulo extends AbstractOpArith {
         return "%";
     }
 
+    @Override       // Optimisation spécifique au Modulo, donc on override
+    protected AbstractExpr tryConstantFolding() {
+        AbstractExpr left = getLeftOperand().tryConstantFolding();
+        AbstractExpr right = getRightOperand().tryConstantFolding();
+
+        KnownValue<Integer> leftVal = null;
+        KnownValue<Integer> rightVal = null;
+
+        if (left != null && left.isKnownValue()) leftVal = (KnownValue<Integer>) left;
+        if (right != null && right.isKnownValue()) rightVal = (KnownValue<Integer>) right;
+
+        /* Si on connait les deux valeurs */
+        if (leftVal != null && rightVal != null) {
+            return applyOp(leftVal, rightVal);
+        }
+
+
+        /* Cas où seulement la valeur de la partie de droite est connue */
+        if (rightVal != null) {
+            /* Cas où la partie de droite est =1: la valeur sera donc celle de gauche */
+            if (rightVal.getValue()==1) {
+                return new KnownValue<>(0);
+            }
+
+        }
+
+        if (left != null) {
+            /* On remplace à gauche par la partie connue */
+            replaceChildWith(getLeftOperand(), left);
+        }
+
+        if (right != null) {
+            replaceChildWith(getRightOperand(), right);
+        }
+
+        /* On ne peut remplacer tout le noeud */
+        return null;
+    }
 }
