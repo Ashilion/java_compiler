@@ -38,7 +38,11 @@ public class EnvironmentType {
         Symbol stringSymb = compiler.createSymbol("string");
         STRING = new StringType(stringSymb);
         // not added to envTypes, it's not visible for the user.
-        
+
+        //TODO ajouter la method equals a Object
+        Symbol objectSymb = compiler.createSymbol("Object");
+        ClassType objectClass = new ClassType(objectSymb, Location.BUILTIN, null);
+        envTypes.put(objectSymb, objectClass.getDefinition());
     }
 
     private final Map<Symbol, TypeDefinition> envTypes;
@@ -58,12 +62,16 @@ public class EnvironmentType {
     }
 
     public void declareClass(Symbol name, TypeDefinition classTypeDefinition ) throws DoubleClassDefException  {
-        // Vérifie si le symbole existe déjà dans l'environnement courant
+        // Vérifie si le symbole existe déjà dans l'environnement type
         if (envTypes.containsKey(name)) {
             throw new DoubleClassDefException();
         }
-        // Ajoute le symbole dans l'environnement courant
+        // Ajoute le symbole dans l'environnement type
         envTypes.put(name, classTypeDefinition);
+    }
+
+    public TypeDefinition getTypeDefinition(Symbol s) {
+        return  envTypes.get(s);
     }
 
     public final VoidType    VOID;

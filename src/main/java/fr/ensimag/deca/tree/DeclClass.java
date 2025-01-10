@@ -62,13 +62,24 @@ public class DeclClass extends AbstractDeclClass {
 //                    getLocation()
 //            );
 
-//        ClassType declaredType = new ClassType(compiler.,getLocation(),superclass);
+        TypeDefinition superClassTypeDef = compiler.environmentType.getTypeDefinition(className.getName());
+        if(superClassTypeDef == null) {
+            throw new ContextualError("The extended class does not exist", getLocation());
+        }
+        if(!superClassTypeDef.isClass()){
+            throw new ContextualError("Cannot extend not object type", getLocation());
+        }
+        ClassDefinition superClassDef = (ClassDefinition)superClassTypeDef;
+        ClassType declaredType = new ClassType(className.getName() ,getLocation(),superClassDef);
 
-//        try{
-//
-//        }catch{
-//
-//        }
+        try{
+            compiler.environmentType.declareClass(declaredType.getName(), declaredType.getDefinition());
+        }catch(EnvironmentType.DoubleClassDefException e){
+            throw new ContextualError(
+                    "The class " + className.getName() + " is already declared !",
+                    getLocation()
+            );
+        }
 
     }
 
