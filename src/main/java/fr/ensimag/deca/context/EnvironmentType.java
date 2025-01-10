@@ -47,6 +47,19 @@ public class EnvironmentType {
         return envTypes.get(s);
     }
 
+    public static class DoubleClassDefException extends Exception {
+        private static final long serialVersionUID = -2733379901827316441L;
+    }
+
+    public void declareClass(Symbol name, TypeDefinition classTypeDefinition ) throws DoubleClassDefException  {
+        // Vérifie si le symbole existe déjà dans l'environnement courant
+        if (envTypes.containsKey(name)) {
+            throw new DoubleClassDefException();
+        }
+        // Ajoute le symbole dans l'environnement courant
+        envTypes.put(name, classTypeDefinition);
+    }
+
     public final VoidType    VOID;
     public final IntType     INT;
     public final FloatType   FLOAT;
