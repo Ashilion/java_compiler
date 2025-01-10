@@ -82,9 +82,9 @@ if __name__ == '__main__':
         skipped_tests += s
 
 
-# Display summary
-w = 80
-print("\n" + "="*w)
-print(f"Tests passed for optimisations: {passed_tests}")
-print(f"Tests failed for optimisations: {failed_tests}")
-print("="*w)
+    # Display summary
+    w = 80
+    print("\n" + "="*w)
+    print(f"Tests passed for optimisations: {passed_tests}")
+    print(f"Tests failed for optimisations: {failed_tests}")
+    print("="*w)
