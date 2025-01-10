@@ -1,10 +1,5 @@
 class A{
-
     int cinq(){
         5;
-    }
-
-    void afficheX(int x){
-        print(x);
     }
 }
