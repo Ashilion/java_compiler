@@ -17,13 +17,13 @@ import fr.ensimag.ima.pseudocode.instructions.STORE;
 public class Assign extends AbstractBinaryExpr {
 
     @Override
-    public AbstractLValue getLeftOperand() {
+    public AbstractIdentifier getLeftOperand() {
         // The cast succeeds by construction, as the leftOperand has been set
-        // as an AbstractLValue by the constructor.
-        return (AbstractLValue)super.getLeftOperand();
+        // as an AbstractIdentifier by the constructor.
+        return (AbstractIdentifier)super.getLeftOperand();
     }
 
-    public Assign(AbstractLValue leftOperand, AbstractExpr rightOperand) {
+    public Assign(AbstractIdentifier leftOperand, AbstractExpr rightOperand) {
         super(leftOperand, rightOperand);
     }
 
