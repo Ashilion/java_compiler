@@ -62,13 +62,13 @@ public class DeclClass extends AbstractDeclClass {
 //                    getLocation()
 //            );
 
-        ClassType declaredType = new ClassType(compiler.,getLocation(),superclass);
+//        ClassType declaredType = new ClassType(compiler.,getLocation(),superclass);
 
-        try{
-
-        }catch{
-
-        }
+//        try{
+//
+//        }catch{
+//
+//        }
 
     }
 
