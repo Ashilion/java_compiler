@@ -50,10 +50,12 @@ public class Multiply extends AbstractOpArith {
         return (a, b) -> new KnownValue<Float>(a * b);
     }
 
+    /* On check avec le isKnownValue */
+    @SuppressWarnings("unchecked")
     @Override       // Optimisation spécifique a Multiply, donc on override
-    protected AbstractExpr tryConstantFolding() {
-        AbstractExpr left = getLeftOperand().tryConstantFolding();
-        AbstractExpr right = getRightOperand().tryConstantFolding();
+    protected AbstractExpr tryConstantFolding(DecacCompiler compiler) {
+        AbstractExpr left = getLeftOperand().tryConstantFolding(compiler);
+        AbstractExpr right = getRightOperand().tryConstantFolding(compiler);
 
         KnownValue<Number> leftVal = null;
         KnownValue<Number> rightVal = null;

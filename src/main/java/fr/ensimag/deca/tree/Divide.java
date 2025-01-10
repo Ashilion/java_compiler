@@ -61,11 +61,13 @@ public class Divide extends AbstractOpArith {
         return (a, b) -> new KnownValue<Float>(a / b);
     }
 
+    /* On check avec le isKnownValue */
+    @SuppressWarnings("unchecked")
     @Override       // Optimisation spécifique au Plus, donc on override
-    protected AbstractExpr tryConstantFolding() {
+    protected AbstractExpr tryConstantFolding(DecacCompiler compiler) {
 
-        AbstractExpr left = getLeftOperand().tryConstantFolding();
-        AbstractExpr right = getRightOperand().tryConstantFolding();
+        AbstractExpr left = getLeftOperand().tryConstantFolding(compiler);
+        AbstractExpr right = getRightOperand().tryConstantFolding(compiler);
 
         KnownValue<Number> leftVal = null;
         KnownValue<Number> rightVal = null;

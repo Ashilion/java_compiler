@@ -74,10 +74,12 @@ public class Modulo extends AbstractOpArith {
         return "%";
     }
 
+    /* On check avec le isKnownValue */
+    @SuppressWarnings("unchecked")
     @Override       // Optimisation spécifique au Modulo, donc on override
-    protected AbstractExpr tryConstantFolding() {
-        AbstractExpr left = getLeftOperand().tryConstantFolding();
-        AbstractExpr right = getRightOperand().tryConstantFolding();
+    protected AbstractExpr tryConstantFolding(DecacCompiler compiler) {
+        AbstractExpr left = getLeftOperand().tryConstantFolding(compiler);
+        AbstractExpr right = getRightOperand().tryConstantFolding(compiler);
 
         KnownValue<Integer> leftVal = null;
         KnownValue<Integer> rightVal = null;
