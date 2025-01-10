@@ -394,9 +394,14 @@ select_expr returns[AbstractExpr tree]
         (o=OPARENT args=list_expr CPARENT {
             // we matched "e1.i(args)"
             assert($args.tree != null);
+            $tree = new DotOperationMethod($e1.tree, $i.tree, $args.tree);
+            setLocation($tree,$e1.start);
+
         }
         | /* epsilon */ {
             // we matched "e.i"
+            $tree = new DotOperationField($e1.tree,$i.tree);
+            setLocation($tree,$e1.start);
         }
         )
     ;
@@ -526,7 +531,7 @@ class_extension returns[AbstractIdentifier tree]
         }
     ;
 
-class_body returns[AbstractClassBody tree]
+class_body returns[ClassBody tree]
 @init{
     ListDeclField fields = new ListDeclField();
     ListDeclMethod methods = new ListDeclMethod();
