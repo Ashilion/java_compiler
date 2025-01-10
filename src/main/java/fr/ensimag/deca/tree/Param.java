@@ -5,8 +5,13 @@ import java.io.PrintStream;
 
 public class Param extends Tree{
 
+
     private AbstractIdentifier type;
     private AbstractIdentifier identifier;
+
+    public AbstractIdentifier getType() {
+        return type;
+    }
 
     public Param(AbstractIdentifier type, AbstractIdentifier identifier) {
         this.type = type;

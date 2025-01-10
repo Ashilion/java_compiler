@@ -1,10 +1,9 @@
 package fr.ensimag.deca.tree;
 
 import fr.ensimag.deca.DecacCompiler;
-import fr.ensimag.deca.context.ClassDefinition;
-import fr.ensimag.deca.context.ContextualError;
-import fr.ensimag.deca.context.EnvironmentExp;
+import fr.ensimag.deca.context.*;
 import fr.ensimag.deca.tools.IndentPrintStream;
+import fr.ensimag.deca.tools.SymbolTable;
 import org.apache.commons.lang.Validate;
 
 import java.io.PrintStream;
@@ -12,6 +11,15 @@ import java.io.PrintStream;
 public class DeclMethod extends AbstractDeclMethod{
     final private AbstractIdentifier returnType;
     final private AbstractIdentifier methodName;
+
+    public ListParam getListParam() {
+        return listParam;
+    }
+
+    public AbstractIdentifier getReturnType() {
+        return returnType;
+    }
+
     final private ListParam listParam;
 
     private final ListDeclVar declVariables;
@@ -57,7 +65,58 @@ public class DeclMethod extends AbstractDeclMethod{
 
     @Override
     protected void verifyDeclMethod(DecacCompiler compiler, EnvironmentExp localEnv, ClassDefinition currentClass) throws ContextualError {
-        throw new UnsupportedOperationException("Not supported yet.");
+        SymbolTable.Symbol methodSymbol = this.methodName.getName();
+        if(localEnv.get(methodSymbol) != null) {
+            throw new ContextualError("Cannot redefine method in the same class", getLocation());
+        }
+
+        ClassDefinition parent = currentClass.getSuperClass();
+        //vérification dans les parents si la methode est redéfinie ou non
+        Signature signature = new Signature();
+        for(Param p : this.listParam.getList()){
+            signature.add(p.getType().getType());
+        }
+
+
+        while (parent!=null){
+            ExpDefinition parentDef = parent.getMembers().get(methodSymbol);
+
+            //TODO est ce qu'on sort de la boucle si on trouve un attribut avec le nom de la méthode dans les classes parentes
+            if(parentDef!=null && parentDef.isMethod()){
+                //La classe est déja presente dans une classe parente
+
+                //vérification de la signature
+
+                MethodDefinition parentMethDef = (MethodDefinition)parentDef;
+                Signature parentSignature = parentMethDef.getSignature();
+
+                if(!signature.equals(parentSignature)){
+                    throw new ContextualError("Cannot redefine method with a different signature", getLocation());
+                }
+
+                //verification type de retour est un sous type du type de retour de la classe main
+                if(this.returnType.getType().isClass() && parentMethDef.getType().isClass()){
+                    ClassType parentType = (ClassType)parentMethDef.getType();
+                    ClassType returnType = (ClassType)this.returnType.getType();
+                    if(!returnType.isSubClassOf(parentType) && !parentMethDef.getType().sameType(this.returnType.getType())){
+                        throw new ContextualError("Cannot redefine method with a different return type (or a type that isnt a subclass)", getLocation());
+                    }
+                } else if (!parentMethDef.getType().sameType(this.returnType.getType())) {
+                    throw new ContextualError("Cannot redefine method with a different return type", getLocation());
+                }
+
+                //pas de problème on peut sortir de la boucle
+                break;
+            }
+
+
+            parent=parent.getSuperClass();
+        }
+        //creation de la method definition
+        //on crée la nouvelle méthode définition
+        MethodDefinition methDef = new MethodDefinition(this.returnType.getType(), getLocation(), signature, currentClass.getNumberOfMethods() );
+        methodName.setDefinition(methDef);
+        currentClass.incNumberOfMethods();
     }
 
     @Override
