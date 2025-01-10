@@ -14,9 +14,9 @@ import java.io.PrintStream;
 public class DeclClass extends AbstractDeclClass {
     AbstractIdentifier className;
     AbstractIdentifier superclass;
-    AbstractClassBody body;
+    ClassBody body;
 
-    public DeclClass(AbstractIdentifier className, AbstractIdentifier superclass, AbstractClassBody body) {
+    public DeclClass(AbstractIdentifier className, AbstractIdentifier superclass, ClassBody body) {
         this.className = className;
         this.superclass = superclass;
         this.body = body;
