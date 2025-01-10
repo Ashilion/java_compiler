@@ -15,8 +15,6 @@ import org.apache.commons.lang.Validate;
  * @date 01/01/2025
  */
 public class DeclVar extends AbstractDeclVar {
-
-    
     final private AbstractIdentifier type;
     final private AbstractIdentifier varName;
     final private AbstractInitialization initialization;
@@ -43,7 +41,7 @@ public class DeclVar extends AbstractDeclVar {
         initialization.verifyInitialization(compiler, declaredType, localEnv, currentClass);
 
         /* Pour les warnings */
-        if (initialization.exists()) varName.setInitialized();
+        if (initialization.exists()) def.setInitialized();
 
         /*
          * On essaie d'ajouter la variable au contexte courant en vérifiant qu'une variable du même nom
@@ -69,6 +67,12 @@ public class DeclVar extends AbstractDeclVar {
     @Override
     public void codeGenDeclVar(DecacCompiler compiler) {
         /*
+         * Si les optimisations sont activées et que le variable n'est jamais utilisée,
+         * on peut supprimer sa déclaration.
+         */
+        if (!varName.getExpDefinition().isUsed()) return;
+
+        /*
          * Il faut quoi qu'il arrive incrémenter le pointeur de pile.
          * Si la déclaration contient une initialisation, on la stocke à la bonne adresse.
          */
@@ -83,9 +87,14 @@ public class DeclVar extends AbstractDeclVar {
 
 
     protected void optimizeBasic(DecacCompiler compiler) {
+        if (!initialization.exists()) return;
         initialization.optimizeBasic(compiler);
 
-        // ToDo: dead-code removal
+        AbstractExpr initExpr = ((Initialization) initialization).getExpression();
+        if (initExpr.isKnownValue()) {
+            KnownValue<?> value = (KnownValue<?>) initExpr;
+            varName.getExpDefinition().setConstantValue(value);
+        }
     }
 
 

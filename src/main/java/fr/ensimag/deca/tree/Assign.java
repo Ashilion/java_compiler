@@ -88,12 +88,38 @@ public class Assign extends AbstractBinaryExpr {
 
     @Override
     public void optimizeBasic(DecacCompiler compiler) {
+        /*
+         * Si on est dans une branche, cela veut dire qu'on ne peut plus
+         * considérer la variable comme connue.
+         */
+        if (compiler.getBasicOptimManager().isInBranch()) {
+            getLeftOperand().getExpDefinition().setConstantValue(null);
+        }
+
         /* Constant folding */
-        AbstractExpr right = getRightOperand().tryConstantFolding();
-        System.out.println("oui " + right);
+        AbstractExpr right = getRightOperand().tryConstantFolding(compiler);
         if (right == null) return;
 
         setRightOperand(right);
+
+        /*
+         * On vérifie que la valeur de droite est connue.
+         * On vérifie également que l'on est pas dans une branche (if ou while)
+         */
+        if (!right.isKnownValue() || !getLeftOperand().getDefinition().isExpression()) return;
+        if (compiler.getBasicOptimManager().isInBranch()) return;
+
+        getLeftOperand().getExpDefinition().setConstantValue((KnownValue<?>) right);
+    }
+
+    @Override
+    public ListInst deadCodeRemoval(DecacCompiler compiler) {
+        if (!getLeftOperand().getDefinition().isExpression()) return null;
+
+        ExpDefinition def = getLeftOperand().getExpDefinition();
+
+        /* On doit supprimer l'instruction donc liste vide */
+        return !def.isUsed() ? new ListInst() : null;
     }
 
 

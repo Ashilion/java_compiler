@@ -67,7 +67,11 @@ public class While extends AbstractInst {
 
     @Override
     public void optimizeBasic(DecacCompiler compiler) {
+        /* Constant folding */
+        compiler.getBasicOptimManager().setInBranch();
+        AbstractExpr cond = condition.tryConstantFolding(compiler);
         body.optimizeBasic(compiler);
+        compiler.getBasicOptimManager().outOfBranch();
 
         /* Constant folding */
         AbstractExpr cond = condition.tryConstantFolding();

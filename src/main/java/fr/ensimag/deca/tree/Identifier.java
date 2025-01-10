@@ -218,6 +218,32 @@ public class Identifier extends AbstractIdentifier {
     }
 
     @Override
+    protected AbstractExpr tryConstantFolding(DecacCompiler compiler) {
+        if (!definition.isExpression()) return null;
+
+        /*
+         * Si on est dans une branche (while ou if) et que la variable est
+         * modifié au cours du programme, alors on ne retourne pas sa
+         * valeur calculée (car les optimisations basiques ne font pas de
+         * vrai data-flow analysis).
+         */
+        boolean inBranch = compiler.getBasicOptimManager().isInBranch();
+        if (inBranch && getExpDefinition().isModified()) return null;
+
+        /*
+         * Si on connait la valeur actuelle de la variable, on peut
+         * remplacer la variable par sa valeur.
+         * getConstantValue() renvoie null si on ne connait pas la
+         * valeur de la variable.
+         *
+         * On ne compte pas l'utilisation de la variable puisqu'on
+         * la remplace par sa valeur directement
+         */
+        getExpDefinition().removeUsage();
+        return getExpDefinition().getConstantValue();
+    }
+
+    @Override
     public DAddr getAdress() {
         if (definition.isVariable()) {
             /*

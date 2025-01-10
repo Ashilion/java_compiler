@@ -35,7 +35,7 @@ public class KnownValue<T> extends AbstractExpr {
         if (isInt()) res = intType;
         else if (isFloat()) res = floatType;
         else if (isBoolean()) res = booleanType;
-        else throw new DecacInternalError("Unknown known value type: " + value);
+        else throw new DecacInternalError("Unknown KnownValue type: " + value);
 
         setType(res);
     }
