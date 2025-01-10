@@ -1,0 +1,6 @@
+class A{
+	int x;
+	int y,z;
+	int b=3;
+	int c,d=4;
+}
