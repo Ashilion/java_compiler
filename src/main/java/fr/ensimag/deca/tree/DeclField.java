@@ -49,7 +49,10 @@ public class DeclField extends AbstractDeclField{
 
     @Override
     protected void iterChildren(TreeFunction f) {
-        throw new UnsupportedOperationException("Not supported yet.");
+        // TODO : afficher la visibility
+        type.iterChildren(f);
+        varName.iterChildren(f);
+        initialization.iterChildren(f);
     }
 
     @Override

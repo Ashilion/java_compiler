@@ -45,10 +45,10 @@ public class ListInst extends TreeList<AbstractInst> {
         }
     }
 
-    @Override
-    protected void prettyPrintChildren(PrintStream s, String prefix) {
-        for (AbstractInst i : getList()) {
-            i.prettyPrintChildren(s,prefix);
-        }
-    }
+//    @Override
+//    protected void prettyPrintChildren(PrintStream s, String prefix) {
+//        for (AbstractInst i : getList()) {
+//            i.prettyPrintChildren(s,prefix);
+//        }
+//    }
 }
