@@ -172,7 +172,6 @@ public class Identifier extends AbstractIdentifier {
     @Override
     public Type verifyExpr(DecacCompiler compiler, EnvironmentExp localEnv,
             ClassDefinition currentClass) throws ContextualError {
-
         /* On vérifie qu'il existe */
         ExpDefinition def = localEnv.get(name);
         if (def == null) {
@@ -186,7 +185,7 @@ public class Identifier extends AbstractIdentifier {
         setType(def.getType());
 
         /* verifyExpr ne sera appelé que lorsque l'identifier est utilisé dans une expression, donc utilisé */
-        setUsed();
+        def.addUsage();
 
         return getType();
     }

@@ -8,7 +8,6 @@ import fr.ensimag.deca.context.EnvironmentExp;
 import fr.ensimag.deca.tools.IndentPrintStream;
 import java.io.PrintStream;
 
-import fr.ensimag.ima.pseudocode.GPRegister;
 import fr.ensimag.ima.pseudocode.Label;
 import fr.ensimag.ima.pseudocode.instructions.BEQ;
 import fr.ensimag.ima.pseudocode.instructions.BRA;
@@ -88,6 +87,19 @@ public class IfThenElse extends AbstractInst {
         compiler.getBasicOptimManager().outOfBranch();
     }
 
+
+    @Override
+    public ListInst deadCodeRemoval(DecacCompiler compiler) {
+        /* Si la condition n'est pas connue à la compilation, on ne peut rien faire */
+        if (!condition.isKnownValue()) return null;
+
+        /* Le check est fait au dessus */
+        @SuppressWarnings("unchecked")
+        KnownValue<Boolean> condVal = (KnownValue<Boolean>) condition;
+
+        return condVal.getValue() ? thenBranch : elseBranch;
+    }
+
     @Override
     public void decompile(IndentPrintStream s) {
         s.print("if (");
@@ -101,7 +113,8 @@ public class IfThenElse extends AbstractInst {
         s.indent();
         elseBranch.decompile(s);
         s.unindent();
-        s.println("}");
+        if (s.isLastLine()) s.print("}");
+        else s.println("}");
     }
 
     @Override

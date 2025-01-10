@@ -39,7 +39,9 @@ public class Main extends AbstractMain {
 
     @Override
     protected void codeGenMain(DecacCompiler compiler) {
-//        compiler.addComment("Beginning of main local variable declarations:");
+        if (!declVariables.isEmpty()) {
+            compiler.addComment("Beginning of main local variable declarations:");
+        }
         declVariables.codeGenDeclVar(compiler);
         compiler.addComment("Beginning of main instructions:");
         insts.codeGenListInst(compiler);
@@ -49,15 +51,24 @@ public class Main extends AbstractMain {
     protected void optimizeBasic(DecacCompiler compiler) {
         declVariables.optimizeBasic(compiler);
         insts.optimizeBasic(compiler);
+
+        /*
+         * Deuxième passe pour supprimer le code mort, une fois que
+         * l'on a appliqué le constante folding / propagation
+         */
+        declVariables.deadCodeRemoval(compiler);
+        insts.deadCodeRemoval(compiler);
+
     }
-    
+
     @Override
     public void decompile(IndentPrintStream s) {
         s.println("{");
         s.indent();
         declVariables.decompile(s);
-        if (!insts.isEmpty()) s.println();
+        if (!declVariables.isEmpty()) s.println();
         insts.decompile(s);
+
         s.unindent();
         s.println("}");
     }

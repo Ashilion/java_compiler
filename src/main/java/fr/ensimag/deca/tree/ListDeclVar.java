@@ -6,6 +6,8 @@ import fr.ensimag.deca.context.ContextualError;
 import fr.ensimag.deca.context.EnvironmentExp;
 import fr.ensimag.deca.tools.IndentPrintStream;
 
+import java.util.ListIterator;
+
 /**
  * List of declarations (e.g. int x; float y,z).
  * 
@@ -52,5 +54,16 @@ public class ListDeclVar extends TreeList<AbstractDeclVar> {
         }
     }
 
-
+    @Override
+    public ListInst deadCodeRemoval(DecacCompiler compiler) {
+        ListIterator<AbstractDeclVar> it = listIterator();
+        while (it.hasNext()) {
+            AbstractDeclVar c = it.next();
+            if (c.deadCodeRemoval(compiler) != null) {
+                it.remove();
+            }
+        }
+        /* Valeur ignorée */
+        return null;
+    }
 }

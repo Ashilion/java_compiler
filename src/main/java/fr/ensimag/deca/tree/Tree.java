@@ -44,6 +44,12 @@ public abstract class Tree {
         throw new UnsupportedOperationException("Pas encore implémenté");
     }
 
+    public ListInst deadCodeRemoval(DecacCompiler compiler) {
+        throw new UnsupportedOperationException(
+                "[dead-code-removal] Not implemented for " + this.getClass().getSimpleName()
+        );
+    }
+
     /**
      * Display the tree as a (compilable) source program
      *

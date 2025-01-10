@@ -7,6 +7,8 @@ import fr.ensimag.deca.context.ContextualError;
 import fr.ensimag.deca.context.EnvironmentExp;
 import fr.ensimag.deca.tools.IndentPrintStream;
 
+import java.util.ListIterator;
+
 /**
  * 
  * @author gl52
@@ -44,8 +46,30 @@ public class ListInst extends TreeList<AbstractInst> {
     }
 
     @Override
+    public ListInst deadCodeRemoval(DecacCompiler compiler) {
+        ListIterator<AbstractInst> it = listIterator();
+        while (it.hasNext()) {
+            AbstractInst c = it.next();
+            ListInst newInst = c.deadCodeRemoval(compiler);
+            if (newInst != null) {
+                /* On remplace l'instruction courante */
+                it.remove();
+                for (AbstractInst i : newInst.getList()) {
+                    it.add(i);
+                }
+            }
+        }
+
+        /* Valeur ignorée */
+        return null;
+    }
+
+    @Override
     public void decompile(IndentPrintStream s) {
+        int idx = 0;
+        int size = getList().size();
         for (AbstractInst i : getList()) {
+            if (idx++ == size - 1) s.setLastLine(true);
             i.decompileInst(s);
             s.println();
         }

@@ -38,6 +38,12 @@ public abstract class AbstractInst extends Tree {
         /* Les classes filles possédant des optimisations feront un Override. */
     }
 
+    @Override
+    public ListInst deadCodeRemoval(DecacCompiler compiler) {
+        /* Sera override par les classes filles qui en ont besoin */
+        return null;
+    }
+
 
     /**
      * Decompile the tree, considering it as an instruction.

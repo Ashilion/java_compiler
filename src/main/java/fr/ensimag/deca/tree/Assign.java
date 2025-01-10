@@ -1,10 +1,11 @@
 package fr.ensimag.deca.tree;
 
-import fr.ensimag.deca.context.Type;
-import fr.ensimag.deca.DecacCompiler;
 import fr.ensimag.deca.context.ClassDefinition;
 import fr.ensimag.deca.context.ContextualError;
 import fr.ensimag.deca.context.EnvironmentExp;
+import fr.ensimag.deca.context.Type;
+import fr.ensimag.deca.context.ExpDefinition;
+import fr.ensimag.deca.DecacCompiler;
 import fr.ensimag.deca.tools.DecacInternalError;
 import fr.ensimag.ima.pseudocode.instructions.STORE;
 
@@ -30,11 +31,18 @@ public class Assign extends AbstractBinaryExpr {
     @Override
     public Type verifyExpr(DecacCompiler compiler, EnvironmentExp localEnv,
             ClassDefinition currentClass) throws ContextualError {
-        /* On vérifie que le symbole est déclaré */
+        /*
+         * On vérifie que le symbole est déclaré.
+         * Le verifyExpr va augmenter le compteur d'utilisation de
+         * la variable, alors qu'en réalité une affectation n'est pas une
+         * utilisation.
+         * On le décrémente donc pour annuler cette modification.
+         */
         Type idType = getLeftOperand().verifyExpr(compiler, localEnv, currentClass);
+        getLeftOperand().getExpDefinition().removeUsage();
 
         /* Cast implicit si nécessaire */
-        Type expType = getRightOperand().verifyExpr(compiler, localEnv, currentClass);
+        getRightOperand().verifyExpr(compiler, localEnv, currentClass);
         Type.implicitCastIfNeeded(this, getRightOperand(), idType, compiler, localEnv, currentClass);
 
         /* Cast si c'est un int float */
@@ -45,7 +53,7 @@ public class Assign extends AbstractBinaryExpr {
         }
 
         /* Car il a potentiellement changé à cause du cast implicite */
-        expType = getRightOperand().getType();
+        Type expType = getRightOperand().getType();
 
         /* On vérifie que les types matchent */
         if (!idType.sameType(expType)) {
@@ -56,6 +64,18 @@ public class Assign extends AbstractBinaryExpr {
             );
         }
         setType(idType);
+
+        /* La valeur est modifiée */
+        getLeftOperand().getExpDefinition().setModified(true);
+
+        /*
+         * La variable n'est pas utilisée, même dans le cas d'une affectation dans
+         * une expression. En effet, dans le code suivant:
+         * int x = 7;
+         * int y = x = 7;
+         *
+         * dans y = x = 7, ça n'est pas x qui est évalué mais le 7
+         */
 
         return getType();
     }
@@ -71,6 +91,7 @@ public class Assign extends AbstractBinaryExpr {
     protected void verifyInst(DecacCompiler compiler, EnvironmentExp localEnv,
                            ClassDefinition currentClass, Type returnType) throws ContextualError {
         verifyExpr(compiler, localEnv, currentClass);
+        getLeftOperand().getExpDefinition().removeUsage();
     }
 
     @Override
