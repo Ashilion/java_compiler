@@ -45,11 +45,9 @@ public class ListInst extends TreeList<AbstractInst> {
 
     @Override
     public void decompile(IndentPrintStream s) {
-        int idx = 0;
-        int size = getList().size();
         for (AbstractInst i : getList()) {
             i.decompileInst(s);
-            if (idx++ < size - 1) s.println();
+            s.println();
         }
     }
 }

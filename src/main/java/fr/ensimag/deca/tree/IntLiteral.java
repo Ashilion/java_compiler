@@ -44,7 +44,7 @@ public class IntLiteral extends AbstractExpr {
     }
 
     @Override
-    protected AbstractExpr tryConstantFolding() {
+    protected AbstractExpr tryConstantFolding(DecacCompiler compiler) {
         return new KnownValue<Integer>(value);
     }
 

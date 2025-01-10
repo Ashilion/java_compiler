@@ -68,9 +68,9 @@ public class And extends AbstractOpBool {
      */
     @SuppressWarnings("unchecked")
     @Override       // Optimisation spécifique au AND, donc on override
-    protected AbstractExpr tryConstantFolding() {
-        AbstractExpr left = getLeftOperand().tryConstantFolding();
-        AbstractExpr right = getRightOperand().tryConstantFolding();
+    protected AbstractExpr tryConstantFolding(DecacCompiler compiler) {
+        AbstractExpr left = getLeftOperand().tryConstantFolding(compiler);
+        AbstractExpr right = getRightOperand().tryConstantFolding(compiler);
 
         KnownValue<Boolean> leftVal = null;
         KnownValue<Boolean> rightVal = null;

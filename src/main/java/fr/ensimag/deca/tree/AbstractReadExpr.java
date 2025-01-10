@@ -33,7 +33,7 @@ public abstract class AbstractReadExpr extends AbstractExpr {
     }
 
     @Override
-    protected AbstractExpr tryConstantFolding() {
+    protected AbstractExpr tryConstantFolding(DecacCompiler compiler) {
         return null;
     }
 }

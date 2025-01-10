@@ -8,7 +8,6 @@ import fr.ensimag.deca.context.EnvironmentExp;
 import fr.ensimag.deca.tools.IndentPrintStream;
 import java.io.PrintStream;
 
-import fr.ensimag.ima.pseudocode.GPRegister;
 import fr.ensimag.ima.pseudocode.ImmediateFloat;
 import fr.ensimag.ima.pseudocode.instructions.LOAD;
 import org.apache.commons.lang.Validate;
@@ -49,7 +48,7 @@ public class FloatLiteral extends AbstractExpr {
     }
 
     @Override
-    protected AbstractExpr tryConstantFolding() {
+    protected AbstractExpr tryConstantFolding(DecacCompiler compiler) {
         return new KnownValue<Float>(value);
     }
 

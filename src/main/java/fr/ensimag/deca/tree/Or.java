@@ -64,9 +64,9 @@ public class Or extends AbstractOpBool {
      */
     @SuppressWarnings("unchecked")
     @Override       // Optimisation spécifique au ORR, donc on override
-    protected AbstractExpr tryConstantFolding() {
-        AbstractExpr left = getLeftOperand().tryConstantFolding();
-        AbstractExpr right = getRightOperand().tryConstantFolding();
+    protected AbstractExpr tryConstantFolding(DecacCompiler compiler) {
+        AbstractExpr left = getLeftOperand().tryConstantFolding(compiler);
+        AbstractExpr right = getRightOperand().tryConstantFolding(compiler);
 
         KnownValue<Boolean> leftVal = null;
         KnownValue<Boolean> rightVal = null;

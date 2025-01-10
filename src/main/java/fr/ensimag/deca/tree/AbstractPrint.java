@@ -63,7 +63,7 @@ public abstract class AbstractPrint extends AbstractInst {
         ListIterator<AbstractExpr> it = arguments.listIterator();
         while (it.hasNext()) {
             AbstractExpr a = it.next();
-            AbstractExpr tmp = a.tryConstantFolding();
+            AbstractExpr tmp = a.tryConstantFolding(compiler);
             if (tmp != null) {
                 it.set(tmp);
             }

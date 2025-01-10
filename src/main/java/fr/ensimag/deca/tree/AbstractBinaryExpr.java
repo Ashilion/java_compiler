@@ -110,9 +110,9 @@ public abstract class AbstractBinaryExpr extends AbstractExpr {
     public abstract KnownValue<?> applyOp(AbstractExpr leftVal, AbstractExpr rightVal);
 
     @Override
-    protected AbstractExpr tryConstantFolding() {
-        AbstractExpr left = leftOperand.tryConstantFolding();
-        AbstractExpr right = rightOperand.tryConstantFolding();
+    protected AbstractExpr tryConstantFolding(DecacCompiler compiler) {
+        AbstractExpr left = leftOperand.tryConstantFolding(compiler);
+        AbstractExpr right = rightOperand.tryConstantFolding(compiler);
 
         if (left != null && left.isKnownValue() && right != null && right.isKnownValue()) {
             return applyOp(left, right);

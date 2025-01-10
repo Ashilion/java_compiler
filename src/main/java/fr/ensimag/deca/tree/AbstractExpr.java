@@ -152,7 +152,7 @@ public abstract class AbstractExpr extends AbstractInst {
      * @return L'expression résultant du constant-folding, null s'il n'y
      * a pas eu de constant-folding.
      */
-    protected AbstractExpr tryConstantFolding() {
+    protected AbstractExpr tryConstantFolding(DecacCompiler compiler) {
         throw new UnsupportedOperationException("not yet implemented");
     }
 

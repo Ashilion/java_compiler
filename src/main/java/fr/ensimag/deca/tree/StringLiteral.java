@@ -54,7 +54,7 @@ public class StringLiteral extends AbstractStringLiteral {
     }
 
     @Override
-    protected AbstractExpr tryConstantFolding() {
+    protected AbstractExpr tryConstantFolding(DecacCompiler compiler) {
         return null;
     }
 

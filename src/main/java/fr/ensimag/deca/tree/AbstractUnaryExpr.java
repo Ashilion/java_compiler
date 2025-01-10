@@ -1,5 +1,6 @@
 package fr.ensimag.deca.tree;
 
+import fr.ensimag.deca.DecacCompiler;
 import fr.ensimag.deca.tools.IndentPrintStream;
 import java.io.PrintStream;
 import org.apache.commons.lang.Validate;
@@ -24,8 +25,8 @@ public abstract class AbstractUnaryExpr extends AbstractExpr {
     public abstract KnownValue<?> applyOp(AbstractExpr val);
 
     @Override
-    protected AbstractExpr tryConstantFolding() {
-        AbstractExpr operand = this.operand.tryConstantFolding();
+    protected AbstractExpr tryConstantFolding(DecacCompiler compiler) {
+        AbstractExpr operand = this.operand.tryConstantFolding(compiler);
 
         /* Si on connait la valeur de l'opérande */
         if (operand != null && operand.isKnownValue()) {
