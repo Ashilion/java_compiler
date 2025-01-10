@@ -1,5 +1,6 @@
 {
     "print_float.deca": "success",
+    "class.deca": "success",
     "eq_int_float.deca": "success",
     "div_int_float.deca": "success",
     "gt_float_float.deca": "success",
@@ -47,6 +48,7 @@
     "minus_int_int.deca": "success",
     "if_with_bool.deca": "success",
     "gt_int_float.deca": "success",
+    "class_extend.deca": "success",
     "div_float_float.deca": "success",
     "times_int_float.deca": "success",
     "plus_int_int.deca": "success",
