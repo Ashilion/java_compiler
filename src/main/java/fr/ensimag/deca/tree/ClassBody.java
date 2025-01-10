@@ -4,7 +4,7 @@ import fr.ensimag.deca.tools.IndentPrintStream;
 
 import java.io.PrintStream;
 
-public class ClassBody extends AbstractClassBody{
+public class ClassBody extends Tree{
     private final ListDeclField fields;
     private final ListDeclMethod methods;
 
@@ -28,6 +28,7 @@ public class ClassBody extends AbstractClassBody{
 
     @Override
     protected void iterChildren(TreeFunction f) {
-        throw new UnsupportedOperationException("Not supported yet.");
+        fields.iterChildren(f);
+        methods.iterChildren(f);
     }
 }
