@@ -1,7 +1,7 @@
 package fr.ensimag.deca.tree;
 
 import fr.ensimag.deca.DecacCompiler;
-import fr.ensimag.deca.context.ContextualError;
+import fr.ensimag.deca.context.*;
 import fr.ensimag.deca.tools.IndentPrintStream;
 import java.io.PrintStream;
 
@@ -38,7 +38,38 @@ public class DeclClass extends AbstractDeclClass {
 
     @Override
     protected void verifyClass(DecacCompiler compiler) throws ContextualError {
-        throw new UnsupportedOperationException("not yet implemented");
+        // POUR LES VARIABLES CI DESSOUS POUR S'INSPIRER
+//        /* On créé la définition de la variable */
+//        AbstractIdentifier declaredType = type.verifyType(compiler);
+//        VariableDefinition def = new VariableDefinition(declaredType, getLocation());
+//        varName.setDefinition(def);
+//
+//        /* On vérifie l'initialisation */
+//        initialization.verifyInitialization(compiler, declaredType, localEnv, currentClass);
+//
+//        /* Pour les warnings */
+//        if (initialization.exists()) varName.setInitialized();
+//
+//        /*
+//         * On essaie d'ajouter la variable au contexte courant en vérifiant qu'une variable du même nom
+//         * n'y est pas déjà déclarée.
+//         */
+//        try {
+//            localEnv.declare(varName.getName(), def);
+//        } catch (EnvironmentExp.DoubleDefException e) {
+//            throw new ContextualError(
+//                    "La variable " + varName.getName() + " est déjà déclarée !",
+//                    getLocation()
+//            );
+
+        ClassType declaredType = new ClassType(compiler.,getLocation(),superclass);
+
+        try{
+
+        }catch{
+
+        }
+
     }
 
     @Override
