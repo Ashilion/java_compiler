@@ -1,9 +1,7 @@
 package fr.ensimag.deca.tree;
 
 import fr.ensimag.deca.DecacCompiler;
-import fr.ensimag.deca.context.ClassDefinition;
-import fr.ensimag.deca.context.ContextualError;
-import fr.ensimag.deca.context.EnvironmentExp;
+import fr.ensimag.deca.context.*;
 import fr.ensimag.deca.tools.IndentPrintStream;
 import org.apache.commons.lang.Validate;
 
@@ -56,8 +54,34 @@ public class DeclField extends AbstractDeclField{
     }
 
     @Override
-    protected void verifyDeclField(DecacCompiler compiler, EnvironmentExp localEnv, ClassDefinition currentClass) throws ContextualError {
-        throw new UnsupportedOperationException("Not supported yet.");
+    protected void verifyDeclField(DecacCompiler compiler, EnvironmentExp localEnv, ClassDefinition currentClass, int index) throws ContextualError {
+        /* On créé la définition de l'attribut */
+        Type declaredType = type.verifyType(compiler);
+
+        if(declaredType.isVoid()){
+            throw new ContextualError("Type of variable cannot be void",this.getLocation());
+        }
+        FieldDefinition def = new FieldDefinition(declaredType, getLocation(), visibility, currentClass,index);// index ???
+        varName.setDefinition(def);
+
+        /* On vérifie l'initialisation */
+        initialization.verifyInitialization(compiler, declaredType, localEnv, currentClass);
+
+        /* Pour les warnings */
+        if (initialization.exists()) varName.setInitialized();
+
+        /*
+         * On essaie d'ajouter la variable au contexte courant en vérifiant qu'une variable du même nom
+         * n'y est pas déjà déclarée.
+         */
+        try {
+            localEnv.declare(varName.getName(), def);
+        } catch (EnvironmentExp.DoubleDefException e) {
+            throw new ContextualError(
+                    "L'attribut " + varName.getName() + " est déjà déclaré !",
+                    getLocation()
+            );
+        }
     }
 
     @Override

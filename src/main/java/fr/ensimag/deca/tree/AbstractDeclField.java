@@ -21,7 +21,7 @@ public abstract class AbstractDeclField extends Tree{
      *          corresponds to the "class" attribute (null in the main bloc).
      */
     protected abstract void verifyDeclField(DecacCompiler compiler,
-                                             EnvironmentExp localEnv, ClassDefinition currentClass)
+                                             EnvironmentExp localEnv, ClassDefinition currentClass, int index)
             throws ContextualError;
 
 

@@ -1,5 +1,9 @@
 package fr.ensimag.deca.tree;
 
+import fr.ensimag.deca.DecacCompiler;
+import fr.ensimag.deca.context.ClassDefinition;
+import fr.ensimag.deca.context.ContextualError;
+import fr.ensimag.deca.context.EnvironmentExp;
 import fr.ensimag.deca.tools.IndentPrintStream;
 
 import java.io.PrintStream;
@@ -24,6 +28,12 @@ public class ClassBody extends Tree{
     protected void prettyPrintChildren(PrintStream s, String prefix) {
         fields.prettyPrintChildren(s, prefix);
         methods.prettyPrintChildren(s, prefix);
+    }
+
+    protected void verify(DecacCompiler compiler, ClassDefinition c) throws ContextualError {
+        EnvironmentExp classEnv = new EnvironmentExp(null);
+        fields.verify(compiler, classEnv, c);
+        methods.verify(compiler, classEnv,c);
     }
 
     @Override

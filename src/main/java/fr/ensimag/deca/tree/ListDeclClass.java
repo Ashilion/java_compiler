@@ -38,21 +38,28 @@ public class ListDeclClass extends TreeList<AbstractDeclClass> {
         for (AbstractDeclClass i : getList()) {
             i.verifyClass(compiler);
         }
-        LOG.debug("verify listClass: end");
+//        LOG.debug("verify listClass: end");
     }
 
     /**
      * Pass 2 of [SyntaxeContextuelle]
      */
     public void verifyListClassMembers(DecacCompiler compiler) throws ContextualError {
-        throw new UnsupportedOperationException("not yet implemented");
+        LOG.debug("verify listClassMembers: start");
+        for (AbstractDeclClass i : getList()) {
+            i.verifyClassMembers(compiler);
+        }
+        LOG.debug("verify listClassMembers: End");
+
     }
     
     /**
      * Pass 3 of [SyntaxeContextuelle]
      */
     public void verifyListClassBody(DecacCompiler compiler) throws ContextualError {
-        throw new UnsupportedOperationException("not yet implemented");
+        for (AbstractDeclClass i : getList()) {
+            i.verifyClassBody(compiler);
+        }
     }
 
 
