@@ -36,10 +36,7 @@ public class Program extends AbstractProgram {
     @Override
     public void verifyProgram(DecacCompiler compiler) throws ContextualError {
         LOG.debug("verify program: start");
-        if(getClasses()==null){
-            LOG.debug("verify program: no classes");
-        }
-        getClasses().verifyListClass(compiler);
+        if(getClasses()!=null) getClasses().verifyListClass(compiler);
         main.verifyMain(compiler);
         LOG.debug("verify program: end");
     }
