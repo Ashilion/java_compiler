@@ -62,7 +62,7 @@ public class DeclClass extends AbstractDeclClass {
 //                    getLocation()
 //            );
 
-        TypeDefinition superClassTypeDef = compiler.environmentType.getTypeDefinition(className.getName());
+        TypeDefinition superClassTypeDef = compiler.environmentType.getTypeDefinition(superclass.getName());
         if(superClassTypeDef == null) {
             throw new ContextualError("The extended class does not exist", getLocation());
         }
