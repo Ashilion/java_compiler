@@ -3,21 +3,14 @@
 import subprocess
 from pathlib import Path
 import sys
+from concurrent.futures import ProcessPoolExecutor
 
-# Paths du repertoire contenant les fichiers .deca
-deca_dir = Path("src/test/deca/syntax/valid")
 
-# Variables pour le résumé
-success_count = 0
-error_count = 0
 
-# Verification de l'existence du répertoire
-if not deca_dir.is_dir():
-    print(f"Error: The directory {deca_dir} does not exist.")
-    exit(1)
+def run_test(deca_file):
+    success_count = 0
+    error_count = 0
 
-# Parcourir tous les fichiers deca
-for deca_file in deca_dir.glob("*.deca"):
     try:
         # On execute le tes de syntax
         result = subprocess.run(
@@ -43,9 +36,28 @@ for deca_file in deca_dir.glob("*.deca"):
     except Exception as e:
         print(f"Unexpected error while testing {deca_file.name}: {e}")
         error_count += 1
+    
+    return success_count, error_count
 
-# resumé des tests
-print("\n" + "="*80)
-print(f"Successes: {success_count}")
-print(f"Errors: {error_count}")
-print("="*80)
+
+if __name__ == '__main__':
+    deca_dir = Path("src/test/deca/syntax/valid")
+    # Verification de l'existence du répertoire
+    if not deca_dir.is_dir():
+        print(f"Error: The directory {deca_dir} does not exist.")
+        exit(1)
+
+    to_run = deca_dir.glob("*.deca")
+    with ProcessPoolExecutor() as executor:
+        results = list(executor.map(run_test, to_run))
+    
+    passed_tests = failed_tests = 0
+    for res in results:
+        p, f = res
+        passed_tests += p
+        failed_tests += f
+
+    print("\n" + "="*80)
+    print(f"Successes: {passed_tests}")
+    print(f"Errors: {failed_tests}")
+    print("="*80)
