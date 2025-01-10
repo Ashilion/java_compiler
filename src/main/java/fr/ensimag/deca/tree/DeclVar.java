@@ -38,6 +38,9 @@ public class DeclVar extends AbstractDeclVar {
             throws ContextualError {
         /* On créé la définition de la variable */
         Type declaredType = type.verifyType(compiler);
+        if(declaredType.isVoid()){
+            throw new ContextualError("Type of variable cannot be void",this.getLocation());
+        }
         VariableDefinition def = new VariableDefinition(declaredType, getLocation());
         varName.setDefinition(def);
 
