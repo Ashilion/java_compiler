@@ -18,36 +18,6 @@ import fr.ensimag.deca.tools.SymbolTable;
  * @date 01/01/2025
  */
 public abstract class AbstractIdentifier extends AbstractLValue {
-
-    /* Pour les optimisations / warnings + tard */
-    private boolean used = false;
-    private boolean modified = false;
-    private boolean initialized = false;
-
-    public boolean isUsed() {
-        return used;
-    }
-
-    public boolean isModified() {
-        return modified;
-    }
-
-    public boolean isInitialized() {
-        return initialized;
-    }
-
-    public void setUsed() {
-        used = true;
-    }
-
-    public void setModified() {
-        modified = true;
-    }
-
-    public void setInitialized() {
-        initialized = true;
-    }
-
     /**
      * Like {@link #getDefinition()}, but works only if the definition is a
      * ClassDefinition.
@@ -122,4 +92,13 @@ public abstract class AbstractIdentifier extends AbstractLValue {
      *         (corresponds to the "type" attribute)
      */
     public abstract Type verifyType(DecacCompiler compiler) throws ContextualError;
+
+    @Override
+    public boolean equals(Object obj) {
+        if (obj instanceof AbstractIdentifier) {
+            AbstractIdentifier other = (AbstractIdentifier) obj;
+            return this.getName().equals(other.getName());
+        }
+        return false;
+    }
 }
