@@ -99,8 +99,6 @@ public class DeclVar extends AbstractDeclVar {
 
     @Override
     public ListInst deadCodeRemoval(DecacCompiler compiler) {
-        if (!initialization.exists()) return null;
-
         /* On doit supprimer l'instruction donc liste vide */
         return !varName.getExpDefinition().isUsed() ? new ListInst() : null;
     }

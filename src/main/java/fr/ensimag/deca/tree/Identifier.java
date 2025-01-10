@@ -238,7 +238,8 @@ public class Identifier extends AbstractIdentifier {
          * On ne compte pas l'utilisation de la variable puisqu'on
          * la remplace par sa valeur directement
          */
-        getExpDefinition().removeUsage();
+        KnownValue<?> res = getExpDefinition().getConstantValue();
+        if (res != null) getExpDefinition().removeUsage();
         return getExpDefinition().getConstantValue();
     }
 

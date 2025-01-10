@@ -31,15 +31,8 @@ public class Assign extends AbstractBinaryExpr {
     @Override
     public Type verifyExpr(DecacCompiler compiler, EnvironmentExp localEnv,
             ClassDefinition currentClass) throws ContextualError {
-        /*
-         * On vérifie que le symbole est déclaré.
-         * Le verifyExpr va augmenter le compteur d'utilisation de
-         * la variable, alors qu'en réalité une affectation n'est pas une
-         * utilisation.
-         * On le décrémente donc pour annuler cette modification.
-         */
+        /* On vérifie que le symbole est déclaré. */
         Type idType = getLeftOperand().verifyExpr(compiler, localEnv, currentClass);
-        getLeftOperand().getExpDefinition().removeUsage();
 
         /* Cast implicit si nécessaire */
         getRightOperand().verifyExpr(compiler, localEnv, currentClass);
@@ -91,6 +84,12 @@ public class Assign extends AbstractBinaryExpr {
     protected void verifyInst(DecacCompiler compiler, EnvironmentExp localEnv,
                            ClassDefinition currentClass, Type returnType) throws ContextualError {
         verifyExpr(compiler, localEnv, currentClass);
+        /*
+         * Le verifyExpr va augmenter le compteur d'utilisation de
+         * la variable, alors qu'en réalité une affectation n'est pas une
+         * utilisation.
+         * On le décrémente donc pour annuler cette modification.
+         */
         getLeftOperand().getExpDefinition().removeUsage();
     }
 
