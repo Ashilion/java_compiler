@@ -57,7 +57,9 @@ public class DeclMethod extends AbstractDeclMethod{
 
     @Override
     protected void verifyDeclMethod(DecacCompiler compiler, EnvironmentExp localEnv, ClassDefinition currentClass) throws ContextualError {
-        throw new UnsupportedOperationException("Not supported yet.");
+        //verifie si la méthode est redéfinie
+
+
     }
 
     @Override
