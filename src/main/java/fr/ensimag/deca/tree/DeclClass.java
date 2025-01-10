@@ -62,7 +62,9 @@ public class DeclClass extends AbstractDeclClass {
 
     @Override
     protected void iterChildren(TreeFunction f) {
-        throw new UnsupportedOperationException("Not yet supported");
+        className.iterChildren(f);
+        superclass.iterChildren(f);
+        body.iterChildren(f);
     }
 
 }
