@@ -47,6 +47,12 @@ public class EnvironmentType {
         return envTypes.get(s);
     }
 
+    public void verifyType(Symbol s, Location loc) throws ContextualError{
+        if (!envTypes.containsKey(s)) {
+            throw new ContextualError("Ce type n'existe pas", loc);
+        }
+    }
+
     public final VoidType    VOID;
     public final IntType     INT;
     public final FloatType   FLOAT;
