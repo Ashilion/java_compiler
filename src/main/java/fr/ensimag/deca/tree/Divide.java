@@ -61,5 +61,46 @@ public class Divide extends AbstractOpArith {
         return (a, b) -> new KnownValue<Float>(a / b);
     }
 
+    @Override       // Optimisation spécifique au Plus, donc on override
+    protected AbstractExpr tryConstantFolding() {
+
+        AbstractExpr left = getLeftOperand().tryConstantFolding();
+        AbstractExpr right = getRightOperand().tryConstantFolding();
+
+        KnownValue<Number> leftVal = null;
+        KnownValue<Number> rightVal = null;
+
+        if (left != null && left.isKnownValue()) leftVal = (KnownValue<Number>) left;
+        if (right != null && right.isKnownValue()) rightVal = (KnownValue<Number>) right;
+
+        /* Si on connait les deux valeurs */
+        if (leftVal != null && rightVal != null) {
+            return applyOp(leftVal, rightVal);
+        }
+
+
+
+
+        /* Cas où seulement la valeur de la partie de droite est connue */
+        if (rightVal != null) {
+            /* Cas où la partie de droite est =1: la valeur sera donc celle de gauche */
+            if (rightVal.getValue().doubleValue()==1) {
+                return getLeftOperand();
+            }
+
+        }
+
+        if (left != null) {
+            /* On remplace à gauche par la partie connue */
+            replaceChildWith(getLeftOperand(), left);
+        }
+
+        if (right != null) {
+            replaceChildWith(getRightOperand(), right);
+        }
+
+        /* On ne peut remplacer tout le noeud */
+        return null;
+    }
 
 }
