@@ -3,6 +3,7 @@ package fr.ensimag.deca;
 import fr.ensimag.deca.codegen.ErrorManager;
 import fr.ensimag.deca.codegen.RegisterManager;
 import fr.ensimag.deca.context.EnvironmentType;
+import fr.ensimag.deca.optim.BasicOptimManager;
 import fr.ensimag.deca.syntax.DecaLexer;
 import fr.ensimag.deca.syntax.DecaParser;
 import fr.ensimag.deca.tools.DecacInternalError;
@@ -41,6 +42,8 @@ import org.apache.log4j.Logger;
 public class DecacCompiler {
     private static final Logger LOG = Logger.getLogger(DecacCompiler.class);
     private RegisterManager registerManager;
+    private BasicOptimManager basicOptimManager;
+
     /**
      * Portable newline character.
      */
@@ -59,10 +62,15 @@ public class DecacCompiler {
         this.compilerOptions = compilerOptions;
 
         this.registerManager = new RegisterManager(compilerOptions.getRegisters(), this);
+        this.basicOptimManager = new BasicOptimManager(this);
     }
 
     public RegisterManager getRegisterManager() {
         return registerManager;
+    }
+
+    public BasicOptimManager getBasicOptimManager() {
+        return basicOptimManager;
     }
 
     /**
