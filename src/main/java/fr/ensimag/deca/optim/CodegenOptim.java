@@ -9,8 +9,12 @@ import fr.ensimag.deca.tree.Tree;
 public abstract class CodegenOptim {
     protected Tree node;
 
-    /* Coût en cycle ima */
-    protected int cycleCost;
+    /*
+     * Coût en cycle ima de l'optimisation.
+     * On initialise à MAX_INT car on va l'utiliser comme comparaison
+     * pour des priority queues.
+     */
+    protected int cycleCost = Integer.MAX_VALUE;
     protected DecacCompiler compiler;
 
     public CodegenOptim(Tree node, DecacCompiler compiler) {
