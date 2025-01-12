@@ -30,6 +30,17 @@ public abstract class AbstractOpArith extends AbstractBinaryExpr {
         return getType();
     }
 
+    /**
+     * Utilisé pour les optimisations, car la visibilité de codeGenInst est en
+     * protected (donc pas accessible depuis le package optim).
+     * ToDo: changer la signature des codegen en public
+     * @param child Le fils pour lequel il faut générer le code
+     * @param compiler
+     */
+    public void codeGenChild(AbstractExpr child, DecacCompiler compiler) {
+        child.codeGenInst(compiler);
+    }
+
     @Override
     protected void codeGenInst(DecacCompiler compiler) {
         /*
