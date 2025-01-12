@@ -3,7 +3,8 @@ package fr.ensimag.deca.tree;
 
 import fr.ensimag.deca.DecacCompiler;
 import fr.ensimag.deca.codegen.OverflowError;
-import fr.ensimag.deca.optim.UnfoldMulCodeOptim;
+import fr.ensimag.deca.optim.MulCodeOptim;
+import fr.ensimag.ima.pseudocode.BinaryInstructionDValToReg;
 import fr.ensimag.ima.pseudocode.GPRegister;
 import fr.ensimag.ima.pseudocode.instructions.MUL;
 
@@ -115,5 +116,10 @@ public class Multiply extends AbstractOpArith {
 
         /* On ne peut remplacer tout le noeud */
         return null;
+    }
+
+    @Override
+    public Class<? extends BinaryInstructionDValToReg> getImaInstructionClass() {
+        return MUL.class;
     }
 }

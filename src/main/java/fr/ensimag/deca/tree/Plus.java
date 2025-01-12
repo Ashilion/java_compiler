@@ -3,6 +3,7 @@ package fr.ensimag.deca.tree;
 
 import fr.ensimag.deca.DecacCompiler;
 import fr.ensimag.deca.codegen.OverflowError;
+import fr.ensimag.ima.pseudocode.BinaryInstructionDValToReg;
 import fr.ensimag.ima.pseudocode.GPRegister;
 import fr.ensimag.ima.pseudocode.instructions.ADD;
 
@@ -96,5 +97,10 @@ public class Plus extends AbstractOpArith {
 
         /* On ne peut remplacer tout le noeud */
         return null;
+    }
+
+    @Override
+    public Class<? extends BinaryInstructionDValToReg> getImaInstructionClass() {
+        return ADD.class;
     }
 }

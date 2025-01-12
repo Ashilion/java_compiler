@@ -6,6 +6,7 @@ import fr.ensimag.deca.context.ClassDefinition;
 import fr.ensimag.deca.context.ContextualError;
 import fr.ensimag.deca.context.EnvironmentExp;
 import fr.ensimag.deca.tools.DecacInternalError;
+import fr.ensimag.ima.pseudocode.BinaryInstructionDValToReg;
 
 import java.util.function.BiFunction;
 
@@ -40,6 +41,8 @@ public abstract class AbstractOpArith extends AbstractBinaryExpr {
     public void codeGenChild(AbstractExpr child, DecacCompiler compiler) {
         child.codeGenInst(compiler);
     }
+
+    public abstract Class<? extends BinaryInstructionDValToReg> getImaInstructionClass();
 
     @Override
     protected void codeGenInst(DecacCompiler compiler) {

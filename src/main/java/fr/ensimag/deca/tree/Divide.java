@@ -3,6 +3,11 @@ package fr.ensimag.deca.tree;
 
 import fr.ensimag.deca.DecacCompiler;
 import fr.ensimag.deca.codegen.DivisionByZeroError;
+import fr.ensimag.deca.context.ClassDefinition;
+import fr.ensimag.deca.context.ContextualError;
+import fr.ensimag.deca.context.EnvironmentExp;
+import fr.ensimag.deca.context.Type;
+import fr.ensimag.ima.pseudocode.BinaryInstructionDValToReg;
 import fr.ensimag.ima.pseudocode.GPRegister;
 import fr.ensimag.ima.pseudocode.instructions.DIV;
 import fr.ensimag.ima.pseudocode.instructions.QUO;
@@ -105,4 +110,22 @@ public class Divide extends AbstractOpArith {
         return null;
     }
 
+    /* cf. getImaInstructionClass, car dépend du type des opérandes */
+    private Class<? extends BinaryInstructionDValToReg> imaInst = DIV.class;
+
+    @Override
+    public Type verifyExpr(DecacCompiler compiler, EnvironmentExp localEnv,
+                           ClassDefinition currentClass) throws ContextualError {
+
+        Type res = super.verifyExpr(compiler, localEnv, currentClass);
+        if (res.isInt()) imaInst = QUO.class;
+        else if (res.isFloat()) imaInst = DIV.class;
+
+        return res;
+    }
+
+    @Override
+    public Class<? extends BinaryInstructionDValToReg> getImaInstructionClass() {
+        return imaInst;
+    }
 }
