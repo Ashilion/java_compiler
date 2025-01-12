@@ -3,6 +3,7 @@ package fr.ensimag.deca.tree;
 
 import fr.ensimag.deca.DecacCompiler;
 import fr.ensimag.deca.codegen.OverflowError;
+import fr.ensimag.deca.optim.UnfoldMulCodeOptim;
 import fr.ensimag.ima.pseudocode.GPRegister;
 import fr.ensimag.ima.pseudocode.instructions.MUL;
 
@@ -17,8 +18,16 @@ public class Multiply extends AbstractOpArith {
         super(leftOperand, rightOperand);
     }
 
+
     @Override
     protected void codeGenInst(DecacCompiler compiler) {
+        /* On essaie d'optimiser le code */
+        UnfoldMulCodeOptim codeOptim = new UnfoldMulCodeOptim(this, compiler);
+        boolean shouldOptimize = compiler.getCompilerOptions().getOptimLevel() > 1;
+        if (shouldOptimize && codeOptim.perform(compiler)) return;
+
+        /* Sinon on génère le code normalement: */
+
         /* On génère le code pour les opérandes droites et gauches */
         super.codeGenInst(compiler);
 
