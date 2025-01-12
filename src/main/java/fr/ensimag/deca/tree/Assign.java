@@ -118,7 +118,10 @@ public class Assign extends AbstractBinaryExpr {
 
         /* Constant folding */
         AbstractExpr right = getRightOperand().tryConstantFolding(compiler);
-        if (right == null) return;
+        if (right == null) {
+            getLeftOperand().getExpDefinition().setConstantValue(null);
+            return;
+        }
 
         setRightOperand(right);
 
