@@ -10,6 +10,7 @@ import fr.ensimag.ima.pseudocode.ImmediateInteger;
  * @date 01/01/2025
  */
 public class NEW extends BinaryInstructionDValToReg {
+    public static final int BASE_COST = 16;
 
     public NEW(DVal size, GPRegister destination) {
         super(size, destination);

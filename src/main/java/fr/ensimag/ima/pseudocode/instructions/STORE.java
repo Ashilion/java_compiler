@@ -9,6 +9,8 @@ import fr.ensimag.ima.pseudocode.Register;
  * @date 01/01/2025
  */
 public class STORE extends BinaryInstruction {
+    public static final int BASE_COST = 2;
+
     public STORE(Register op1, DAddr op2) {
         super(op1, op2);
     }
