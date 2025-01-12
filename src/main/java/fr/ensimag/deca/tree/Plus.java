@@ -3,6 +3,7 @@ package fr.ensimag.deca.tree;
 
 import fr.ensimag.deca.DecacCompiler;
 import fr.ensimag.deca.codegen.OverflowError;
+import fr.ensimag.deca.optim.AddCodeOptimManager;
 import fr.ensimag.ima.pseudocode.BinaryInstructionDValToReg;
 import fr.ensimag.ima.pseudocode.GPRegister;
 import fr.ensimag.ima.pseudocode.instructions.ADD;
@@ -21,6 +22,12 @@ public class Plus extends AbstractOpArith {
 
     @Override
     protected void codeGenInst(DecacCompiler compiler) {
+        /* On essaie d'optimiser la génération de code */
+        AddCodeOptimManager codeOptim = new AddCodeOptimManager(this, compiler);
+        if (codeOptim.canOptimize() && codeOptim.perform(compiler)) return;
+
+        /* Sinon on génère le code normalement: */
+
         /* On génère le code pour les opérandes droites et gauches */
         super.codeGenInst(compiler);
 
