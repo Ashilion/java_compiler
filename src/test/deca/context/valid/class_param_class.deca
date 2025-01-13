@@ -1,9 +1,8 @@
 class A{
-    int methode(float test){
-    }
+
 }
 
 class B extends A{
-    int methode(A autreParam){
+    int test(A autreParam){
     }
 }

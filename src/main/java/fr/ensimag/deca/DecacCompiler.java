@@ -47,7 +47,6 @@ public class DecacCompiler {
     private static final String nl = System.getProperty("line.separator", "\n");
     public final SymbolTable symbolTable= new SymbolTable();
     private final ErrorManager errorManager = new ErrorManager();
-    public final EnvironmentType envType = new EnvironmentType(this);
 
     public DecacCompiler(CompilerOptions compilerOptions, File source) {
         super();
@@ -64,10 +63,6 @@ public class DecacCompiler {
 
     public RegisterManager getRegisterManager() {
         return registerManager;
-    }
-
-    public EnvironmentType getEnvironmentType() {
-        return envType;
     }
     /**
      * Error manager pour savoir quelle erreur placé a la fin
