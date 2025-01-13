@@ -70,7 +70,10 @@ public class Divide extends AbstractOpArith {
     @SuppressWarnings("unchecked")
     @Override       // Optimisation spécifique au Plus, donc on override
     protected AbstractExpr tryConstantFolding(DecacCompiler compiler) {
-
+        //ToDo: Cas général, a overide le equals surement
+        if (getLeftOperand().equals(getRightOperand())){ // x/x=1
+            return new KnownValue<Number>(1);
+        }
         AbstractExpr left = getLeftOperand().tryConstantFolding(compiler);
         AbstractExpr right = getRightOperand().tryConstantFolding(compiler);
 

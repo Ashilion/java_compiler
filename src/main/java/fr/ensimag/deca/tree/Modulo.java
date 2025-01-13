@@ -79,6 +79,11 @@ public class Modulo extends AbstractOpArith {
     @SuppressWarnings("unchecked")
     @Override       // Optimisation spécifique au Modulo, donc on override
     protected AbstractExpr tryConstantFolding(DecacCompiler compiler) {
+
+        //ToDo: Cas général, a overide le equals surement
+        if (getLeftOperand().equals(getRightOperand())){ // x%x=0
+            return new KnownValue<Number>(0);
+        }
         AbstractExpr left = getLeftOperand().tryConstantFolding(compiler);
         AbstractExpr right = getRightOperand().tryConstantFolding(compiler);
 
