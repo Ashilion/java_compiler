@@ -7,6 +7,7 @@ import fr.ensimag.deca.context.ClassDefinition;
 import fr.ensimag.deca.context.ContextualError;
 import fr.ensimag.deca.context.EnvironmentExp;
 import fr.ensimag.deca.context.Type;
+import fr.ensimag.deca.optim.DivCodeOptimManager;
 import fr.ensimag.ima.pseudocode.BinaryInstructionDValToReg;
 import fr.ensimag.ima.pseudocode.GPRegister;
 import fr.ensimag.ima.pseudocode.instructions.DIV;
@@ -28,6 +29,10 @@ public class Divide extends AbstractOpArith {
 
     @Override
     protected void codeGenInst(DecacCompiler compiler) {
+        /* On essaie d'optimiser la génération de code */
+        DivCodeOptimManager codeOptim = new DivCodeOptimManager(this, compiler);
+        if (codeOptim.canOptimize() && codeOptim.perform(compiler)) return;
+
         /* On génère le code pour les opérandes droites et gauches */
         super.codeGenInst(compiler);
 
