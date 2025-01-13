@@ -52,6 +52,14 @@ public class FloatLiteral extends AbstractExpr {
         return new KnownValue<Float>(value);
     }
 
+    @Override
+    public boolean equals(Object obj) {
+        if (obj instanceof FloatLiteral) {
+            FloatLiteral o = (FloatLiteral) obj;
+            return o.value == this.value;
+        }
+        return false;
+    }
 
     @Override
     public void decompile(IndentPrintStream s) {

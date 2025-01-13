@@ -125,4 +125,16 @@ public class Modulo extends AbstractOpArith {
     public Class<? extends BinaryInstructionDValToReg> getImaInstructionClass() {
         return REM.class;
     }
+
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj) return true;
+        if (obj == null || getClass() != obj.getClass()) return false;
+        Modulo comp = (Modulo) obj;
+        if (getOperatorName().equals(comp.getOperatorName())) {
+            return ((this.getLeftOperand().equals(comp.getLeftOperand()) && //d=d et g=g
+                    this.getRightOperand().equals(comp.getRightOperand())));
+        }
+        return false;
+    }
 }

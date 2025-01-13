@@ -124,4 +124,17 @@ public class Or extends AbstractOpBool {
         return (a, b) -> new KnownValue<Boolean>(a || b);
     }
 
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj) return true;
+        if (obj == null || getClass() != obj.getClass()) return false;
+        Or comp = (Or) obj;
+        if (getOperatorName().equals(comp.getOperatorName())) {
+            return ((this.getLeftOperand().equals(comp.getLeftOperand()) && //d=d et g=g ou d=g et g=d
+                    this.getRightOperand().equals(comp.getRightOperand()) || (this.getRightOperand().equals(comp.getLeftOperand()) &&
+                    this.getLeftOperand().equals(comp.getRightOperand()))));
+        }
+        return false;
+    }
+
 }

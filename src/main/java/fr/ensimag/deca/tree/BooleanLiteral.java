@@ -58,6 +58,15 @@ public class BooleanLiteral extends AbstractExpr {
     }
 
     @Override
+    public boolean equals(Object obj) {
+        if (obj instanceof BooleanLiteral) {
+            BooleanLiteral o = (BooleanLiteral) obj;
+            return o.value == this.value;
+        }
+        return false;
+    }
+
+    @Override
     protected void prettyPrintChildren(PrintStream s, String prefix) {
         // leaf node => nothing to do
     }

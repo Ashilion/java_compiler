@@ -69,12 +69,11 @@ public class And extends AbstractOpBool {
     @SuppressWarnings("unchecked")
     @Override       // Optimisation spécifique au AND, donc on override
     protected AbstractExpr tryConstantFolding(DecacCompiler compiler) {
-
         //ToDo: Cas général, a overide le equals surement
+
         if (getLeftOperand().equals(getRightOperand())){ // x&&x=x
             return getRightOperand();
         }
-
         AbstractExpr left = getLeftOperand().tryConstantFolding(compiler);
         AbstractExpr right = getRightOperand().tryConstantFolding(compiler);
 
@@ -124,5 +123,17 @@ public class And extends AbstractOpBool {
         return null;
     }
 
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj) return true;
+        if (obj == null || getClass() != obj.getClass()) return false;
+        And comp = (And) obj;
+        if (getOperatorName().equals(comp.getOperatorName())) {
+            return ((this.getLeftOperand().equals(comp.getLeftOperand()) && //d=d et g=g ou d=g et g=d
+                    this.getRightOperand().equals(comp.getRightOperand()) || (this.getRightOperand().equals(comp.getLeftOperand()) &&
+                    this.getLeftOperand().equals(comp.getRightOperand()))));
+        }
+        return false;
+    }
 
 }

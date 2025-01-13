@@ -71,6 +71,7 @@ public class Divide extends AbstractOpArith {
     @Override       // Optimisation spécifique au Plus, donc on override
     protected AbstractExpr tryConstantFolding(DecacCompiler compiler) {
         //ToDo: Cas général, a overide le equals surement
+
         if (getLeftOperand().equals(getRightOperand())){ // x/x=1
             return new KnownValue<Number>(1);
         }
@@ -130,5 +131,17 @@ public class Divide extends AbstractOpArith {
     @Override
     public Class<? extends BinaryInstructionDValToReg> getImaInstructionClass() {
         return imaInst;
+    }
+
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj) return true;
+        if (obj == null || getClass() != obj.getClass()) return false;
+        Divide comp = (Divide) obj;
+        if (getOperatorName().equals(comp.getOperatorName())) {
+            return (this.getLeftOperand().equals(comp.getLeftOperand()) && //d=d et g=g
+                    this.getRightOperand().equals(comp.getRightOperand()));
+        }
+        return false;
     }
 }
