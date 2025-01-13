@@ -205,7 +205,6 @@ public class Identifier extends AbstractIdentifier {
 
         setType(d.getType());
         return getType();
-        //throw new UnsupportedOperationException("not yet implemented");
     }
 
     @Override
