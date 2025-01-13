@@ -1,0 +1,10 @@
+class A{
+    int methode(){
+
+    }
+}
+
+{
+    //A a = new A;
+    //a.methode();
+}
