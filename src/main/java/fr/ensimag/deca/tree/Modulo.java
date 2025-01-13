@@ -6,6 +6,7 @@ import fr.ensimag.deca.DecacCompiler;
 import fr.ensimag.deca.context.ClassDefinition;
 import fr.ensimag.deca.context.ContextualError;
 import fr.ensimag.deca.context.EnvironmentExp;
+import fr.ensimag.deca.optim.ModCodeOptimManager;
 import fr.ensimag.deca.tools.DecacInternalError;
 import fr.ensimag.ima.pseudocode.BinaryInstructionDValToReg;
 import fr.ensimag.ima.pseudocode.GPRegister;
@@ -44,6 +45,10 @@ public class Modulo extends AbstractOpArith {
 
     @Override
     protected void codeGenInst(DecacCompiler compiler) {
+        /* On essaie d'optimiser la génération de code */
+        ModCodeOptimManager codeOptim = new ModCodeOptimManager(this, compiler);
+        if (codeOptim.canOptimize() && codeOptim.perform(compiler)) return;
+
         /* On génère le code pour les opérandes droites et gauches */
         super.codeGenInst(compiler);
 
