@@ -178,4 +178,11 @@ public abstract class AbstractExpr extends AbstractInst {
             s.println();
         }
     }
+
+    protected AbstractExpr Contained(AbstractExpr x){
+        if (this.equals(x)){
+            return this;
+        }
+        return null;
+    }
 }

@@ -101,4 +101,6 @@ public class KnownValue<T> extends AbstractExpr {
     protected void iterChildren(TreeFunction f) {
 
     }
+
+    protected AbstractExpr tryConstantFolding(DecacCompiler compiler) {return this;}
 }

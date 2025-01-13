@@ -134,4 +134,24 @@ public class Multiply extends AbstractOpArith {
         }
         return false;
     }
+    @Override
+    protected AbstractExpr Contained(AbstractExpr x){
+        if (this.equals(x)){
+            return this;
+        }
+        if (this.getRightOperand().Contained(x)!=null){
+            if (getRightOperand().Contained(x).equals(x)){
+                return this;
+            }
+            this.getRightOperand().Contained(x);
+        }
+        if (this.getLeftOperand().Contained(x)!=null){
+            if (getRightOperand().Contained(x).equals(x)){
+                return this;
+            }
+            this.getRightOperand().Contained(x);
+        }
+
+        return null;
+    }
 }
