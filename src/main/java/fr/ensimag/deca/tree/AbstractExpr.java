@@ -96,7 +96,17 @@ public abstract class AbstractExpr extends AbstractInst {
     protected void verifyInst(DecacCompiler compiler, EnvironmentExp localEnv,
             ClassDefinition currentClass, Type returnType)
             throws ContextualError {
-        throw new UnsupportedOperationException("not yet implemented");
+        /*
+         * Seul le assign a besoin de traiter différemment la vérification
+         * en tant qu'instruction.
+         * Tous les autres font exactement la même chose que verifyExpr
+         */
+        Type instType = verifyExpr(compiler, localEnv, currentClass);
+        if (!instType.sameType(returnType)) {
+            throw new DecacInternalError(
+                    "Expression " + decompile() + " has invalid return type"
+            );
+        }
     }
 
     /**
