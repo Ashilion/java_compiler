@@ -1,12 +1,15 @@
 // Description:
-//    affichage après un ReadFloat
+//    affichage après un readint
 //
 // Resultats:
-//    erreur
+//    10
 //
 // Historique:
 //    cree le 19/12/2024
+//
+// Input:
+//    2
 
 {
-   println("8 + nb_que_vous_voulez = ", 8+readInt());
+   println(8+readInt());
 }

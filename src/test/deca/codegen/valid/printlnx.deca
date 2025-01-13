@@ -1,0 +1,6 @@
+// Affiche des quotes dans le string
+// Resultats:
+// 0x1p+4
+{
+    printlnx(16.0);
+}

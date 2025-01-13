@@ -1,0 +1,6 @@
+// Test du mult float
+// Resultats:
+// 2.20000e+00
+{
+    println(1.0 * 2.2);
+}

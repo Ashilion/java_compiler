@@ -1,0 +1,6 @@
+// Test du mult
+// Resultats:
+// 2.80000e+00
+{
+    println(1.4* 2);
+}

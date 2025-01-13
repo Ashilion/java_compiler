@@ -1,0 +1,7 @@
+//Test simple du include
+//Resultats:
+// 4
+{
+    int x = 4;
+    #include "include.decah"
+}

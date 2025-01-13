@@ -1,5 +1,6 @@
 package fr.ensimag.deca.tree;
 
+import fr.ensimag.deca.codegen.labels.LabelManager;
 import fr.ensimag.deca.context.Type;
 import fr.ensimag.deca.DecacCompiler;
 import fr.ensimag.deca.context.ClassDefinition;
@@ -52,9 +53,10 @@ public class While extends AbstractInst {
 
     @Override
     protected void codeGenInst(DecacCompiler compiler) {
-        Location pos = getLocation();
-        Label condLabel = new Label("CONDITION"+pos.toStringEscape());
-        Label finWhileLabel = new Label("FIN_WHILE"+pos.toStringEscape());
+        LabelManager lblMngr = compiler.getLabelManager();
+
+        Label condLabel = lblMngr.getWhileLabels().getCondLabel();
+        Label finWhileLabel = lblMngr.getWhileLabels().getEndLabel();
         compiler.addLabel(condLabel);
         condition.codeGenInst(compiler);
         compiler.addInstruction(new CMP(0, compiler.getRegisterManager().popRegister()));
@@ -74,7 +76,7 @@ public class While extends AbstractInst {
         s.indent();
         getBody().decompile(s);
         s.unindent();
-        s.print("}");
+        s.println("}");
     }
 
     @Override

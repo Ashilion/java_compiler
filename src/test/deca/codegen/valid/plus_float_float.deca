@@ -1,0 +1,6 @@
+// Test du plus float
+// Resultats:
+// 2.20000e+00
+{
+    println(1.0+ 1.2);
+}

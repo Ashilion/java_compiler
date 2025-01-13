@@ -60,7 +60,7 @@ public class BooleanLiteral extends AbstractExpr {
 
     @Override
     String prettyPrintNode() {
-        return "BooleanLiteral (" + value + ")";
+        return "BooleanLiteral (" + getValue() + ")";
     }
 
 }
