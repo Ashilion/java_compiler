@@ -101,12 +101,7 @@ public abstract class AbstractExpr extends AbstractInst {
          * en tant qu'instruction.
          * Tous les autres font exactement la même chose que verifyExpr
          */
-        Type instType = verifyExpr(compiler, localEnv, currentClass);
-        if (!instType.sameType(returnType)) {
-            throw new DecacInternalError(
-                    "Expression " + decompile() + " has invalid return type"
-            );
-        }
+        verifyExpr(compiler, localEnv, currentClass);
     }
 
     /**
