@@ -3,6 +3,7 @@ package fr.ensimag.deca.optim;
 import fr.ensimag.deca.DecacCompiler;
 import fr.ensimag.deca.tree.Tree;
 
+import java.util.Comparator;
 import java.util.PriorityQueue;
 
 public abstract class CodeGenOptimManager extends CodegenOptim {
@@ -11,7 +12,7 @@ public abstract class CodeGenOptimManager extends CodegenOptim {
      * On les trie par coût croissant.
      */
     protected PriorityQueue<CodegenOptim> optims = new PriorityQueue<>(
-            (o1, o2) -> Integer.compare(o1.cycleCost, o2.cycleCost)
+            Comparator.comparingInt(o -> o.cycleCost)
     );
 
     public CodeGenOptimManager(Tree node, DecacCompiler compiler) {

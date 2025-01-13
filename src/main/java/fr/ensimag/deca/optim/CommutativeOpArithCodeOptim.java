@@ -1,16 +1,13 @@
 package fr.ensimag.deca.optim;
 
 import fr.ensimag.deca.DecacCompiler;
-import fr.ensimag.deca.tools.DecacInternalError;
 import fr.ensimag.deca.tree.AbstractExpr;
 import fr.ensimag.deca.tree.AbstractOpArith;
 import fr.ensimag.deca.tree.KnownValue;
 import fr.ensimag.ima.pseudocode.*;
 
-import java.lang.reflect.InvocationTargetException;
-import java.util.Arrays;
 
-public class CommutativeOpArithCodeOptim extends OpArithCodeOptim{
+public class CommutativeOpArithCodeOptim extends ConstantOpCodeOptim {
     private Number knownValue;
     private Class<? extends BinaryInstructionDValToReg> cls;
 
@@ -19,6 +16,22 @@ public class CommutativeOpArithCodeOptim extends OpArithCodeOptim{
 
         /* Pour calculer le coût */
         canOptimize();
+    }
+
+    protected void putKnownInRightNode() {
+        AbstractExpr tmp;
+        AbstractExpr known = getKnownChild();
+        AbstractExpr unknown = getUnknownChild();
+
+        if (known == null) return;
+
+        /* Rien à faire */
+        if (known == getOpArithNode().getRightOperand()) return;
+        else {
+            tmp = unknown;
+            getOpArithNode().replaceChildWith(unknown, known);
+            getOpArithNode().replaceChildWith(known, tmp);
+        }
     }
 
 
@@ -32,52 +45,12 @@ public class CommutativeOpArithCodeOptim extends OpArithCodeOptim{
         /* Aucun des deux noeuds fils n'est connu, impossible d'optimiser */
         if (known == null) return false;
 
-        knownValue = (Number) known.getValue();
-
         /*
-         * Le coût est simple à calculer:
-         *  - Le coût de l'opérateur
-         *  - 2 cycles pour le #n avec n la valeur
+         * Si la valeur connue n'est pas à droite, on la met à droite.
+         * Le reste de la logique est implémenté dans ConstantOpCodeOptim
          */
-        AbstractOpArith opArith = getOpArithNode();
-        cls = opArith.getImaInstructionClass();
+        putKnownInRightNode();
 
-        int cost = 0;
-        try {
-            cost = (int) cls.getField("BASE_COST").get(null);
-        } catch (IllegalAccessException | NoSuchFieldException e) {
-            throw new DecacInternalError(e.getMessage());
-        }
-
-        cycleCost = cost + 2;
-        return true;
-    }
-
-    @Override
-    public boolean perform(DecacCompiler compiler) {
-        if (!canOptimize()) return false;
-
-        /* On génère la valeur inconnue */
-        AbstractOpArith opArith = getOpArithNode();
-        AbstractExpr unknown = getUnknownChild();
-        opArith.codeGenChild(unknown, compiler);
-        GPRegister xReg = compiler.getRegisterManager().peekRegister();
-
-        /* On applique directement l'opération sur le même registre */
-        try {
-            if (unknown.getType().isInt()) {
-                ImmediateInteger val = new ImmediateInteger(knownValue.intValue());
-                compiler.addInstruction(cls.getConstructor(DVal.class, GPRegister.class).newInstance(val, xReg));
-            } else {
-                ImmediateFloat val = new ImmediateFloat(knownValue.floatValue());
-                compiler.addInstruction(cls.getConstructor(DVal.class, GPRegister.class).newInstance(val, xReg));
-            }
-
-        } catch (InstantiationException | IllegalAccessException | InvocationTargetException |
-                 NoSuchMethodException e) {
-            throw new DecacInternalError(Arrays.toString(e.getStackTrace()));
-        }
-
-        return true;
+        return super.canOptimize();
     }
 }
