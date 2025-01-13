@@ -47,7 +47,7 @@ public class DeclClass extends AbstractDeclClass {
         }
         ClassDefinition superClassDef = (ClassDefinition)superClassTypeDef;
         ClassType declaredType = new ClassType(className.getName() ,getLocation(),superClassDef);
-
+        className.setDefinition(declaredType.getDefinition());
         try{
             compiler.environmentType.declareClass(declaredType.getName(), declaredType.getDefinition());
         }catch(EnvironmentType.DoubleClassDefException e){
