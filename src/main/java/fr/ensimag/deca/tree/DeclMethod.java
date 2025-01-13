@@ -64,9 +64,12 @@ public class DeclMethod extends AbstractDeclMethod{
     }
 
     @Override
-    protected void verifyDeclMethodMembers(DecacCompiler compiler, EnvironmentExp localEnv, ClassDefinition currentClass) throws ContextualError {
+    protected void verifyDeclMethodMembers(DecacCompiler compiler, ClassDefinition currentClass) throws ContextualError {
+        Type declaredReturnType = returnType.verifyType(compiler);
+        listParam.verifyListParamMembers(compiler);
+        EnvironmentExp localEnv = currentClass.getMembers();
         SymbolTable.Symbol methodSymbol = this.methodName.getName();
-        if(localEnv.get(methodSymbol) != null) {
+        if(localEnv.getCurrentLevel(methodSymbol) != null) {
             throw new ContextualError("Cannot redefine method in the same class", getLocation());
         }
 
@@ -74,18 +77,16 @@ public class DeclMethod extends AbstractDeclMethod{
         //vérification dans les parents si la methode est redéfinie ou non
         Signature signature = new Signature();
         for(Param p : this.listParam.getList()){
-            signature.add(p.getType().getType());
+            signature.add(p.getIdentifier().getDefinition().getType());
         }
 
 
         while (parent!=null){
             ExpDefinition parentDef = parent.getMembers().get(methodSymbol);
-
             if(parentDef!=null && parentDef.isMethod()){
                 //La classe est déja presente dans une classe parente
 
                 //vérification de la signature
-
                 MethodDefinition parentMethDef = (MethodDefinition)parentDef;
                 Signature parentSignature = parentMethDef.getSignature();
 
@@ -94,20 +95,20 @@ public class DeclMethod extends AbstractDeclMethod{
                 }
 
                 //verification type de retour est un sous type du type de retour de la classe main
-                if(this.returnType.getType().isClass() && parentMethDef.getType().isClass()){
+                if(declaredReturnType.isClass() && parentMethDef.getType().isClass()){
                     ClassType parentType = (ClassType)parentMethDef.getType();
-                    ClassType returnType = (ClassType)this.returnType.getType();
-                    if(!returnType.isSubClassOf(parentType) && !parentMethDef.getType().sameType(this.returnType.getType())){
+                    ClassType returnType = (ClassType)declaredReturnType;
+                    if(!returnType.isSubClassOf(parentType) && !parentMethDef.getType().sameType(declaredReturnType)){
                         throw new ContextualError("Cannot redefine method with a different return type (or a type that isnt a subclass)", getLocation());
                     }
-                } else if (!parentMethDef.getType().sameType(this.returnType.getType())) {
+                } else if (!parentMethDef.getType().sameType(declaredReturnType)) {
                     throw new ContextualError("Cannot redefine method with a different return type", getLocation());
                 }
 
                 //pas de problème on peut sortir de la boucle
                 break;
             }
-            else if(parentDef.isField()){
+            else if(parentDef!=null && parentDef.isField()){
                 throw new ContextualError("Cannot define method with the name of a field", getLocation());
             }
 
@@ -116,7 +117,7 @@ public class DeclMethod extends AbstractDeclMethod{
         }
         //creation de la method definition
         //on crée la nouvelle méthode définition
-        MethodDefinition methDef = new MethodDefinition(this.returnType.getType(), getLocation(), signature, currentClass.getNumberOfMethods() );
+        MethodDefinition methDef = new MethodDefinition(declaredReturnType, getLocation(), signature, currentClass.getNumberOfMethods() );
         methodName.setDefinition(methDef);
         currentClass.incNumberOfMethods();
 
@@ -136,7 +137,10 @@ public class DeclMethod extends AbstractDeclMethod{
     }
 
     @Override
-    protected void verifyDeclMethodBody(DecacCompiler compiler, EnvironmentExp localEnv, ClassDefinition currentClass) throws ContextualError{
+    protected void verifyDeclMethodBody(DecacCompiler compiler, ClassDefinition currentClass) throws ContextualError{
+        EnvironmentExp paramEnv = listParam.verifyParameters(compiler);
+        declVariables.verifyListDeclVariable(compiler, paramEnv, currentClass);
+        inst.verifyListInst(compiler, paramEnv, currentClass, compiler.environmentType.VOID);
 
     }
 
