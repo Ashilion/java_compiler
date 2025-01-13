@@ -9,11 +9,8 @@ import fr.ensimag.deca.tools.IndentPrintStream;
 
 import java.io.PrintStream;
 
-public class AbstractReturn extends AbstractInst{
-    @Override
-    protected void verifyInst(DecacCompiler compiler, EnvironmentExp localEnv, ClassDefinition currentClass, Type returnType) throws ContextualError {
-        throw new UnsupportedOperationException("Not supported yet.");
-    }
+public abstract class AbstractReturn extends AbstractInst{
+
 
     @Override
     protected void codeGenInst(DecacCompiler compiler) {

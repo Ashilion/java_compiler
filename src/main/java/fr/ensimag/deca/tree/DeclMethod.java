@@ -140,7 +140,7 @@ public class DeclMethod extends AbstractDeclMethod{
     protected void verifyDeclMethodBody(DecacCompiler compiler, ClassDefinition currentClass) throws ContextualError{
         EnvironmentExp paramEnv = listParam.verifyParameters(compiler);
         declVariables.verifyListDeclVariable(compiler, paramEnv, currentClass);
-        inst.verifyListInst(compiler, paramEnv, currentClass, compiler.environmentType.VOID);
+        inst.verifyListInst(compiler, paramEnv, currentClass, returnType.getType());
 
     }
 
