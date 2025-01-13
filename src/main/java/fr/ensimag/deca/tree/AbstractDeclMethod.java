@@ -20,9 +20,8 @@ public abstract class AbstractDeclMethod  extends Tree {
      * @param currentClass
      *          corresponds to the "class" attribute (null in the main bloc).
      */
-    protected abstract void verifyDeclMethod(DecacCompiler compiler,
-                                          EnvironmentExp localEnv, ClassDefinition currentClass)
-            throws ContextualError;
+    protected abstract void verifyDeclMethodBody(DecacCompiler compiler, EnvironmentExp localEnv, ClassDefinition currentClass) throws ContextualError;
+    protected abstract void verifyDeclMethodMembers(DecacCompiler compiler, EnvironmentExp localEnv, ClassDefinition currentClass) throws ContextualError;
 
 
     public abstract void codeGenDeclMethod(DecacCompiler compiler);

@@ -60,7 +60,7 @@ public class DeclClass extends AbstractDeclClass {
     }
 
     @Override
-    protected void verifyClassMembers(DecacCompiler compiler)
+        protected void verifyClassMembers(DecacCompiler compiler)
             throws ContextualError {
 
     }

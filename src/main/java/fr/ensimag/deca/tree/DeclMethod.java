@@ -64,7 +64,7 @@ public class DeclMethod extends AbstractDeclMethod{
     }
 
     @Override
-    protected void verifyDeclMethod(DecacCompiler compiler, EnvironmentExp localEnv, ClassDefinition currentClass) throws ContextualError {
+    protected void verifyDeclMethodMembers(DecacCompiler compiler, EnvironmentExp localEnv, ClassDefinition currentClass) throws ContextualError {
         SymbolTable.Symbol methodSymbol = this.methodName.getName();
         if(localEnv.get(methodSymbol) != null) {
             throw new ContextualError("Cannot redefine method in the same class", getLocation());
@@ -81,7 +81,6 @@ public class DeclMethod extends AbstractDeclMethod{
         while (parent!=null){
             ExpDefinition parentDef = parent.getMembers().get(methodSymbol);
 
-            //TODO est ce qu'on sort de la boucle si on trouve un attribut avec le nom de la méthode dans les classes parentes
             if(parentDef!=null && parentDef.isMethod()){
                 //La classe est déja presente dans une classe parente
 
@@ -108,6 +107,9 @@ public class DeclMethod extends AbstractDeclMethod{
                 //pas de problème on peut sortir de la boucle
                 break;
             }
+            else if(parentDef.isField()){
+                throw new ContextualError("Cannot define method with the name of a field", getLocation());
+            }
 
 
             parent=parent.getSuperClass();
@@ -117,6 +119,25 @@ public class DeclMethod extends AbstractDeclMethod{
         MethodDefinition methDef = new MethodDefinition(this.returnType.getType(), getLocation(), signature, currentClass.getNumberOfMethods() );
         methodName.setDefinition(methDef);
         currentClass.incNumberOfMethods();
+
+        /*
+         * On essaie d'ajouter la methode au contexte courant en vérifiant qu'une methode (et field ?) du même nom
+         * n'y est pas déjà déclarée.
+         */
+        try {
+            localEnv.declare(methodSymbol, methDef);
+        } catch (EnvironmentExp.DoubleDefException e) {
+            throw new ContextualError(
+                    "La variable " + methodSymbol.getName() + " est déjà déclarée !",
+                    getLocation()
+            );
+        }
+
+    }
+
+    @Override
+    protected void verifyDeclMethodBody(DecacCompiler compiler, EnvironmentExp localEnv, ClassDefinition currentClass) throws ContextualError{
+
     }
 
     @Override

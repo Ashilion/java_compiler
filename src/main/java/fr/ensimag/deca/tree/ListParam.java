@@ -1,11 +1,14 @@
 package fr.ensimag.deca.tree;
 
+import fr.ensimag.deca.context.EnvironmentExp;
 import fr.ensimag.deca.tools.IndentPrintStream;
 
 import java.io.PrintStream;
 
 public class ListParam extends TreeList<Param> {
-
+    public EnvironmentExp verifyParameters(){
+        throw new UnsupportedOperationException("unsuported yet");
+    }
 
     @Override
     public void decompile(IndentPrintStream s) {
