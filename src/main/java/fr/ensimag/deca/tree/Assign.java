@@ -1,11 +1,13 @@
 package fr.ensimag.deca.tree;
 
+import fr.ensimag.deca.codegen.RegisterManager;
 import fr.ensimag.deca.context.Type;
 import fr.ensimag.deca.DecacCompiler;
 import fr.ensimag.deca.context.ClassDefinition;
 import fr.ensimag.deca.context.ContextualError;
 import fr.ensimag.deca.context.Definition;
 import fr.ensimag.deca.context.EnvironmentExp;
+import fr.ensimag.ima.pseudocode.GPRegister;
 import fr.ensimag.ima.pseudocode.Register;
 import fr.ensimag.ima.pseudocode.instructions.STORE;
 
@@ -16,6 +18,20 @@ import fr.ensimag.ima.pseudocode.instructions.STORE;
  * @date 01/01/2025
  */
 public class Assign extends AbstractBinaryExpr {
+    /*
+     * Pour savoir si l'affectation est une expression ou une
+     * instruction.
+     * Par exemple:
+     * int y;
+     * int x;
+     *
+     * y = x = 7;
+     *
+     * Ici, x = 7 est une expression, et y = (x = 7) une instruction.
+     * x = 7 ne doit pas rendre le registre contenant la valeur de
+     * l'affectation pour qu'il puisse être utilisé par l'autre.
+     */
+    private boolean isExpr = true;
 
     @Override
     public AbstractLValue getLeftOperand() {
@@ -65,6 +81,7 @@ public class Assign extends AbstractBinaryExpr {
     protected void verifyInst(DecacCompiler compiler, EnvironmentExp localEnv,
                            ClassDefinition currentClass, Type returnType) throws ContextualError {
         verifyExpr(compiler, localEnv, currentClass);
+        isExpr = false;
     }
 
     @Override
@@ -73,8 +90,10 @@ public class Assign extends AbstractBinaryExpr {
         getRightOperand().codeGenInst(compiler);
 
         /* On stocke à l'adresse de la l-value */
+        RegisterManager regManager = compiler.getRegisterManager();
+        GPRegister reg = isExpr ? regManager.peekRegister() : regManager.popRegister();
         compiler.addInstruction(new STORE(
-                compiler.getRegisterManager().popRegister(),
+                reg,
                 getLeftOperand().getAdress()
         ));
         compiler.getRegisterManager().switchPoppedRegisters();
