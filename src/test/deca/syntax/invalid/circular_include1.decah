@@ -1,0 +1,3 @@
+
+#include "circular_include2.decah"
+println("2");
