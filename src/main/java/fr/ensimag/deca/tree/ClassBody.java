@@ -12,7 +12,6 @@ public class ClassBody extends Tree{
     private final ListDeclField fields;
     private final ListDeclMethod methods;
 
-    private EnvironmentExp classEnv;
 
     public ClassBody(ListDeclField fields, ListDeclMethod methods) {
         this.fields = fields;
@@ -32,16 +31,20 @@ public class ClassBody extends Tree{
         methods.prettyPrintChildren(s, prefix);
     }
 
-    protected void verifyMembers(DecacCompiler compiler, ClassDefinition c) throws ContextualError {
-        classEnv = new EnvironmentExp(null);
-        fields.verify(compiler, classEnv, c);
-        methods.verifyMembers(compiler, classEnv,c);
+    /**
+     * PASSE 2
+     */
+    protected void verifyClassMembers(DecacCompiler compiler, ClassDefinition c) throws ContextualError {
+        fields.verifyMembers(compiler, c);
+        methods.verifyMembers(compiler,c);
     }
 
-
-    protected void verifyBody(DecacCompiler compiler, ClassDefinition c) throws ContextualError {
-        fields.verify(compiler, classEnv, c);
-        methods.verifyBody(compiler, classEnv, c);
+    /**
+     * PASSE 3
+     */
+    protected void verifyClassBody(DecacCompiler compiler, ClassDefinition c) throws ContextualError {
+        fields.verifyBody(compiler, c);
+        methods.verifyBody(compiler, c);
     }
 
     @Override

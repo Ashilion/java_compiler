@@ -62,12 +62,12 @@ public class DeclClass extends AbstractDeclClass {
     @Override
         protected void verifyClassMembers(DecacCompiler compiler)
             throws ContextualError {
-
+        body.verifyClassMembers(compiler,this.className.getClassDefinition());
     }
     
     @Override
     protected void verifyClassBody(DecacCompiler compiler) throws ContextualError {
-        body.verify(compiler,this.className.getClassDefinition());
+        body.verifyClassBody(compiler,this.className.getClassDefinition());
     }
 
 

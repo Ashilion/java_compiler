@@ -17,16 +17,15 @@ public class ListDeclMethod extends TreeList<AbstractDeclMethod> {
         }
     }
 
-//    @Override
-    public void verifyMembers(DecacCompiler compiler, EnvironmentExp localEnv, ClassDefinition currentClass ) throws ContextualError {
+    public void verifyMembers(DecacCompiler compiler, ClassDefinition currentClass ) throws ContextualError {
         for(AbstractDeclMethod i : getList()) {
-            i.verifyDeclMethodMembers(compiler, localEnv, currentClass);
+            i.verifyDeclMethodMembers(compiler, currentClass);
         }
     }
 
-    public void verifyBody(DecacCompiler compiler, EnvironmentExp localEnv, ClassDefinition currentClass ) throws ContextualError {
+    public void verifyBody(DecacCompiler compiler, ClassDefinition currentClass ) throws ContextualError {
         for(AbstractDeclMethod i : getList()) {
-            i.verifyDeclMethodBody(compiler, localEnv, currentClass);
+            i.verifyDeclMethodBody(compiler, currentClass);
         }
     }
 

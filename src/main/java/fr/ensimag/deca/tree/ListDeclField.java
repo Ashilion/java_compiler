@@ -18,9 +18,15 @@ public class ListDeclField extends TreeList<AbstractDeclField> {
         }
     }
 
-    public void verify(DecacCompiler compiler, EnvironmentExp env, ClassDefinition c) throws ContextualError {
-        for (int i = 0; i < getList().size(); i++) {
-            getList().get(i).verifyDeclField(compiler,env,c, i);
+    public void verifyMembers(DecacCompiler compiler, ClassDefinition c) throws ContextualError {
+        for (AbstractDeclField i : getList()) {
+            i.verifyDeclFieldMembers(compiler,c);
+        }
+    }
+
+    public void verifyBody(DecacCompiler compiler, ClassDefinition c) throws ContextualError {
+        for (AbstractDeclField i : getList()) {
+            i.verifyDeclFieldBody(compiler,c);
         }
     }
 
