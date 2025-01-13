@@ -3,6 +3,7 @@ package fr.ensimag.deca.tree;
 import fr.ensimag.deca.DecacCompiler;
 import fr.ensimag.deca.context.*;
 import fr.ensimag.deca.tools.IndentPrintStream;
+import fr.ensimag.deca.tools.SymbolTable;
 import org.apache.commons.lang.Validate;
 
 import java.io.PrintStream;
@@ -26,7 +27,8 @@ public class DeclField extends AbstractDeclField{
 
     @Override
     public void decompile(IndentPrintStream s) {
-        // TODO : afficher la visibility
+        s.print(String.valueOf(this.visibility).toLowerCase());
+        s.print(" ");
         type.decompile(s);
         s.print(" ");
         varName.decompile(s);
@@ -39,7 +41,6 @@ public class DeclField extends AbstractDeclField{
 
     @Override
     protected void prettyPrintChildren(PrintStream s, String prefix) {
-        // TODO : afficher la visibility
         type.prettyPrintChildren(s, prefix);
         varName.prettyPrintChildren(s, prefix);
         initialization.prettyPrintChildren(s, prefix);
@@ -47,21 +48,49 @@ public class DeclField extends AbstractDeclField{
 
     @Override
     protected void iterChildren(TreeFunction f) {
-        // TODO : afficher la visibility
         type.iterChildren(f);
         varName.iterChildren(f);
         initialization.iterChildren(f);
     }
 
     @Override
-    protected void verifyDeclField(DecacCompiler compiler, EnvironmentExp localEnv, ClassDefinition currentClass, int index) throws ContextualError {
+    protected void verifyDeclFieldMembers(DecacCompiler compiler, ClassDefinition currentClass) throws ContextualError {
+        Visibility visibility = this.visibility;
+
+        Type fieldType = type.verifyType(compiler);
+        if (fieldType == null || fieldType.isVoid()) {
+            throw new ContextualError("A field cannot have no type or void type", getLocation());
+        }
+
+        SymbolTable.Symbol fieldSymbol = this.varName.getName();
+
+        ClassDefinition parentClass = currentClass.getSuperClass();
+        while (parentClass != null) {
+            ExpDefinition parentDef = parentClass.getMembers().get(fieldSymbol);
+
+            if (parentDef!=null && !parentDef.isField()) {
+                throw new ContextualError(
+                        "Field '" + fieldSymbol.getName() + "' is already defined in a parent class and is not a field",
+                        getLocation()
+                );
+            }
+
+            parentClass = parentClass.getSuperClass();
+        }
+
+    }
+
+
+    @Override
+    protected void verifyDeclFieldBody(DecacCompiler compiler, ClassDefinition currentClass) throws ContextualError {
         /* On créé la définition de l'attribut */
         Type declaredType = type.verifyType(compiler);
+        EnvironmentExp localEnv = currentClass.getMembers();
 
         if(declaredType.isVoid()){
             throw new ContextualError("Type of variable cannot be void",this.getLocation());
         }
-        FieldDefinition def = new FieldDefinition(declaredType, getLocation(), visibility, currentClass,index);// index ???
+        FieldDefinition def = new FieldDefinition(declaredType, getLocation(), visibility, currentClass, currentClass.getNumberOfFields());
         varName.setDefinition(def);
 
         /* On vérifie l'initialisation */
@@ -76,6 +105,7 @@ public class DeclField extends AbstractDeclField{
          */
         try {
             localEnv.declare(varName.getName(), def);
+            currentClass.incNumberOfFields();
         } catch (EnvironmentExp.DoubleDefException e) {
             throw new ContextualError(
                     "L'attribut " + varName.getName() + " est déjà déclaré !",
