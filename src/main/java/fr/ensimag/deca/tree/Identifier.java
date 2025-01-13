@@ -199,7 +199,10 @@ public class Identifier extends AbstractIdentifier {
     public Type verifyType(DecacCompiler compiler) throws ContextualError {
         Definition d = getDefinition();
         if (d == null) {
-            throw new ContextualError("Type not declared",this.getLocation());
+            d=compiler.getEnvironmentType().getTypeDefinition(name);
+            if (d == null) {
+                throw new ContextualError("Type not declared",this.getLocation());
+            }
         }
         compiler.getEnvironmentType().verifyType(d.getType().getName(), getLocation());
 
