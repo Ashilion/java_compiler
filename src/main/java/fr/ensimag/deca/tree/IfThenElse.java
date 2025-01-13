@@ -1,5 +1,6 @@
 package fr.ensimag.deca.tree;
 
+import fr.ensimag.deca.codegen.labels.LabelManager;
 import fr.ensimag.deca.context.Type;
 import fr.ensimag.deca.DecacCompiler;
 import fr.ensimag.deca.context.ClassDefinition;
@@ -61,9 +62,11 @@ public class IfThenElse extends AbstractInst {
 
     @Override
     protected void codeGenInst(DecacCompiler compiler) {
-        Location pos = this.getLocation();
-        Label elseLabel = new Label("END_IF"+pos.toStringEscape());
-        Label finLabel = new Label("FIN"+pos.toStringEscape());
+        LabelManager lblMngr = compiler.getLabelManager();
+
+        Label elseLabel = lblMngr.getIfLabels().getElseLabel();
+        Label finLabel = lblMngr.getIfLabels().getEndLabel();
+
         condition.codeGenInst(compiler);
         compiler.addInstruction(new CMP(0, compiler.getRegisterManager().popRegister()));
         compiler.getRegisterManager().switchPoppedRegisters();

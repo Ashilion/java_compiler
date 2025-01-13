@@ -2,6 +2,7 @@ package fr.ensimag.deca;
 
 import fr.ensimag.deca.codegen.ErrorManager;
 import fr.ensimag.deca.codegen.RegisterManager;
+import fr.ensimag.deca.codegen.labels.LabelManager;
 import fr.ensimag.deca.context.EnvironmentType;
 import fr.ensimag.deca.syntax.DecaLexer;
 import fr.ensimag.deca.syntax.DecaParser;
@@ -47,6 +48,7 @@ public class DecacCompiler {
     private static final String nl = System.getProperty("line.separator", "\n");
     public final SymbolTable symbolTable= new SymbolTable();
     private final ErrorManager errorManager = new ErrorManager();
+    private final LabelManager labelManager = new LabelManager();
     public final EnvironmentType envType = new EnvironmentType(this);
 
     public DecacCompiler(CompilerOptions compilerOptions, File source) {
@@ -153,6 +155,10 @@ public class DecacCompiler {
 
     public Symbol createSymbol(String name) {
          return this.symbolTable.create(name);
+    }
+
+    public LabelManager getLabelManager() {
+        return labelManager;
     }
 
     /**
