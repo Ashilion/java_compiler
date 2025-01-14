@@ -95,6 +95,11 @@ public class EnvironmentExp {
     public int getVarOffset() {
         return ++nbVariables;
     }
+
+    @Override
+    public String toString() {
+        return currentEnvironment.toString();
+    }
 }
 
 
