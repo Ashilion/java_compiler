@@ -35,4 +35,10 @@ public class ListDeclMethod extends TreeList<AbstractDeclMethod> {
             i.prettyPrintChildren(s, prefix);
         }
     }
+
+     public void codeGenMethods(DecacCompiler compiler){
+        for (AbstractDeclMethod i : getList()) {
+            i.codeGenDeclMethod(compiler);
+        }
+    }
 }

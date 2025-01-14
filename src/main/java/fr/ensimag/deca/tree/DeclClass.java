@@ -4,6 +4,7 @@ import fr.ensimag.deca.DecacCompiler;
 import fr.ensimag.deca.context.*;
 import fr.ensimag.deca.tools.IndentPrintStream;
 import fr.ensimag.ima.pseudocode.*;
+import fr.ensimag.ima.pseudocode.instructions.BSR;
 import fr.ensimag.ima.pseudocode.instructions.LEA;
 import fr.ensimag.ima.pseudocode.instructions.LOAD;
 import fr.ensimag.ima.pseudocode.instructions.STORE;
@@ -114,6 +115,16 @@ public class DeclClass extends AbstractDeclClass {
             compiler.addInstruction(new STORE(Register.R0, methodOffset));
             compteur++;
         }
+    }
+
+    public void codeGenInitMethode(DecacCompiler compiler){
+        compiler.addLabel(this.className.getClassDefinition().getInitLabel());
+        // hum... super class  => Object est nul ?
+        if(superClass != null && this.superClass.getClassDefinition().getSuperClass() != null){
+            compiler.addInstruction(new BSR(this.superClass.getClassDefinition().getInitLabel()));
+        }
+        body.codeGenInit(compiler);
+//        body.codeGenMethods(compiler);
     }
 
 }

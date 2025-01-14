@@ -52,4 +52,12 @@ public class ClassBody extends Tree{
         fields.iterChildren(f);
         methods.iterChildren(f);
     }
+
+    protected void codeGenInit(DecacCompiler compiler){
+        fields.codeGenInit(compiler);
+    }
+
+    protected void codeGenMethods(DecacCompiler compiler){
+        methods.codeGenMethods(compiler);
+    }
 }
