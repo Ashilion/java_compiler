@@ -125,12 +125,6 @@ public class DeclMethod extends AbstractDeclMethod{
             currentClass.getAllMethods().addLast(methDef);
         }
 
-            //creation de la method definition
-        //on crée la nouvelle méthode définition
-        MethodDefinition methDef = new MethodDefinition(declaredReturnType, getLocation(), signature, currentClass.getNumberOfMethods() );
-        methodName.setDefinition(methDef);
-        currentClass.incNumberOfMethods();
-
         /*
          * On essaie d'ajouter la methode au contexte courant en vérifiant qu'une methode (et field ?) du même nom
          * n'y est pas déjà déclarée.
