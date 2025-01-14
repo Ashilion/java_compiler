@@ -66,6 +66,7 @@ public class Param extends Tree{
 
     @Override
     protected void iterChildren(TreeFunction f) {
-        throw  new UnsupportedOperationException("Not implemented yet");
+        type.iterChildren(f);
+        identifier.iterChildren(f);
     }
 }
