@@ -49,7 +49,9 @@ public class DecacCompiler {
     public final SymbolTable symbolTable= new SymbolTable();
     private final ErrorManager errorManager = new ErrorManager();
     private final LabelManager labelManager = new LabelManager();
-    public final EnvironmentType envType = new EnvironmentType(this);
+
+    /** The global environment for types (and the symbolTable) */
+    public final EnvironmentType environmentType = new EnvironmentType(this);
 
     public DecacCompiler(CompilerOptions compilerOptions, File source) {
         super();
@@ -68,9 +70,6 @@ public class DecacCompiler {
         return registerManager;
     }
 
-    public EnvironmentType getEnvironmentType() {
-        return envType;
-    }
     /**
      * Error manager pour savoir quelle erreur placé a la fin
      */
@@ -132,25 +131,22 @@ public class DecacCompiler {
     public void addInstruction(Instruction instruction, String comment) {
         program.addInstruction(instruction, comment);
     }
-    
+
     /**
-     * @see 
+     * @see
      * fr.ensimag.ima.pseudocode.IMAProgram#display()
      */
     public String displayIMAProgram() {
         return program.display();
     }
-    
+
     private final CompilerOptions compilerOptions;
     private final File source;
     /**
      * The main program. Every instruction generated will eventually end up here.
      */
     private final IMAProgram program = new IMAProgram();
- 
 
-    /** The global environment for types (and the symbolTable) */
-    public final EnvironmentType environmentType = new EnvironmentType(this);
 
 
     public Symbol createSymbol(String name) {
