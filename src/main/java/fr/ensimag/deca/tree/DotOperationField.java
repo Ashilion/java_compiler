@@ -1,10 +1,13 @@
 package fr.ensimag.deca.tree;
 
 import fr.ensimag.deca.DecacCompiler;
+import fr.ensimag.deca.codegen.NullDerefError;
 import fr.ensimag.deca.context.*;
 import fr.ensimag.deca.tools.IndentPrintStream;
 import fr.ensimag.deca.tools.SymbolTable;
-import fr.ensimag.ima.pseudocode.DAddr;
+import fr.ensimag.ima.pseudocode.*;
+import fr.ensimag.ima.pseudocode.instructions.CMP;
+import fr.ensimag.ima.pseudocode.instructions.LOAD;
 
 import java.io.PrintStream;
 
@@ -21,7 +24,7 @@ public class DotOperationField extends AbstractDotOperation {
     @Override
     public Type verifyExpr(DecacCompiler compiler, EnvironmentExp localEnv, ClassDefinition currentClass) throws ContextualError {
         //todo qu'est ce qu'il faut faire dans verifyExpr ou verifyType ?
-        System.out.println("a");
+        //System.out.println("a");
         Type type = object.verifyExpr(compiler, localEnv, currentClass);
         if(!type.isClass()){
             //todo meilleur message d'erreur
@@ -48,6 +51,8 @@ public class DotOperationField extends AbstractDotOperation {
             throw new ContextualError("Field " + field.getName().getName() + " is protected and cant be accessed here", getLocation());
         }
 
+        this.field.setDefinition(fieldDefinition);
+
         setType(fieldDefinition.getType());
         return fieldDefinition.getType();
     }
@@ -55,6 +60,25 @@ public class DotOperationField extends AbstractDotOperation {
     @Override
     protected void verifyInst(DecacCompiler compiler, EnvironmentExp localEnv, ClassDefinition currentClass, Type returnType) throws ContextualError {
         verifyExpr(compiler, localEnv, currentClass);
+    }
+
+    @Override
+    protected void codeGenInst(DecacCompiler compiler) {
+        /* On charge l'adresse de l'objet dans le tas dans un registre */
+        object.codeGenInst(compiler);
+
+        /* reg est le registre qui contiendra l'adresse de l'objet. */
+        GPRegister reg = compiler.getRegisterManager().peekRegister();
+
+        if (!compiler.getCompilerOptions().getNoCheck()) {
+            compiler.addInstruction(new CMP(new NullOperand(), reg));
+            compiler.getErrorManager().addBOV(NullDerefError.getInstance(), compiler);
+        }
+
+        /* On accède au field concerné */
+        RegisterOffset fieldAdr = new RegisterOffset(field.getDefinition().getIndex(), reg);
+        compiler.addInstruction(new LOAD(fieldAdr, reg));
+        compiler.getRegisterManager().switchPoppedRegisters();
     }
 
     @Override
