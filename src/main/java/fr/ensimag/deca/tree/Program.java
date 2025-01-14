@@ -4,6 +4,7 @@ import fr.ensimag.deca.DecacCompiler;
 import fr.ensimag.deca.codegen.ErrorManager;
 import fr.ensimag.deca.context.ContextualError;
 import fr.ensimag.deca.tools.IndentPrintStream;
+import fr.ensimag.ima.pseudocode.Label;
 import fr.ensimag.ima.pseudocode.instructions.*;
 import java.io.PrintStream;
 import org.apache.commons.lang.Validate;
@@ -59,6 +60,10 @@ public class Program extends AbstractProgram {
         //  - le init
         //  - puis le corps des méthodes
         classes.codeGenInitMethode(compiler);
+
+        // TODO: temporaire le temps d'avoir le code de equals
+        compiler.addLabel(new Label("code.object.equals"));
+        compiler.addInstruction(new HALT());
     }
 
     @Override
