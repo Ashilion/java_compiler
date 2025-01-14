@@ -83,7 +83,7 @@ public class RegisterManager {
 
 
     public void switchPoppedRegisters() {
-        while (!poppedRegisters.isEmpty()) {
+        if (!poppedRegisters.isEmpty()) {
             GPRegister reg = poppedRegisters.pop();
             compiler.addInstruction(new POP(reg));
         }
@@ -92,9 +92,6 @@ public class RegisterManager {
     public GPRegister peekRegister() {
         return usedRegisters.isEmpty() ? getAvailableRegister() : usedRegisters.peek();
     }
-
-
-
 
     public GPRegister getAvailableRegister() {
         /*
@@ -124,5 +121,26 @@ public class RegisterManager {
         nbPushed++;
 
         return ancien;
+    }
+
+
+    public void contextSwitchStart() {
+        /*
+         * Pour l'instant on sauvegarde tous les registres afin de ne
+         * pas avoir à modifier notre code existant en distinguant le
+         * cas où nous sommes dans une fonction ou pas.
+         */
+        for (int i = 2; i < registers.length; i++) {
+            compiler.addInstruction(new PUSH(registers[i]));
+        }
+
+        /* Plus aucun registre n'est utilisé */
+        usedRegisters.clear();
+    }
+
+    public void contextSwitchEnd() {
+        for (int i = registers.length - 1; i >= 2; i--) {
+            compiler.addInstruction(new POP(registers[i]));
+        }
     }
 }
