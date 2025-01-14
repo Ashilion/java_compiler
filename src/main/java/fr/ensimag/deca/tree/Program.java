@@ -62,8 +62,10 @@ public class Program extends AbstractProgram {
         classes.codeGenInitMethode(compiler);
 
         // TODO: temporaire le temps d'avoir le code de equals
-        compiler.addLabel(new Label("code.object.equals"));
-        compiler.addInstruction(new HALT());
+        if (classes != null && !classes.isEmpty()) {
+            compiler.addLabel(new Label("code.object.equals"));
+            compiler.addInstruction(new HALT());
+        }
     }
 
     @Override
