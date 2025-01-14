@@ -53,6 +53,14 @@ public class ClassDefinition extends TypeDefinition {
      */
     LinkedList<MethodDefinition> allMethods;
 
+    public Label getInitLabel() {
+        return initLabel;
+    }
+
+    public void setInitLabel(Label initLabel) {
+        this.initLabel = initLabel;
+    }
+
     public void setNumberOfFields(int numberOfFields) {
         this.numberOfFields = numberOfFields;
     }
@@ -73,7 +81,7 @@ public class ClassDefinition extends TypeDefinition {
         Validate.isTrue(n >= 0);
         numberOfMethods = n;
     }
-    
+
     public int incNumberOfMethods() {
         numberOfMethods++;
         return numberOfMethods;
@@ -83,7 +91,7 @@ public class ClassDefinition extends TypeDefinition {
     public boolean isClass() {
         return true;
     }
-    
+
     @Override
     public ClassType getType() {
         // Cast succeeds by construction because the type has been correctly set
