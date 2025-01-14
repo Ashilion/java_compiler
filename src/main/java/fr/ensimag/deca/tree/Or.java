@@ -2,6 +2,7 @@ package fr.ensimag.deca.tree;
 
 
 import fr.ensimag.deca.DecacCompiler;
+import fr.ensimag.deca.codegen.labels.LabelManager;
 import fr.ensimag.ima.pseudocode.GPRegister;
 import fr.ensimag.ima.pseudocode.Label;
 import fr.ensimag.ima.pseudocode.RegisterOffset;
@@ -27,34 +28,29 @@ public class Or extends AbstractOpBool {
     @Override
     protected void codeGenInst(DecacCompiler compiler) {
         /* On génère le code pour les opérandes droites et gauches */
-        Location pos = this.getLocation();
-        Label returnFalse = new Label("RETURN_FALSE"+pos.toStringEscape());
-        Label firstFalse = new Label("FIRST_FALSE"+pos.toStringEscape());
-        Label finOR = new Label("FIN_OR"+pos.toStringEscape());
-        BooleanLiteral trueLiteral = new BooleanLiteral(true);
-        BooleanLiteral falseLiteral = new BooleanLiteral(false);
+        LabelManager lblMngr = compiler.getLabelManager();
+        Label returnTrue = lblMngr.getOpBoolLabels().getTrueLabel();
+        Label finOR = lblMngr.getOpBoolLabels().getEndLabel();
 
         this.getLeftOperand().codeGenInst(compiler);
-        compiler.addInstruction(new CMP(0, compiler.getRegisterManager().popRegister()));
-        compiler.addInstruction(new BEQ(firstFalse)); // si le premier dans le ou est faux on test le 2e
+        compiler.addInstruction(new CMP(1, compiler.getRegisterManager().popRegister()));
+
+        /* Si le premier est vrai, inutile d'évaluer le deuxième */
+        compiler.addInstruction(new BEQ(returnTrue));
         compiler.getRegisterManager().switchPoppedRegisters();
 
-        // si c'est vrai on met 1 dans R1 pui on termine
-        compiler.addInstruction(new LOAD(1, compiler.getRegisterManager().peekRegister()));
-        compiler.addInstruction(new BRA(finOR));
-
-        // on teste le 2e opérande
-        compiler.addLabel(firstFalse);
+        // Sinon on teste le deuxième
         this.getRightOperand().codeGenInst(compiler);
-        compiler.addInstruction(new CMP(0, compiler.getRegisterManager().popRegister()));
-        compiler.addInstruction(new BEQ(returnFalse)); // si le deuxieme est faux on ret faux
+        compiler.addInstruction(new CMP(1, compiler.getRegisterManager().popRegister()));
+        compiler.addInstruction(new BEQ(returnTrue)); // si le deuxieme est vrai, on return true
         compiler.getRegisterManager().switchPoppedRegisters();
 
-        compiler.addInstruction(new LOAD(1, compiler.getRegisterManager().peekRegister()));
+        // Si on arrive ici, l'expr est fausse
+        compiler.addInstruction(new LOAD(0, compiler.getRegisterManager().peekRegister()));
         compiler.addInstruction(new BRA(finOR));
 
-        compiler.addLabel(returnFalse);
-        compiler.addInstruction(new LOAD(0, compiler.getRegisterManager().peekRegister()));
+        compiler.addLabel(returnTrue);
+        compiler.addInstruction(new LOAD(1, compiler.getRegisterManager().peekRegister()));
 
         compiler.addLabel(finOR);
     }
