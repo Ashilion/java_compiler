@@ -24,4 +24,13 @@ public class Signature {
         return args.size();
     }
 
+    @Override
+    public boolean equals(Object obj) {
+        if (obj instanceof Signature) {
+            Signature s = (Signature)obj;
+            return args.equals(s.args);
+        }
+        return false;
+    }
+
 }

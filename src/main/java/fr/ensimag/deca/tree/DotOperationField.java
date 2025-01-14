@@ -20,22 +20,60 @@ public class DotOperationField extends AbstractDotOperation {
 
     @Override
     public Type verifyExpr(DecacCompiler compiler, EnvironmentExp localEnv, ClassDefinition currentClass) throws ContextualError {
-        throw new UnsupportedOperationException("Not supported yet.");
+        //todo qu'est ce qu'il faut faire dans verifyExpr ou verifyType ?
+        System.out.println("a");
+        Type type = object.verifyExpr(compiler, localEnv, currentClass);
+        if(!type.isClass()){
+            //todo meilleur message d'erreur
+            throw new ContextualError("Cannot use . for something else than a class", getLocation());
+        }
+
+//        field.verifyExpr(compiler, localEnv, currentClass);
+
+        //verify que le field existe dans l'environnement
+        ClassType classType = (ClassType) type;
+        ClassDefinition classDefinition = classType.getDefinition();
+        ExpDefinition fieldDef = classDefinition.getMembers().get(field.getName());
+
+        if(fieldDef == null){
+            throw new ContextualError("Cannot find field " + field.getName().getName() + " in class " + classDefinition.getType().getName().getName(), getLocation());
+        }
+        if (!fieldDef.isField()) {
+            throw new ContextualError("Field " + field.getName().getName() + " is not a field", getLocation());
+        }
+        FieldDefinition fieldDefinition = (FieldDefinition) fieldDef;
+        // Si la visibilité est protected et qu'on est pas dans une classe fille il y a un probleme
+        // todo verifier ce qu'on fait si on est dans la classe elle meme
+        if(fieldDefinition.getVisibility().equals(Visibility.PROTECTED) && (!currentClass.getType().isSubClassOf(classDefinition.getType()))){
+            throw new ContextualError("Field " + field.getName().getName() + " is protected and cant be accessed here", getLocation());
+        }
+
+        setType(fieldDefinition.getType());
+        return fieldDefinition.getType();
+    }
+
+    @Override
+    protected void verifyInst(DecacCompiler compiler, EnvironmentExp localEnv, ClassDefinition currentClass, Type returnType) throws ContextualError {
+        verifyExpr(compiler, localEnv, currentClass);
     }
 
     @Override
     public void decompile(IndentPrintStream s) {
-        throw new UnsupportedOperationException("Not supported yet.");
+        object.decompile(s);
+        s.print(".");
+        field.decompile(s);
     }
 
     @Override
     protected void prettyPrintChildren(PrintStream s, String prefix) {
-        throw new UnsupportedOperationException("Not supported yet.");
+        object.prettyPrintChildren(s,prefix);
+        field.prettyPrintChildren(s,prefix);
     }
 
     @Override
     protected void iterChildren(TreeFunction f) {
-        throw new UnsupportedOperationException("Not supported yet.");
+        object.iterChildren(f);
+        field.iterChildren(f);
     }
 
     @Override

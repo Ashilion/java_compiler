@@ -20,6 +20,15 @@ public abstract class Type {
      */
     public abstract boolean sameType(Type otherType);
 
+    @Override
+    public boolean equals(Object obj) {
+        if (obj instanceof Type) {
+            Type type = (Type)obj;
+            return sameType(type);
+        }
+        return false;
+    }
+
     private final Symbol name;
 
     public Type(Symbol name) {

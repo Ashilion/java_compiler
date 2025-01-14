@@ -1,10 +1,9 @@
 package fr.ensimag.deca.tree;
 
 import fr.ensimag.deca.DecacCompiler;
-import fr.ensimag.deca.context.ClassDefinition;
-import fr.ensimag.deca.context.ContextualError;
-import fr.ensimag.deca.context.EnvironmentExp;
+import fr.ensimag.deca.context.*;
 import fr.ensimag.deca.tools.IndentPrintStream;
+import fr.ensimag.deca.tools.SymbolTable;
 import org.apache.commons.lang.Validate;
 
 import java.io.PrintStream;
@@ -12,6 +11,15 @@ import java.io.PrintStream;
 public class DeclMethod extends AbstractDeclMethod{
     final private AbstractIdentifier returnType;
     final private AbstractIdentifier methodName;
+
+    public ListParam getListParam() {
+        return listParam;
+    }
+
+    public AbstractIdentifier getReturnType() {
+        return returnType;
+    }
+
     final private ListParam listParam;
 
     private final ListDeclVar declVariables;
@@ -56,8 +64,80 @@ public class DeclMethod extends AbstractDeclMethod{
     }
 
     @Override
-    protected void verifyDeclMethod(DecacCompiler compiler, EnvironmentExp localEnv, ClassDefinition currentClass) throws ContextualError {
-        throw new UnsupportedOperationException("Not supported yet.");
+    protected void verifyDeclMethodMembers(DecacCompiler compiler, ClassDefinition currentClass) throws ContextualError {
+        Type declaredReturnType = returnType.verifyType(compiler);
+        listParam.verifyListParamMembers(compiler);
+        EnvironmentExp localEnv = currentClass.getMembers();
+        SymbolTable.Symbol methodSymbol = this.methodName.getName();
+        if(localEnv.getCurrentLevel(methodSymbol) != null) {
+            throw new ContextualError("Cannot redefine method in the same class", getLocation());
+        }
+
+        ClassDefinition parent = currentClass.getSuperClass();
+        //vérification dans les parents si la methode est redéfinie ou non
+        Signature signature = new Signature();
+        for(Param p : this.listParam.getList()){
+            signature.add(p.getIdentifier().getDefinition().getType());
+        }
+
+
+        ExpDefinition parentDef = parent.getMembers().get(methodSymbol);
+        System.out.println("hashmap"+parent.getMembers().toString());
+        System.out.println("parentdef"+parentDef);
+        if(parentDef!=null && parentDef.isMethod()){
+            //La classe est déja presente dans une classe parente
+
+            //vérification de la signature
+            MethodDefinition parentMethDef = (MethodDefinition)parentDef;
+            Signature parentSignature = parentMethDef.getSignature();
+
+            if(!signature.equals(parentSignature)){
+                throw new ContextualError("Cannot redefine method with a different signature", getLocation());
+            }
+
+            //verification type de retour est un sous type du type de retour de la classe main
+            if(declaredReturnType.isClass() && parentMethDef.getType().isClass()){
+                ClassType parentType = (ClassType)parentMethDef.getType();
+                ClassType returnType = (ClassType)declaredReturnType;
+                if(!returnType.isSubClassOf(parentType) && !parentMethDef.getType().sameType(declaredReturnType)){
+                    throw new ContextualError("Cannot redefine method with a different return type (or a type that isnt a subclass)", getLocation());
+                }
+            } else if (!parentMethDef.getType().sameType(declaredReturnType)) {
+                throw new ContextualError("Cannot redefine method with a different return type", getLocation());
+            }
+
+        }
+        else if(parentDef!=null && parentDef.isField()){
+            throw new ContextualError("Cannot define method with the name of a field", getLocation());
+        }
+
+            //creation de la method definition
+        //on crée la nouvelle méthode définition
+        MethodDefinition methDef = new MethodDefinition(declaredReturnType, getLocation(), signature, currentClass.getNumberOfMethods() );
+        methodName.setDefinition(methDef);
+        currentClass.incNumberOfMethods();
+
+        /*
+         * On essaie d'ajouter la methode au contexte courant en vérifiant qu'une methode (et field ?) du même nom
+         * n'y est pas déjà déclarée.
+         */
+        try {
+            localEnv.declare(methodSymbol, methDef);
+        } catch (EnvironmentExp.DoubleDefException e) {
+            throw new ContextualError(
+                    "La variable " + methodSymbol.getName() + " est déjà déclarée !",
+                    getLocation()
+            );
+        }
+
+    }
+
+    @Override
+    protected void verifyDeclMethodBody(DecacCompiler compiler, ClassDefinition currentClass) throws ContextualError{
+        EnvironmentExp paramEnv = listParam.verifyParameters(compiler);
+        declVariables.verifyListDeclVariable(compiler, paramEnv, currentClass);
+        inst.verifyListInst(compiler, paramEnv, currentClass, returnType.getType());
+
     }
 
     @Override

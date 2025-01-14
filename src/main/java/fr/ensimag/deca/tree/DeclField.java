@@ -1,10 +1,9 @@
 package fr.ensimag.deca.tree;
 
 import fr.ensimag.deca.DecacCompiler;
-import fr.ensimag.deca.context.ClassDefinition;
-import fr.ensimag.deca.context.ContextualError;
-import fr.ensimag.deca.context.EnvironmentExp;
+import fr.ensimag.deca.context.*;
 import fr.ensimag.deca.tools.IndentPrintStream;
+import fr.ensimag.deca.tools.SymbolTable;
 import org.apache.commons.lang.Validate;
 
 import java.io.PrintStream;
@@ -28,7 +27,8 @@ public class DeclField extends AbstractDeclField{
 
     @Override
     public void decompile(IndentPrintStream s) {
-        // TODO : afficher la visibility
+        s.print(String.valueOf(this.visibility).toLowerCase());
+        s.print(" ");
         type.decompile(s);
         s.print(" ");
         varName.decompile(s);
@@ -41,7 +41,6 @@ public class DeclField extends AbstractDeclField{
 
     @Override
     protected void prettyPrintChildren(PrintStream s, String prefix) {
-        // TODO : afficher la visibility
         type.prettyPrintChildren(s, prefix);
         varName.prettyPrintChildren(s, prefix);
         initialization.prettyPrintChildren(s, prefix);
@@ -49,15 +48,70 @@ public class DeclField extends AbstractDeclField{
 
     @Override
     protected void iterChildren(TreeFunction f) {
-        // TODO : afficher la visibility
         type.iterChildren(f);
         varName.iterChildren(f);
         initialization.iterChildren(f);
     }
 
     @Override
-    protected void verifyDeclField(DecacCompiler compiler, EnvironmentExp localEnv, ClassDefinition currentClass) throws ContextualError {
-        throw new UnsupportedOperationException("Not supported yet.");
+    protected void verifyDeclFieldMembers(DecacCompiler compiler, ClassDefinition currentClass) throws ContextualError {
+        Visibility visibility = this.visibility;
+
+        Type fieldType = type.verifyType(compiler);
+        if (fieldType == null || fieldType.isVoid()) {
+            throw new ContextualError("A field cannot have no type or void type", getLocation());
+        }
+
+        SymbolTable.Symbol fieldSymbol = this.varName.getName();
+
+        ClassDefinition parentClass = currentClass.getSuperClass();
+        while (parentClass != null) {
+            ExpDefinition parentDef = parentClass.getMembers().get(fieldSymbol);
+
+            if (parentDef!=null && !parentDef.isField()) {
+                throw new ContextualError(
+                        "Field '" + fieldSymbol.getName() + "' is already defined in a parent class and is not a field",
+                        getLocation()
+                );
+            }
+
+            parentClass = parentClass.getSuperClass();
+        }
+
+    }
+
+
+    @Override
+    protected void verifyDeclFieldBody(DecacCompiler compiler, ClassDefinition currentClass) throws ContextualError {
+        /* On créé la définition de l'attribut */
+        Type declaredType = type.verifyType(compiler);
+        EnvironmentExp localEnv = currentClass.getMembers();
+
+        if(declaredType.isVoid()){
+            throw new ContextualError("Type of variable cannot be void",this.getLocation());
+        }
+        FieldDefinition def = new FieldDefinition(declaredType, getLocation(), visibility, currentClass, currentClass.getNumberOfFields());
+        varName.setDefinition(def);
+
+        /* On vérifie l'initialisation */
+        initialization.verifyInitialization(compiler, declaredType, localEnv, currentClass);
+
+        /* Pour les warnings */
+        if (initialization.exists()) varName.setInitialized();
+
+        /*
+         * On essaie d'ajouter la variable au contexte courant en vérifiant qu'une variable du même nom
+         * n'y est pas déjà déclarée.
+         */
+        try {
+            localEnv.declare(varName.getName(), def);
+            currentClass.incNumberOfFields();
+        } catch (EnvironmentExp.DoubleDefException e) {
+            throw new ContextualError(
+                    "L'attribut " + varName.getName() + " est déjà déclaré !",
+                    getLocation()
+            );
+        }
     }
 
     @Override

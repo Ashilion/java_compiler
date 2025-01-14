@@ -29,6 +29,11 @@ public class This extends AbstractExpr{
 
     @Override
     public Type verifyExpr(DecacCompiler compiler, EnvironmentExp localEnv, ClassDefinition currentClass) throws ContextualError {
-        return null;
+        if(currentClass == null) {
+            throw new ContextualError("Can't use this outside a class", getLocation());
+        }
+        Type type = currentClass.getType();
+        setType(type);
+        return type;
     }
 }

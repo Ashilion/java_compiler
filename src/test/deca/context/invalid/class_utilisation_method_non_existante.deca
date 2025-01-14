@@ -1,0 +1,10 @@
+class A{
+    int methode(int x, boolean a){
+
+    }
+}
+
+{
+    A a;
+    a.methodeWrong(2, true);
+}

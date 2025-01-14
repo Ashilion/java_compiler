@@ -38,30 +38,6 @@ public class DeclClass extends AbstractDeclClass {
 
     @Override
     protected void verifyClass(DecacCompiler compiler) throws ContextualError {
-        // POUR LES VARIABLES CI DESSOUS POUR S'INSPIRER
-//        /* On créé la définition de la variable */
-//        AbstractIdentifier declaredType = type.verifyType(compiler);
-//        VariableDefinition def = new VariableDefinition(declaredType, getLocation());
-//        varName.setDefinition(def);
-//
-//        /* On vérifie l'initialisation */
-//        initialization.verifyInitialization(compiler, declaredType, localEnv, currentClass);
-//
-//        /* Pour les warnings */
-//        if (initialization.exists()) varName.setInitialized();
-//
-//        /*
-//         * On essaie d'ajouter la variable au contexte courant en vérifiant qu'une variable du même nom
-//         * n'y est pas déjà déclarée.
-//         */
-//        try {
-//            localEnv.declare(varName.getName(), def);
-//        } catch (EnvironmentExp.DoubleDefException e) {
-//            throw new ContextualError(
-//                    "La variable " + varName.getName() + " est déjà déclarée !",
-//                    getLocation()
-//            );
-
         TypeDefinition superClassTypeDef = compiler.environmentType.getTypeDefinition(superclass.getName());
         if(superClassTypeDef == null) {
             throw new ContextualError("The extended class does not exist", getLocation());
@@ -71,7 +47,7 @@ public class DeclClass extends AbstractDeclClass {
         }
         ClassDefinition superClassDef = (ClassDefinition)superClassTypeDef;
         ClassType declaredType = new ClassType(className.getName() ,getLocation(),superClassDef);
-
+        className.setDefinition(declaredType.getDefinition());
         try{
             compiler.environmentType.declareClass(declaredType.getName(), declaredType.getDefinition());
         }catch(EnvironmentType.DoubleClassDefException e){
@@ -84,14 +60,14 @@ public class DeclClass extends AbstractDeclClass {
     }
 
     @Override
-    protected void verifyClassMembers(DecacCompiler compiler)
+        protected void verifyClassMembers(DecacCompiler compiler)
             throws ContextualError {
-        throw new UnsupportedOperationException("not yet implemented");
+        body.verifyClassMembers(compiler,this.className.getClassDefinition());
     }
     
     @Override
     protected void verifyClassBody(DecacCompiler compiler) throws ContextualError {
-        throw new UnsupportedOperationException("not yet implemented");
+        body.verifyClassBody(compiler,this.className.getClassDefinition());
     }
 
 

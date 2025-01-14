@@ -1,0 +1,6 @@
+class A{
+	float g;
+	float h,i;
+	float j=5;
+	float k,l=6;
+}

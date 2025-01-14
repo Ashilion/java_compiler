@@ -37,6 +37,6 @@ public class ManualTestContext {
             e.display(System.err);
             System.exit(1);
         }
-//        prog.prettyPrint(System.out);
+        prog.prettyPrint(System.out);
     }
 }

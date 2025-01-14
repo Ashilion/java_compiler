@@ -2,6 +2,7 @@ package fr.ensimag.deca.tree;
 
 
 import fr.ensimag.deca.DecacCompiler;
+import fr.ensimag.deca.codegen.labels.LabelManager;
 import fr.ensimag.ima.pseudocode.Label;
 import fr.ensimag.ima.pseudocode.instructions.BEQ;
 import fr.ensimag.ima.pseudocode.instructions.BRA;
@@ -27,12 +28,10 @@ public class And extends AbstractOpBool {
     @Override
     protected void codeGenInst(DecacCompiler compiler) {
         /* On génère le code pour les opérandes droites et gauches */
-        Location pos = this.getLocation();
-        Label returnFalse = new Label("RETURN_FALSE"+pos.toStringEscape());
-        Label firstFalse = new Label("FIRST_FALSE"+pos.toStringEscape());
-        Label finAND = new Label("FIN_AND"+pos.toStringEscape());
-        BooleanLiteral trueLiteral = new BooleanLiteral(true);
-        BooleanLiteral falseLiteral = new BooleanLiteral(false);
+        LabelManager lblMngr = compiler.getLabelManager();
+
+        Label returnFalse = lblMngr.getOpBoolLabels().getFalseLabel();
+        Label finAND = lblMngr.getOpBoolLabels().getEndLabel();
 
         this.getLeftOperand().codeGenInst(compiler);
         compiler.addInstruction(new CMP(0, compiler.getRegisterManager().popRegister()));
