@@ -1,0 +1,15 @@
+class Point2D {
+    int x, y;
+
+    void diag(int a) {
+
+    }
+}
+
+class Point3D extends Point2D {
+    int z;
+
+    void diag(int a) {
+
+    }
+}
