@@ -81,41 +81,37 @@ public class DeclMethod extends AbstractDeclMethod{
         }
 
 
-        while (parent!=null){
-            ExpDefinition parentDef = parent.getMembers().get(methodSymbol);
-            if(parentDef!=null && parentDef.isMethod()){
-                //La classe est déja presente dans une classe parente
+        ExpDefinition parentDef = parent.getMembers().get(methodSymbol);
+        System.out.println("hashmap"+parent.getMembers().toString());
+        System.out.println("parentdef"+parentDef);
+        if(parentDef!=null && parentDef.isMethod()){
+            //La classe est déja presente dans une classe parente
 
-                //vérification de la signature
-                MethodDefinition parentMethDef = (MethodDefinition)parentDef;
-                Signature parentSignature = parentMethDef.getSignature();
+            //vérification de la signature
+            MethodDefinition parentMethDef = (MethodDefinition)parentDef;
+            Signature parentSignature = parentMethDef.getSignature();
 
-                if(!signature.equals(parentSignature)){
-                    throw new ContextualError("Cannot redefine method with a different signature", getLocation());
-                }
-
-                //verification type de retour est un sous type du type de retour de la classe main
-                if(declaredReturnType.isClass() && parentMethDef.getType().isClass()){
-                    ClassType parentType = (ClassType)parentMethDef.getType();
-                    ClassType returnType = (ClassType)declaredReturnType;
-                    if(!returnType.isSubClassOf(parentType) && !parentMethDef.getType().sameType(declaredReturnType)){
-                        throw new ContextualError("Cannot redefine method with a different return type (or a type that isnt a subclass)", getLocation());
-                    }
-                } else if (!parentMethDef.getType().sameType(declaredReturnType)) {
-                    throw new ContextualError("Cannot redefine method with a different return type", getLocation());
-                }
-
-                //pas de problème on peut sortir de la boucle
-                break;
-            }
-            else if(parentDef!=null && parentDef.isField()){
-                throw new ContextualError("Cannot define method with the name of a field", getLocation());
+            if(!signature.equals(parentSignature)){
+                throw new ContextualError("Cannot redefine method with a different signature", getLocation());
             }
 
+            //verification type de retour est un sous type du type de retour de la classe main
+            if(declaredReturnType.isClass() && parentMethDef.getType().isClass()){
+                ClassType parentType = (ClassType)parentMethDef.getType();
+                ClassType returnType = (ClassType)declaredReturnType;
+                if(!returnType.isSubClassOf(parentType) && !parentMethDef.getType().sameType(declaredReturnType)){
+                    throw new ContextualError("Cannot redefine method with a different return type (or a type that isnt a subclass)", getLocation());
+                }
+            } else if (!parentMethDef.getType().sameType(declaredReturnType)) {
+                throw new ContextualError("Cannot redefine method with a different return type", getLocation());
+            }
 
-            parent=parent.getSuperClass();
         }
-        //creation de la method definition
+        else if(parentDef!=null && parentDef.isField()){
+            throw new ContextualError("Cannot define method with the name of a field", getLocation());
+        }
+
+            //creation de la method definition
         //on crée la nouvelle méthode définition
         MethodDefinition methDef = new MethodDefinition(declaredReturnType, getLocation(), signature, currentClass.getNumberOfMethods() );
         methodName.setDefinition(methDef);
