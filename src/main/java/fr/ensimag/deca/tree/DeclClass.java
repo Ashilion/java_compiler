@@ -3,6 +3,13 @@ package fr.ensimag.deca.tree;
 import fr.ensimag.deca.DecacCompiler;
 import fr.ensimag.deca.context.*;
 import fr.ensimag.deca.tools.IndentPrintStream;
+import fr.ensimag.ima.pseudocode.LabelOperand;
+import fr.ensimag.ima.pseudocode.NullOperand;
+import fr.ensimag.ima.pseudocode.Register;
+import fr.ensimag.ima.pseudocode.RegisterOffset;
+import fr.ensimag.ima.pseudocode.instructions.LEA;
+import fr.ensimag.ima.pseudocode.instructions.LOAD;
+import fr.ensimag.ima.pseudocode.instructions.STORE;
 import java.io.PrintStream;
 
 /**
@@ -12,14 +19,8 @@ import java.io.PrintStream;
  * @date 01/01/2025
  */
 public class DeclClass extends AbstractDeclClass {
-    AbstractIdentifier className;
-    AbstractIdentifier superclass;
-    ClassBody body;
-
-    public DeclClass(AbstractIdentifier className, AbstractIdentifier superclass, ClassBody body) {
-        this.className = className;
-        this.superclass = superclass;
-        this.body = body;
+    public DeclClass(AbstractIdentifier className, AbstractIdentifier superClass, ClassBody body) {
+        super(className, superClass, body);
     }
 
 
@@ -28,7 +29,7 @@ public class DeclClass extends AbstractDeclClass {
         s.print("class ");
         className.decompile(s);
         s.print(" extends ");
-        superclass.decompile(s);
+        superClass.decompile(s);
         s.println(" {");
         s.indent();
         body.decompile(s);
@@ -74,14 +75,14 @@ public class DeclClass extends AbstractDeclClass {
     @Override
     protected void prettyPrintChildren(PrintStream s, String prefix) {
         className.prettyPrint(s, prefix, false);
-        superclass.prettyPrint(s, prefix, false);
+        superClass.prettyPrint(s, prefix, false);
         body.prettyPrint(s, prefix, true);
     }
 
     @Override
     protected void iterChildren(TreeFunction f) {
         className.iterChildren(f);
-        superclass.iterChildren(f);
+        superClass.iterChildren(f);
         body.iterChildren(f);
     }
 
