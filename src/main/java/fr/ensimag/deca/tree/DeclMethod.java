@@ -7,6 +7,7 @@ import fr.ensimag.ima.pseudocode.Label;
 import fr.ensimag.deca.tools.IndentPrintStream;
 import fr.ensimag.deca.tools.SymbolTable;
 import fr.ensimag.ima.pseudocode.instructions.BSR;
+import fr.ensimag.ima.pseudocode.instructions.RTS;
 import org.apache.commons.lang.Validate;
 
 import java.io.PrintStream;
@@ -91,6 +92,7 @@ public class DeclMethod extends AbstractDeclMethod{
         MethodDefinition methDef = new MethodDefinition(declaredReturnType, getLocation(), signature, currentClass.getNumberOfMethods() );
         methodName.setDefinition(methDef);
         methDef.setLabel(new Label("code."+currentClass.getType().getName().getName()+"."+methodName.getName()));
+        methDef.setLabelFin(new Label("fin."+currentClass.getType().getName().getName()+"."+methodName.getName()));
         currentClass.incNumberOfMethods();
 
         ExpDefinition parentDef = parent.getMembers().get(methodSymbol);
@@ -154,12 +156,15 @@ public class DeclMethod extends AbstractDeclMethod{
     public void codeGenDeclMethod(DecacCompiler compiler) {
         compiler.addLabel(this.methodName.getMethodDefinition().getLabel());
         // Sauvegarde des registres
-
+        compiler.getRegisterManager().contextSwitchStart();
         declVariables.codeGenDeclVar(compiler);
         inst.codeGenListInst(compiler);
 
         if(this.methodName.getMethodDefinition().getType().isVoid()){
-            // Restauration des registres si il n'y a pas eu de return
+            // Restauration des registres , sauter a ce label en cas de return
+            compiler.addLabel(this.methodName.getMethodDefinition().getLabelFin());
+            compiler.getRegisterManager().contextSwitchEnd();
+            compiler.addInstruction(new RTS());
         }
         else{
             compiler.getErrorManager().addBSR(NoReturnError.getInstance(), compiler);

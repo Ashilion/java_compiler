@@ -23,8 +23,17 @@ public class MethodDefinition extends ExpDefinition {
         return label;
     }
 
+    public Label getLabelFin() {
+        Validate.isTrue(labelFin != null,
+                "setLabel() should have been called before");
+        return labelFin;
+    }
+
     public void setLabel(Label label) {
         this.label = label;
+    }
+    public void setLabelFin(Label label) {
+        this.labelFin = label;
     }
 
     public int getIndex() {
@@ -41,6 +50,7 @@ public class MethodDefinition extends ExpDefinition {
 
     private final Signature signature;
     private Label label;
+    private Label labelFin;
     
     /**
      * 
