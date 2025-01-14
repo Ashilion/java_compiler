@@ -1,10 +1,12 @@
 package fr.ensimag.deca.tree;
 
 import fr.ensimag.deca.DecacCompiler;
+import fr.ensimag.deca.codegen.NoReturnError;
 import fr.ensimag.deca.context.*;
 import fr.ensimag.ima.pseudocode.Label;
 import fr.ensimag.deca.tools.IndentPrintStream;
 import fr.ensimag.deca.tools.SymbolTable;
+import fr.ensimag.ima.pseudocode.instructions.BSR;
 import org.apache.commons.lang.Validate;
 
 import java.io.PrintStream;
@@ -150,6 +152,18 @@ public class DeclMethod extends AbstractDeclMethod{
 
     @Override
     public void codeGenDeclMethod(DecacCompiler compiler) {
-        throw new UnsupportedOperationException("Not supported yet.");
+        compiler.addLabel(this.methodName.getMethodDefinition().getLabel());
+        // Sauvegarde des registres
+
+        declVariables.codeGenDeclVar(compiler);
+        inst.codeGenListInst(compiler);
+
+        if(this.methodName.getMethodDefinition().getType().isVoid()){
+            // Restauration des registres si il n'y a pas eu de return
+        }
+        else{
+            compiler.getErrorManager().addBSR(NoReturnError.getInstance(), compiler);
+        }
+
     }
 }
