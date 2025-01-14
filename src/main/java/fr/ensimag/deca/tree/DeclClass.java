@@ -3,10 +3,8 @@ package fr.ensimag.deca.tree;
 import fr.ensimag.deca.DecacCompiler;
 import fr.ensimag.deca.context.*;
 import fr.ensimag.deca.tools.IndentPrintStream;
-import fr.ensimag.ima.pseudocode.LabelOperand;
-import fr.ensimag.ima.pseudocode.NullOperand;
-import fr.ensimag.ima.pseudocode.Register;
-import fr.ensimag.ima.pseudocode.RegisterOffset;
+import fr.ensimag.ima.pseudocode.*;
+import fr.ensimag.ima.pseudocode.instructions.BSR;
 import fr.ensimag.ima.pseudocode.instructions.LEA;
 import fr.ensimag.ima.pseudocode.instructions.LOAD;
 import fr.ensimag.ima.pseudocode.instructions.STORE;
@@ -51,6 +49,7 @@ public class DeclClass extends AbstractDeclClass {
 
         ClassType declaredType = new ClassType(className.getName() ,getLocation(),superClassDef);
         className.setDefinition(declaredType.getDefinition());
+        declaredType.getDefinition().setInitLabel(new Label(className.getName() + ".init"));
         try{
             compiler.environmentType.declareClass(declaredType.getName(), declaredType.getDefinition());
         }catch(EnvironmentType.DoubleClassDefException e){
