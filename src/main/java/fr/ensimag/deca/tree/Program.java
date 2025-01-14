@@ -48,7 +48,7 @@ public class Program extends AbstractProgram {
 
     @Override
     public void codeGenProgram(DecacCompiler compiler) {
-        classes.codeGenMethodTable(compiler);
+        if (classes != null && !classes.isEmpty()) classes.codeGenMethodTable(compiler);
         compiler.addComment("Main program");
         main.codeGenMain(compiler);
         compiler.addInstruction(new HALT());
