@@ -3,6 +3,10 @@ package fr.ensimag.deca.tree;
 import fr.ensimag.deca.DecacCompiler;
 import fr.ensimag.deca.context.*;
 import fr.ensimag.deca.tools.IndentPrintStream;
+import fr.ensimag.ima.pseudocode.GPRegister;
+import fr.ensimag.ima.pseudocode.Register;
+import fr.ensimag.ima.pseudocode.RegisterOffset;
+import fr.ensimag.ima.pseudocode.instructions.*;
 
 import java.io.PrintStream;
 
@@ -30,6 +34,27 @@ public class New extends AbstractExpr {
         /* Le type de l'expression est celui de la classe */
         setType(classType);
         return classType;
+    }
+
+    @Override
+    protected void codeGenInst(DecacCompiler compiler) {
+        ClassDefinition classDef = className.getClassDefinition();
+
+        /* +1 pour la self reference */
+        int allocSize = classDef.getNumberOfFields() + 1;
+        GPRegister resReg = compiler.getRegisterManager().getAvailableRegister();
+
+        compiler.addInstruction(new NEW(allocSize, resReg));
+        RegisterOffset self = new RegisterOffset(classDef.getIndex(), Register.GB);
+        compiler.addInstruction(new LEA(self, Register.R0));
+
+        RegisterOffset selfAdress = new RegisterOffset(0, resReg);
+        compiler.addInstruction(new STORE(Register.R0, selfAdress));
+
+        // On sauvegarde l'adresse
+        compiler.addInstruction(new PUSH(resReg));
+        compiler.addInstruction(new BSR(classDef.getInitLabel()));
+        compiler.addInstruction(new POP(resReg));
     }
 
     @Override
