@@ -46,8 +46,11 @@ public class ListDeclClass extends TreeList<AbstractDeclClass> {
      */
     public void verifyListClassMembers(DecacCompiler compiler) throws ContextualError {
         LOG.debug("verify listClassMembers: start");
+        int cpt = 3; // 1 pour null / object ; 2 pour equals
         for (AbstractDeclClass i : getList()) {
             i.verifyClassMembers(compiler);
+            i.setIndex(cpt);
+            cpt+=i.className.getClassDefinition().getAllMethods().size()+1;
         }
         LOG.debug("verify listClassMembers: End");
 
@@ -62,5 +65,10 @@ public class ListDeclClass extends TreeList<AbstractDeclClass> {
         }
     }
 
-
+    public void codeGenMethodTable(DecacCompiler compiler) {
+        addFirst(compiler.getObjectClass());
+        for (AbstractDeclClass decl : getList()) {
+            decl.codeGenMethodTable(compiler);
+        }
+    }
 }
