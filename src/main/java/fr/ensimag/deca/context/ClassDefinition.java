@@ -16,6 +16,9 @@ import java.util.List;
 public class ClassDefinition extends TypeDefinition {
     private int numberOfFields = 0;
     private int numberOfMethods = 0;
+    private final EnvironmentExp members;
+    private final ClassDefinition superClass;
+    private Label initLabel;
     /*
      * La liste de TOUTES les méthodes de la classe.
      * Contient donc les méthodes héritées et les méthodes spécifiques
@@ -103,8 +106,6 @@ public class ClassDefinition extends TypeDefinition {
         return superClass;
     }
 
-    private final EnvironmentExp members;
-    private final ClassDefinition superClass; 
 
     public EnvironmentExp getMembers() {
         return members;
