@@ -2,6 +2,7 @@ package fr.ensimag.deca.tree;
 
 import fr.ensimag.deca.DecacCompiler;
 import fr.ensimag.deca.context.*;
+import fr.ensimag.ima.pseudocode.Label;
 import fr.ensimag.deca.tools.IndentPrintStream;
 import fr.ensimag.deca.tools.SymbolTable;
 import org.apache.commons.lang.Validate;
@@ -12,6 +13,10 @@ public class DeclMethod extends AbstractDeclMethod{
     final private AbstractIdentifier returnType;
     final private AbstractIdentifier methodName;
 
+    final private ListParam listParam;
+    private final ListDeclVar declVariables;
+    private final ListInst inst;
+
     public ListParam getListParam() {
         return listParam;
     }
@@ -20,10 +25,6 @@ public class DeclMethod extends AbstractDeclMethod{
         return returnType;
     }
 
-    final private ListParam listParam;
-
-    private final ListDeclVar declVariables;
-    private final ListInst inst;
 
     public DeclMethod(AbstractIdentifier returnType, AbstractIdentifier methodName,ListParam listParam, ListDeclVar declVariables, ListInst insts) {
         Validate.notNull(returnType);
@@ -60,7 +61,9 @@ public class DeclMethod extends AbstractDeclMethod{
 
     @Override
     protected void iterChildren(TreeFunction f) {
-        throw new UnsupportedOperationException("Not supported yet.");
+        returnType.iterChildren(f);
+        methodName.iterChildren(f);
+        listParam.iterChildren(f);
     }
 
     @Override
@@ -80,10 +83,13 @@ public class DeclMethod extends AbstractDeclMethod{
             signature.add(p.getIdentifier().getDefinition().getType());
         }
 
+        //on crée la nouvelle méthode définition
+        MethodDefinition methDef = new MethodDefinition(declaredReturnType, getLocation(), signature, currentClass.getNumberOfMethods() );
+        methodName.setDefinition(methDef);
+        methDef.setLabel(new Label("code."+currentClass.getType().getName().getName()+"."+methodName.getName()));
+        currentClass.incNumberOfMethods();
 
         ExpDefinition parentDef = parent.getMembers().get(methodSymbol);
-        System.out.println("hashmap"+parent.getMembers().toString());
-        System.out.println("parentdef"+parentDef);
         if(parentDef!=null && parentDef.isMethod()){
             //La classe est déja presente dans une classe parente
 
@@ -106,9 +112,15 @@ public class DeclMethod extends AbstractDeclMethod{
                 throw new ContextualError("Cannot redefine method with a different return type", getLocation());
             }
 
+            /* On récupère la position de la méthode dans la classe parent */
+            int idxInParent = parent.getAllMethods().indexOf(parentMethDef);
+            currentClass.getAllMethods().set(idxInParent, methDef);
         }
         else if(parentDef!=null && parentDef.isField()){
             throw new ContextualError("Cannot define method with the name of a field", getLocation());
+        } else {
+            /* Cas où la méthode est nouvelle et n'existait pas dans la classe mère */
+            currentClass.getAllMethods().addLast(methDef);
         }
 
             //creation de la method definition
