@@ -9,6 +9,7 @@ import fr.ensimag.deca.syntax.DecaParser;
 import fr.ensimag.deca.tools.DecacInternalError;
 import fr.ensimag.deca.tools.SymbolTable;
 import fr.ensimag.deca.tools.SymbolTable.Symbol;
+import fr.ensimag.deca.tree.AbstractDeclClass;
 import fr.ensimag.deca.tree.AbstractProgram;
 import fr.ensimag.deca.tree.LocationException;
 import fr.ensimag.ima.pseudocode.AbstractLine;
@@ -53,6 +54,8 @@ public class DecacCompiler {
     /** The global environment for types (and the symbolTable) */
     public final EnvironmentType environmentType = new EnvironmentType(this);
 
+    AbstractDeclClass objectClass = null;
+
     public DecacCompiler(CompilerOptions compilerOptions, File source) {
         super();
         this.source = source;
@@ -64,6 +67,7 @@ public class DecacCompiler {
         this.compilerOptions = compilerOptions;
 
         this.registerManager = new RegisterManager(compilerOptions.getRegisters(), this);
+        this.objectClass = AbstractDeclClass.createObject(this);
     }
 
     public RegisterManager getRegisterManager() {
@@ -285,4 +289,7 @@ public class DecacCompiler {
         return parser.parseProgramAndManageErrors(err);
     }
 
+    public AbstractDeclClass getObjectClass() {
+        return objectClass;
+    }
 }
