@@ -83,6 +83,8 @@ public class DeclMethod extends AbstractDeclMethod{
             signature.add(p.getIdentifier().getDefinition().getType());
         }
 
+        currentClass.setParentAllMethods(parent.getAllMethods());
+
         //on crée la nouvelle méthode définition
         MethodDefinition methDef = new MethodDefinition(declaredReturnType, getLocation(), signature, currentClass.getNumberOfMethods() );
         methodName.setDefinition(methDef);
