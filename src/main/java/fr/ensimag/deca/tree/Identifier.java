@@ -203,6 +203,8 @@ public class Identifier extends AbstractIdentifier {
             if (d == null) {
                 throw new ContextualError("Type not declared",this.getLocation());
             }
+
+            setDefinition(d);
         }
         compiler.environmentType.verifyType(d.getType().getName(), getLocation());
 

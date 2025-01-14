@@ -1,0 +1,4 @@
+/* Test des expressions seules */
+{
+    3.0 + 4;
+}
