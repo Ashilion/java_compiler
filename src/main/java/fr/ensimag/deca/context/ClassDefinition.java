@@ -4,6 +4,9 @@ import fr.ensimag.deca.tree.Location;
 import fr.ensimag.ima.pseudocode.Label;
 import org.apache.commons.lang.Validate;
 
+import java.util.LinkedList;
+import java.util.List;
+
 /**
  * Definition of a class.
  *
@@ -11,7 +14,44 @@ import org.apache.commons.lang.Validate;
  * @date 01/01/2025
  */
 public class ClassDefinition extends TypeDefinition {
-
+    private int numberOfFields = 0;
+    private int numberOfMethods = 0;
+    /*
+     * La liste de TOUTES les méthodes de la classe.
+     * Contient donc les méthodes héritées et les méthodes spécifiques
+     * de la classe.
+     *
+     * Par exemple:
+     * class A {
+     *  private int x;
+     *
+     *  public int getX() {
+     *      return x;
+     *  }
+     *
+     *  public void sayHello() {
+     *      println("Hello");
+     *  }
+     * }
+     *
+     * class B extends A {
+     *  private int y;
+     *
+     *  public int getY() {
+     *      return y;
+     *  }
+     *
+     *  public void sayHello() {
+     *      println("Hello from B");
+     *  }
+     *
+     * On aura allMethod de A qui est:
+     * [Object.equals, A.getX, A.sayHello]
+     *
+     * Et pour B:
+     * [Object.equals, A.getX, B.sayHello, B.getY]
+     */
+    LinkedList<MethodDefinition> allMethods;
 
     public void setNumberOfFields(int numberOfFields) {
         this.numberOfFields = numberOfFields;
@@ -39,9 +79,6 @@ public class ClassDefinition extends TypeDefinition {
         return numberOfMethods;
     }
 
-    private int numberOfFields = 0;
-    private int numberOfMethods = 0;
-    
     @Override
     public boolean isClass() {
         return true;
@@ -68,13 +105,25 @@ public class ClassDefinition extends TypeDefinition {
     public ClassDefinition(ClassType type, Location location, ClassDefinition superClass) {
         super(type, location);
         EnvironmentExp parent;
+
+        /* On initialisera à celles de la classe parent à la passe 2 */
+        this.allMethods = new LinkedList<>();
         if (superClass != null) {
             parent = superClass.getMembers();
         } else {
+            /* Cas où on est dans object */
             parent = null;
         }
         members = new EnvironmentExp(parent);
         this.superClass = superClass;
+    }
+
+    public void setParentAllMethods(LinkedList<MethodDefinition> allMethods) {
+        this.allMethods = new LinkedList<>(allMethods);
+    }
+
+    public LinkedList<MethodDefinition> getAllMethods() {
+        return allMethods;
     }
     
 }
