@@ -1,7 +1,9 @@
 package fr.ensimag.deca.tree;
 
 import fr.ensimag.deca.DecacCompiler;
-import fr.ensimag.deca.context.ContextualError;
+import fr.ensimag.deca.context.*;
+import fr.ensimag.deca.tools.SymbolTable;
+import fr.ensimag.ima.pseudocode.Label;
 
 /**
  * Class declaration.
@@ -10,6 +12,16 @@ import fr.ensimag.deca.context.ContextualError;
  * @date 01/01/2025
  */
 public abstract class AbstractDeclClass extends Tree {
+    protected AbstractIdentifier className;
+    protected AbstractIdentifier superClass;
+    protected ClassBody body;
+
+
+    public AbstractDeclClass(AbstractIdentifier className, AbstractIdentifier superClass, ClassBody body) {
+        this.className = className;
+        this.superClass = superClass;
+        this.body = body;
+    }
 
     /**
      * Pass 1 of [SyntaxeContextuelle]. Verify that the class declaration is OK
