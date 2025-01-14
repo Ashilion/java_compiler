@@ -118,4 +118,14 @@ public class DeclClass extends AbstractDeclClass {
         }
     }
 
+    public void codeGenInitMethode(DecacCompiler compiler){
+        compiler.addLabel(this.className.getClassDefinition().getInitLabel());
+        // hum... super class  => Object est nul ?
+        if(superClass != null && this.superClass.getClassDefinition().getSuperClass() != null){
+            compiler.addInstruction(new BSR(this.superClass.getClassDefinition().getInitLabel()));
+        }
+        body.codeGenInit(compiler);
+//        body.codeGenMethods(compiler);
+    }
+
 }

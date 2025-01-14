@@ -71,4 +71,10 @@ public class ListDeclClass extends TreeList<AbstractDeclClass> {
             decl.codeGenMethodTable(compiler);
         }
     }
+
+    public void codeGenInitMethode(DecacCompiler compiler) {
+        for (AbstractDeclClass decl : getList()) {
+            decl.codeGenInitMethode(compiler);
+        }
+    }
 }

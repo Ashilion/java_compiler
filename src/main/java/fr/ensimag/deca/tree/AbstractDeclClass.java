@@ -104,4 +104,6 @@ public abstract class AbstractDeclClass extends Tree {
         return new DeclClass(objectId, null, objectBody);
     }
 
+    protected abstract void codeGenInitMethode(DecacCompiler compiler);
+
 }

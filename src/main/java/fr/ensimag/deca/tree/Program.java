@@ -55,6 +55,10 @@ public class Program extends AbstractProgram {
 
         //ajouter les erreurs après le code d'erreur / créer une classe erreur pour pouvoir quelles erreurs ont été utilisé et donc lesquels placer ?
         compiler.getErrorManager().generateAllErrors(compiler);
+        // Qui génère:
+        //  - le init
+        //  - puis le corps des méthodes
+        classes.codeGenInitMethode(compiler);
     }
 
     @Override
