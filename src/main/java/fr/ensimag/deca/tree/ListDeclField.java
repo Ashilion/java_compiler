@@ -5,6 +5,7 @@ import fr.ensimag.deca.context.ClassDefinition;
 import fr.ensimag.deca.context.ContextualError;
 import fr.ensimag.deca.context.EnvironmentExp;
 import fr.ensimag.deca.tools.IndentPrintStream;
+import fr.ensimag.ima.pseudocode.instructions.RTS;
 
 import java.io.PrintStream;
 
@@ -35,6 +36,13 @@ public class ListDeclField extends TreeList<AbstractDeclField> {
             for (AbstractDeclField i : getList()) {
                 i.prettyPrintChildren(s, prefix);
             }
+    }
+
+    protected void codeGenInit(DecacCompiler compiler) {
+        for (AbstractDeclField i : getList()) {
+            i.codeGenInit(compiler);
+        }
+        compiler.addInstruction(new RTS()); // retourne là où il était avant
     }
 
 }
