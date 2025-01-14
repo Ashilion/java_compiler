@@ -77,7 +77,6 @@ public abstract class AbstractDeclClass extends Tree {
 
         /* On ajoute la méthode à la class Object */
         object.getAllMethods().add(equalsDef);
-        System.out.println(object.getAllMethods());
 
         Identifier objectId = new Identifier(objectSymb);
         objectId.setDefinition(object);
