@@ -30,7 +30,7 @@ public class ErrorManager {
     public void addBOV(AbstractError error, DecacCompiler compiler) {
         if (compiler.getCompilerOptions().getNoCheck()) return;
 
-    compiler.addInstruction(new BOV(error.getLabel(compiler)));
+        compiler.addInstruction(new BOV(error.getLabel(compiler)));
     }
 
     public void addBSR(AbstractError error, DecacCompiler compiler) {
