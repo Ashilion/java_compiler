@@ -88,4 +88,34 @@ public class DeclClass extends AbstractDeclClass {
         body.iterChildren(f);
     }
 
+    @Override
+    protected void codeGenMethodTable(DecacCompiler compiler){
+        compiler.addComment("construction de la table des méthode de " + className.getName());
+
+        // Adresse de la super class
+        if(superClass == null){
+            compiler.addInstruction(new LOAD(new NullOperand(), Register.R0));
+        }
+        else{
+            int superIndex = superClass.getClassDefinition().getIndex();
+            RegisterOffset offsetSuperclass = new RegisterOffset(superIndex, Register.GB);
+            compiler.addInstruction(new LEA(offsetSuperclass, Register.R0));
+        }
+        RegisterOffset offset = new RegisterOffset(this.className.getDefinition().getIndex(), Register.GB);
+        compiler.addInstruction(new STORE(Register.R0,offset));
+
+        // Méthode:
+
+        /* On commence à 1 car le 0 est l'addresse de la super class (cf. ci-dessus) */
+        int compteur = 1;
+        for (MethodDefinition m : className.getClassDefinition().getAllMethods() ){
+            //label de chaque methode
+            int methodIndex = this.className.getDefinition().getIndex() + compteur;
+            RegisterOffset methodOffset = new RegisterOffset(methodIndex, Register.GB);
+            compiler.addInstruction(new LOAD(new LabelOperand(m.getLabel()), Register.R0));
+            compiler.addInstruction(new STORE(Register.R0, methodOffset));
+            compteur++;
+        }
+    }
+
 }
