@@ -1,0 +1,16 @@
+class A{
+
+}
+
+class Y extends A{
+
+}
+class B{
+    A methode(){
+    }
+}
+
+class C extends B{
+    Y methode(){
+    }
+}
