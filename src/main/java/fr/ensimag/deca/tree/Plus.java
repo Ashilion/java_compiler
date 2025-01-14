@@ -66,6 +66,10 @@ public class Plus extends AbstractOpArith {
         KnownValue<Number> leftVal = null;
         KnownValue<Number> rightVal = null;
 
+        if (getLeftOperand().equals(getRightOperand())){ // x+x=2*x
+            return new Multiply(new KnownValue<>(2),getRightOperand());
+        }
+
         if (left != null && left.isKnownValue()) leftVal = (KnownValue<Number>) left;
         if (right != null && right.isKnownValue()) rightVal = (KnownValue<Number>) right;
 
@@ -82,6 +86,25 @@ public class Plus extends AbstractOpArith {
             if (leftVal.getValue().doubleValue()==0) {
                 return getRightOperand();
             }
+            if (getRightOperand() instanceof Plus){ // si la partie inconnue est une addition
+                if (((Plus) getRightOperand()).getRightOperand().tryConstantFolding(compiler)==null){ //on test une commutation
+                    this.replaceChildWith(getLeftOperand(),((Plus) getRightOperand()).getRightOperand());
+                    getRightOperand().replaceChildWith(((Plus) getRightOperand()).getRightOperand(), left);
+                    if (getRightOperand().tryConstantFolding(compiler)==null) { //on test une autre commutation
+                        AbstractExpr nouv = getLeftOperand();
+                        this.replaceChildWith(getLeftOperand(),((Plus) getRightOperand()).getLeftOperand());
+                        getRightOperand().replaceChildWith(((Plus) getRightOperand()).getLeftOperand(), nouv);
+                    }
+                } else if (((Plus) getRightOperand()).getLeftOperand().tryConstantFolding(compiler)==null) {//on test une commutation
+                    this.replaceChildWith(getLeftOperand(),((Plus) getRightOperand()).getLeftOperand());
+                    getRightOperand().replaceChildWith(((Plus) getRightOperand()).getLeftOperand(), left);
+                    if (getRightOperand().tryConstantFolding(compiler)==null) {//on test une autre commutation
+                        AbstractExpr nouv = getLeftOperand();
+                        this.replaceChildWith(getLeftOperand(),((Plus) getRightOperand()).getRightOperand());
+                        getRightOperand().replaceChildWith(((Plus) getRightOperand()).getRightOperand(), nouv);
+                    }
+                }
+            }
 
         }
         /* Cas où seulement la valeur de la partie de droite est connue */
@@ -90,16 +113,35 @@ public class Plus extends AbstractOpArith {
             if (rightVal.getValue().doubleValue()==0) {
                 return getLeftOperand();
             }
+            if (getLeftOperand() instanceof Plus){// si la partie inconnue est une addition
+                if (((Plus) getLeftOperand()).getRightOperand().tryConstantFolding(compiler)==null){//on test une commutation
+                    this.replaceChildWith(getRightOperand(),((Plus) getLeftOperand()).getRightOperand());
+                    getLeftOperand().replaceChildWith(((Plus) getLeftOperand()).getRightOperand(), right);
+                    if (getLeftOperand().tryConstantFolding(compiler)==null) {//on test une autre  commutation
+                        AbstractExpr nouv = getRightOperand();
+                        this.replaceChildWith(getRightOperand(),((Plus) getLeftOperand()).getLeftOperand());
+                        getLeftOperand().replaceChildWith(((Plus) getLeftOperand()).getLeftOperand(), nouv);
+                    }
+                } else if (((Plus) getLeftOperand()).getLeftOperand().tryConstantFolding(compiler)==null) {//on test une commutation
+                    this.replaceChildWith(getRightOperand(),((Plus) getLeftOperand()).getLeftOperand());
+                    getLeftOperand().replaceChildWith(((Plus) getLeftOperand()).getLeftOperand(), right);
+                    if (getLeftOperand().tryConstantFolding(compiler)==null) {//on test une  autre commutation
+                        AbstractExpr nouv = getRightOperand();
+                        this.replaceChildWith(getRightOperand(),((Plus) getLeftOperand()).getRightOperand());
+                        getLeftOperand().replaceChildWith(((Plus) getLeftOperand()).getRightOperand(), nouv);
+                    }
+                }
+            }
 
         }
 
-        if (left != null) {
+        if (getLeftOperand().tryConstantFolding(compiler)!= null) {
             /* On remplace à gauche par la partie connue */
-            replaceChildWith(getLeftOperand(), left);
+            replaceChildWith(getLeftOperand(), getLeftOperand().tryConstantFolding(compiler));
         }
 
-        if (right != null) {
-            replaceChildWith(getRightOperand(), right);
+        if (getRightOperand().tryConstantFolding(compiler) != null) {
+            replaceChildWith(getRightOperand(), getRightOperand().tryConstantFolding(compiler));
         }
 
         /* On ne peut remplacer tout le noeud */
@@ -113,6 +155,7 @@ public class Plus extends AbstractOpArith {
 
     @Override
     public boolean equals(Object obj) {
+        System.out.print("rentrée dans equals");
         if (this == obj) return true;
         if (obj == null || getClass() != obj.getClass()) return false;
         Plus comp = (Plus) obj;
