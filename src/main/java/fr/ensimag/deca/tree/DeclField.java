@@ -4,6 +4,11 @@ import fr.ensimag.deca.DecacCompiler;
 import fr.ensimag.deca.context.*;
 import fr.ensimag.deca.tools.IndentPrintStream;
 import fr.ensimag.deca.tools.SymbolTable;
+import fr.ensimag.ima.pseudocode.GPRegister;
+import fr.ensimag.ima.pseudocode.Register;
+import fr.ensimag.ima.pseudocode.RegisterOffset;
+import fr.ensimag.ima.pseudocode.instructions.LOAD;
+import fr.ensimag.ima.pseudocode.instructions.STORE;
 import org.apache.commons.lang.Validate;
 
 import java.io.PrintStream;
@@ -12,7 +17,7 @@ public class DeclField extends AbstractDeclField{
 
     final private AbstractIdentifier type;
     final private AbstractIdentifier varName;
-    final private AbstractInitialization initialization;
+    private AbstractInitialization initialization;
     final private Visibility visibility;
 
     public DeclField(AbstractIdentifier type, AbstractIdentifier varName, AbstractInitialization initialization, Visibility visibility) {
@@ -98,6 +103,23 @@ public class DeclField extends AbstractDeclField{
 
         /* Pour les warnings */
         if (initialization.exists()) varName.setInitialized();
+        else {
+            if(declaredType.isInt()) {
+                initialization = new Initialization(new IntLiteral(0));
+            }
+            else if(declaredType.isFloat()) {
+                initialization = new Initialization(new FloatLiteral(0));
+            }
+            else if(declaredType.isClass()) {
+                initialization = new Initialization(new Null());
+            }
+            else{
+                throw new ContextualError(
+                        "Impossible to initialize "+ this.varName.getName()+" with " + declaredType.getName(),
+                        this.getLocation());
+            }
+            initialization.verifyInitialization(compiler, declaredType, localEnv, currentClass);
+        }
 
         /*
          * On essaie d'ajouter la variable au contexte courant en vérifiant qu'une variable du même nom
@@ -115,7 +137,11 @@ public class DeclField extends AbstractDeclField{
     }
 
     @Override
-    public void codeGenDeclField(DecacCompiler compiler) {
-        throw new UnsupportedOperationException("Not supported yet.");
+    public void codeGenInit(DecacCompiler compiler) {
+        initialization.codeGenInitialization(compiler);
+        GPRegister reg = compiler.getRegisterManager().popRegister();
+        compiler.addInstruction(new LOAD(new RegisterOffset(-2, Register.LB), Register.R0));
+        compiler.addInstruction(new STORE(reg, new RegisterOffset(this.varName.getDefinition().getIndex(), Register.R0)));
+        compiler.getRegisterManager().switchPoppedRegisters();
     }
 }
