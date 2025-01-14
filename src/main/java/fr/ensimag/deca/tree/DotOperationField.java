@@ -59,17 +59,21 @@ public class DotOperationField extends AbstractDotOperation {
 
     @Override
     public void decompile(IndentPrintStream s) {
-        throw new UnsupportedOperationException("Not supported yet.");
+        object.decompile(s);
+        s.print(".");
+        field.decompile(s);
     }
 
     @Override
     protected void prettyPrintChildren(PrintStream s, String prefix) {
-        throw new UnsupportedOperationException("Not supported yet.");
+        object.prettyPrintChildren(s,prefix);
+        field.prettyPrintChildren(s,prefix);
     }
 
     @Override
     protected void iterChildren(TreeFunction f) {
-        throw new UnsupportedOperationException("Not supported yet.");
+        object.iterChildren(f);
+        field.iterChildren(f);
     }
 
     @Override

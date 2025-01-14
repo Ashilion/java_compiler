@@ -66,17 +66,26 @@ public class DotOperationMethod extends AbstractDotOperation {
 
     @Override
     public void decompile(IndentPrintStream s) {
-        throw new UnsupportedOperationException("Not supported yet.");
+        object.decompile(s);
+        s.print('.');
+        method.decompile(s);
+        s.print('(');
+        methodArgs.decompile(s);
+        s.print(')');
     }
 
     @Override
     protected void prettyPrintChildren(PrintStream s, String prefix) {
-        throw new UnsupportedOperationException("Not supported yet.");
+        object.prettyPrintChildren(s,prefix);
+        method.prettyPrintChildren(s,prefix);
+        methodArgs.prettyPrintChildren(s,prefix);
     }
 
     @Override
     protected void iterChildren(TreeFunction f) {
-        throw new UnsupportedOperationException("Not supported yet.");
+        object.iterChildren(f);
+        method.iterChildren(f);
+        methodArgs.iterChildren(f);
     }
 
     @Override
