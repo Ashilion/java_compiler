@@ -32,4 +32,64 @@ public abstract class AbstractDeclClass extends Tree {
     protected abstract void verifyClassBody(DecacCompiler compiler)
             throws ContextualError;
 
+    protected void setIndex(int index){
+        assert index>=0;
+        this.className.getDefinition().setIndex(index);
+    }
+
+    protected int getIndex(){
+        return this.className.getDefinition().getIndex();
+    }
+
+
+    protected abstract void codeGenMethodTable(DecacCompiler compiler);
+
+    public static AbstractDeclClass createObject(DecacCompiler compiler) {
+        /* On créé la définition de la class Object */
+        SymbolTable.Symbol objectSymb = compiler.symbolTable.create("Object");
+        TypeDefinition objectType = compiler.environmentType.getTypeDefinition(objectSymb);
+        ClassType classType = (ClassType) objectType.getType();
+        ClassDefinition object = classType.getDefinition();
+
+        /* On créé la définition de la méthod equals */
+        Signature equalsSignature = new Signature();
+        equalsSignature.add(objectType.getType());
+        SymbolTable.Symbol boolSymb = compiler.symbolTable.create("boolean");
+        MethodDefinition equalsDef = new MethodDefinition(
+                compiler.environmentType.getTypeDefinition(boolSymb).getType(),
+                Location.BUILTIN,
+                equalsSignature,
+                1
+        );
+        equalsDef.setLabel(new Label("code.object.equals"));
+
+        /* On ajoute la méthode à la class Object */
+        object.getAllMethods().add(equalsDef);
+        System.out.println(object.getAllMethods());
+
+        Identifier objectId = new Identifier(objectSymb);
+        objectId.setDefinition(object);
+
+        Identifier boolId = new Identifier(boolSymb);
+        Identifier equalsId = new Identifier(compiler.createSymbol("equals"));
+
+        Identifier otherId = new Identifier(compiler.symbolTable.create("other"));
+        Param other = new Param(objectId, otherId);
+        ListParam parametres = new ListParam();
+        parametres.add(other);
+        DeclMethod equalsMethod = new DeclMethod(
+                boolId,
+                equalsId,
+                parametres,
+
+                // ToDo: le vrai code de equals
+                new ListDeclVar(),
+                new ListInst()
+        );
+        ListDeclMethod objectMethods = new ListDeclMethod();
+        objectMethods.add(equalsMethod);
+        ClassBody objectBody = new ClassBody(new ListDeclField(),objectMethods);
+        return new DeclClass(objectId, null, objectBody);
+    }
+
 }
