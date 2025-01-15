@@ -24,13 +24,13 @@ public class Param extends Tree{
         this.identifier = identifier;
     }
 
-    public void verifyParamMember(DecacCompiler compiler) throws ContextualError {
+    public void verifyParamMember(DecacCompiler compiler, int offset) throws ContextualError {
         Type declaredType = type.verifyType(compiler);
         if(declaredType.isVoid()){
             throw new ContextualError("Type of parameters cannot be void",this.getLocation());
         }
         ParamDefinition def = new ParamDefinition(declaredType, getLocation());
-
+        def.setOffset(offset);
         identifier.setDefinition(def);
     }
 

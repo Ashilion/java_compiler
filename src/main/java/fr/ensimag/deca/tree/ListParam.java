@@ -10,17 +10,17 @@ import java.io.PrintStream;
 public class ListParam extends TreeList<Param> {
 
     public void verifyListParamMembers(DecacCompiler compiler) throws ContextualError {
+        int debut_offset = -3;
         for (Param p : getList()){
-            p.verifyParamMember(compiler);
+            p.verifyParamMember(compiler, debut_offset--);
         }
     }
 
-    public EnvironmentExp verifyParameters(DecacCompiler compiler) throws ContextualError {
-        EnvironmentExp res = new EnvironmentExp(null);
+    public void verifyParameters(DecacCompiler compiler, EnvironmentExp paramEnv) throws ContextualError {
+
         for (Param p : getList()){
-            p.verifyParam(compiler, res);
+            p.verifyParam(compiler, paramEnv);
         }
-        return res;
     }
 
     @Override

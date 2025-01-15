@@ -74,6 +74,7 @@ public abstract class AbstractDeclClass extends Tree {
                 1
         );
         equalsDef.setLabel(new Label("code.object.equals"));
+        equalsDef.setLabelFin(new Label("fin.object.equals"));
 
         /* On ajoute la méthode à la class Object */
         object.getAllMethods().add(equalsDef);
@@ -85,6 +86,7 @@ public abstract class AbstractDeclClass extends Tree {
         Identifier equalsId = new Identifier(compiler.createSymbol("equals"));
 
         Identifier otherId = new Identifier(compiler.symbolTable.create("other"));
+        equalsId.setDefinition(equalsDef);
         Param other = new Param(objectId, otherId);
         ListParam parametres = new ListParam();
         parametres.add(other);

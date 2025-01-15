@@ -95,7 +95,7 @@ public class DeclField extends AbstractDeclField{
         if(declaredType.isVoid()){
             throw new ContextualError("Type of variable cannot be void",this.getLocation());
         }
-        FieldDefinition def = new FieldDefinition(declaredType, getLocation(), visibility, currentClass, currentClass.getNumberOfFields());
+        FieldDefinition def = new FieldDefinition(declaredType, getLocation(), visibility, currentClass, currentClass.getTotalNumberOfFields() + 1);
         varName.setDefinition(def);
 
         /* On vérifie l'initialisation */
@@ -150,7 +150,7 @@ public class DeclField extends AbstractDeclField{
         initialization.codeGenInitialization(compiler);
         GPRegister reg = compiler.getRegisterManager().popRegister();
         compiler.addInstruction(new LOAD(new RegisterOffset(-2, Register.LB), Register.R0));
-        compiler.addInstruction(new STORE(reg, new RegisterOffset(this.varName.getDefinition().getIndex(), Register.R0)));
+        compiler.addInstruction(new STORE(reg, new RegisterOffset(this.varName.getFieldDefinition().getIndex(), Register.R0)));
         compiler.getRegisterManager().switchPoppedRegisters();
     }
 }

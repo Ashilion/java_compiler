@@ -55,17 +55,17 @@ public class Program extends AbstractProgram {
         compiler.addInstruction(new HALT());
 
         //ajouter les erreurs après le code d'erreur / créer une classe erreur pour pouvoir quelles erreurs ont été utilisé et donc lesquels placer ?
-        compiler.getErrorManager().generateAllErrors(compiler);
         // Qui génère:
         //  - le init
         //  - puis le corps des méthodes
         classes.codeGenInitMethode(compiler);
 
-        // TODO: temporaire le temps d'avoir le code de equals
-        if (classes != null && !classes.isEmpty()) {
-            compiler.addLabel(new Label("code.object.equals"));
-            compiler.addInstruction(new HALT());
-        }
+        compiler.getErrorManager().generateAllErrors(compiler);
+//        // TODO: temporaire le temps d'avoir le code de equals
+//        if (classes != null && !classes.isEmpty()) {
+//            compiler.addLabel(new Label("code.object.equals"));
+//            compiler.addInstruction(new HALT());
+//        }
     }
 
     @Override

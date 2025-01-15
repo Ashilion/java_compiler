@@ -241,9 +241,9 @@ public class DecacCompiler {
         }
         assert(prog.checkAllDecorations());
 
-        addComment("start main program");
+        addComment("start program");
         prog.codeGenProgram(this);
-        addComment("end main program");
+        addComment("end program");
 
         registerManager.checkNoLeak();
         LOG.debug("Generated assembly code:" + nl + program.display());

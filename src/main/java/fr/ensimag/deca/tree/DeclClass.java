@@ -62,7 +62,9 @@ public class DeclClass extends AbstractDeclClass {
     @Override
         protected void verifyClassMembers(DecacCompiler compiler)
             throws ContextualError {
-        body.verifyClassMembers(compiler,this.className.getClassDefinition());
+        ClassDefinition selfDef = this.className.getClassDefinition();
+        selfDef.setParentAllMethods(selfDef.getSuperClass().getAllMethods());
+        body.verifyClassMembers(compiler, selfDef);
     }
     
     @Override
@@ -108,6 +110,8 @@ public class DeclClass extends AbstractDeclClass {
         for (MethodDefinition m : className.getClassDefinition().getAllMethods() ){
             //label de chaque methode
             int methodIndex = this.className.getDefinition().getIndex() + compteur;
+            m.setOffsetTable(compteur);
+            System.out.println(className.getName() + " " + m.getLabel() + " a l'idx " + compteur);
             RegisterOffset methodOffset = new RegisterOffset(methodIndex, Register.GB);
             compiler.addInstruction(new LOAD(new LabelOperand(m.getLabel()), Register.R0));
             compiler.addInstruction(new STORE(Register.R0, methodOffset));
@@ -118,10 +122,11 @@ public class DeclClass extends AbstractDeclClass {
     public void codeGenInitMethode(DecacCompiler compiler){
         compiler.addLabel(this.className.getClassDefinition().getInitLabel());
         // hum... super class  => Object est nul ?
+
         if(superClass != null && this.superClass.getClassDefinition().getSuperClass() != null){
             /* On doit charger la self ref car BSR va augmenter la pile */
             RegisterOffset self = new RegisterOffset(-2, Register.LB);
-            GPRegister reg = compiler.getRegisterManager().getAvailableRegister();
+            GPRegister reg = Register.R0;
             compiler.addInstruction(new LOAD(self, reg));
 
             /* Pour l'instant très couteux */
@@ -133,7 +138,7 @@ public class DeclClass extends AbstractDeclClass {
         }
 
         body.codeGenInit(compiler);
-//        body.codeGenMethods(compiler);
+        body.codeGenMethods(compiler);
     }
 
 }

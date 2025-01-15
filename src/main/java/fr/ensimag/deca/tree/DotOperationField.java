@@ -72,7 +72,7 @@ public class DotOperationField extends AbstractDotOperation {
 
         if (!compiler.getCompilerOptions().getNoCheck()) {
             compiler.addInstruction(new CMP(new NullOperand(), reg));
-            compiler.getErrorManager().addBOV(NullDerefError.getInstance(), compiler);
+            compiler.getErrorManager().addBEQ(NullDerefError.getInstance(), compiler);
         }
 
         /* On accède au field concerné */
@@ -101,7 +101,7 @@ public class DotOperationField extends AbstractDotOperation {
             compiler.addInstruction(new LOAD(objAdr, tempReg));
             if (!compiler.getCompilerOptions().getNoCheck()) {
                 compiler.addInstruction(new CMP(new NullOperand(), tempReg));
-                compiler.getErrorManager().addBOV(NullDerefError.getInstance(), compiler);
+                compiler.getErrorManager().addBEQ(NullDerefError.getInstance(), compiler);
             }
         }
     }

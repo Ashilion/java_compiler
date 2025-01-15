@@ -79,14 +79,13 @@ public class DeclMethod extends AbstractDeclMethod{
             throw new ContextualError("Cannot redefine method in the same class", getLocation());
         }
 
-        ClassDefinition parent = currentClass.getSuperClass();
         //vérification dans les parents si la methode est redéfinie ou non
         Signature signature = new Signature();
         for(Param p : this.listParam.getList()){
             signature.add(p.getIdentifier().getDefinition().getType());
         }
 
-        currentClass.setParentAllMethods(parent.getAllMethods());
+        ClassDefinition parent = currentClass.getSuperClass();
 
         //on crée la nouvelle méthode définition
         MethodDefinition methDef = new MethodDefinition(declaredReturnType, getLocation(), signature, currentClass.getNumberOfMethods() );
