@@ -32,7 +32,7 @@ public class DeclField extends AbstractDeclField{
 
     @Override
     public void decompile(IndentPrintStream s) {
-        s.print(String.valueOf(this.visibility).toLowerCase());
+        s.print(String.valueOf(this.visibility).equalsIgnoreCase("public") ? "" :String.valueOf(this.visibility).toLowerCase() );
         s.print(" ");
         type.decompile(s);
         s.print(" ");
@@ -108,16 +108,19 @@ public class DeclField extends AbstractDeclField{
                 IntLiteral val = new IntLiteral(0);
                 val.verifyExpr(compiler, localEnv, currentClass);
                 initialization = new Initialization(val);
+                initialization.setLocation(this.getLocation());
             }
             else if(declaredType.isFloat()) {
                 FloatLiteral val = new FloatLiteral(0);
                 val.verifyExpr(compiler, localEnv, currentClass);
                 initialization = new Initialization(val);
+                initialization.setLocation(this.getLocation());
             }
             else if(declaredType.isClass()) {
                 Null val = new Null();
-                val.verifyExpr(compiler, localEnv, currentClass);
+                val.setType(declaredType);
                 initialization = new Initialization(val);
+                initialization.setLocation(this.getLocation());
             }
             else{
                 throw new ContextualError(
