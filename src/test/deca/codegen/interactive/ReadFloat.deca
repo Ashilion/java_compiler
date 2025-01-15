@@ -2,7 +2,7 @@
 //    affichage après un readint
 //
 // Resultats:
-//    4
+//    4.00000e+00
 //
 // Historique:
 //    cree le 19/12/2024
@@ -11,6 +11,6 @@
 //    1.5
 
 {
-    int x = 2.5+readFloat();
+   float x = 2.5 + readFloat();
    println(x);
 }
