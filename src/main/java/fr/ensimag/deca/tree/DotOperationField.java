@@ -78,7 +78,32 @@ public class DotOperationField extends AbstractDotOperation {
         /* On accède au field concerné */
         RegisterOffset fieldAdr = new RegisterOffset(field.getDefinition().getIndex(), reg);
         compiler.addInstruction(new LOAD(fieldAdr, reg));
-        compiler.getRegisterManager().switchPoppedRegisters();
+    }
+
+
+    /**
+     * Génère l'adresse de l'objet et la place dans un registre.
+     * Par exemple pour:
+     * Foo foo = new Foo();
+     * foo.x = 3;
+     * <p>
+     * On va charger 1(LB) dans un registre
+     *
+     * @param compiler
+     */
+    @Override
+    public void gencodeAdress(DecacCompiler compiler) {
+        if (object.isAffectable()) {
+            AbstractIdentifier obId = (AbstractIdentifier) object;
+            DAddr objAdr = obId.getAdress();
+
+            GPRegister tempReg = compiler.getRegisterManager().getAvailableRegister();
+            compiler.addInstruction(new LOAD(objAdr, tempReg));
+            if (!compiler.getCompilerOptions().getNoCheck()) {
+                compiler.addInstruction(new CMP(new NullOperand(), tempReg));
+                compiler.getErrorManager().addBOV(NullDerefError.getInstance(), compiler);
+            }
+        }
     }
 
     @Override
@@ -105,9 +130,12 @@ public class DotOperationField extends AbstractDotOperation {
         field.iterChildren(f);
     }
 
-    @Override
-    public DAddr getAdress() {
-        throw new UnsupportedOperationException("Not supported yet.");
+    public AbstractExpr getObject() {
+        return object;
+    }
+
+    public AbstractIdentifier getField() {
+        return field;
     }
 
     @Override
