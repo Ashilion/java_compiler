@@ -1,18 +1,24 @@
 package fr.ensimag.deca.tree;
 
 import fr.ensimag.deca.DecacCompiler;
+import fr.ensimag.deca.codegen.RegisterManager;
 import fr.ensimag.deca.context.ClassDefinition;
 import fr.ensimag.deca.context.ContextualError;
 import fr.ensimag.deca.context.EnvironmentExp;
 import fr.ensimag.deca.context.Type;
 import fr.ensimag.deca.tools.IndentPrintStream;
+import fr.ensimag.ima.pseudocode.GPRegister;
+import fr.ensimag.ima.pseudocode.Label;
+import fr.ensimag.ima.pseudocode.Register;
+import fr.ensimag.ima.pseudocode.instructions.BRA;
+import fr.ensimag.ima.pseudocode.instructions.LOAD;
 
 import java.io.PrintStream;
 
 public class Return extends AbstractReturn{
     private AbstractExpr returnExpr;
 
-
+    private Label jumpLabel;
     protected void verifyInst(DecacCompiler compiler, EnvironmentExp localEnv, ClassDefinition currentClass, Type returnType) throws ContextualError {
         if(currentClass == null) {
             throw new ContextualError("Cant use return in main", getLocation());
@@ -22,6 +28,7 @@ public class Return extends AbstractReturn{
             throw new ContextualError("Cant use return in a void method", getLocation());
         }
         else {
+            jumpLabel = currentClass.getCurrentEndMethodLabel();
             //todo refactor avec RValue
             //returnExpr.verifyRValue(compiler, localEnv, currentClass, returnType);
             Type expType = returnExpr.verifyExpr(compiler, localEnv, currentClass);
@@ -68,4 +75,16 @@ public class Return extends AbstractReturn{
     protected void prettyPrintChildren(PrintStream s, String prefix) {
         returnExpr.prettyPrintChildren(s, prefix);
     }
+
+    @Override
+    protected void codeGenInst(DecacCompiler compiler) {
+        returnExpr.codeGenInst(compiler);
+        //il faut charger la valeur de retour dans r0
+        GPRegister reg  = compiler.getRegisterManager().popRegister();
+        compiler.addInstruction(new LOAD(reg, Register.R0));
+        compiler.getRegisterManager().switchPoppedRegisters();
+
+        compiler.addInstruction(new BRA(jumpLabel));
+    }
+
 }
