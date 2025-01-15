@@ -4,10 +4,8 @@ import fr.ensimag.deca.DecacCompiler;
 import fr.ensimag.deca.context.*;
 import fr.ensimag.deca.tools.IndentPrintStream;
 import fr.ensimag.ima.pseudocode.*;
-import fr.ensimag.ima.pseudocode.instructions.BSR;
-import fr.ensimag.ima.pseudocode.instructions.LEA;
-import fr.ensimag.ima.pseudocode.instructions.LOAD;
-import fr.ensimag.ima.pseudocode.instructions.STORE;
+import fr.ensimag.ima.pseudocode.instructions.*;
+
 import java.io.PrintStream;
 
 /**
@@ -121,8 +119,19 @@ public class DeclClass extends AbstractDeclClass {
         compiler.addLabel(this.className.getClassDefinition().getInitLabel());
         // hum... super class  => Object est nul ?
         if(superClass != null && this.superClass.getClassDefinition().getSuperClass() != null){
+            /* On doit charger la self ref car BSR va augmenter la pile */
+            RegisterOffset self = new RegisterOffset(-2, Register.LB);
+            GPRegister reg = compiler.getRegisterManager().getAvailableRegister();
+            compiler.addInstruction(new LOAD(self, reg));
+
+            /* Pour l'instant très couteux */
+            compiler.getRegisterManager().contextSwitchStart();
+            compiler.addInstruction(new PUSH(reg));
             compiler.addInstruction(new BSR(this.superClass.getClassDefinition().getInitLabel()));
+            compiler.addInstruction(new SUBSP(1));
+            compiler.getRegisterManager().contextSwitchEnd();
         }
+
         body.codeGenInit(compiler);
 //        body.codeGenMethods(compiler);
     }
