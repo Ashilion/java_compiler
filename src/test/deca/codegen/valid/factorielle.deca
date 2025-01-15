@@ -3,7 +3,8 @@ class Factorielle{
         if(x<=1){
             return 1;
         }
-        return x*(x-1);
+        int factoMoinsUn;// = this.calcul(x-1);
+        return x*factoMoinsUn;
     }
 }
 
