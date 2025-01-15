@@ -5,10 +5,9 @@ import fr.ensimag.deca.context.Type;
 import fr.ensimag.deca.DecacCompiler;
 import fr.ensimag.deca.context.ClassDefinition;
 import fr.ensimag.deca.context.ContextualError;
-import fr.ensimag.deca.context.Definition;
 import fr.ensimag.deca.context.EnvironmentExp;
 import fr.ensimag.ima.pseudocode.GPRegister;
-import fr.ensimag.ima.pseudocode.Register;
+import fr.ensimag.ima.pseudocode.RegisterOffset;
 import fr.ensimag.ima.pseudocode.instructions.STORE;
 
 /**
@@ -34,13 +33,13 @@ public class Assign extends AbstractBinaryExpr {
     private boolean isExpr = true;
 
     @Override
-    public AbstractLValue getLeftOperand() {
+    public AbstractIdentifier getLeftOperand() {
         // The cast succeeds by construction, as the leftOperand has been set
         // as an AbstractLValue by the constructor.
-        return (AbstractLValue)super.getLeftOperand();
+        return (AbstractIdentifier)super.getLeftOperand();
     }
 
-    public Assign(AbstractLValue leftOperand, AbstractExpr rightOperand) {
+    public Assign(AbstractIdentifier leftOperand, AbstractExpr rightOperand) {
         super(leftOperand, rightOperand);
     }
 
@@ -86,17 +85,53 @@ public class Assign extends AbstractBinaryExpr {
 
     @Override
     protected void codeGenInst(DecacCompiler compiler) {
-        /* On génère la partie droite */
-        getRightOperand().codeGenInst(compiler);
-
         /* On stocke à l'adresse de la l-value */
         RegisterManager regManager = compiler.getRegisterManager();
-        GPRegister reg = isExpr ? regManager.peekRegister() : regManager.popRegister();
-        compiler.addInstruction(new STORE(
-                reg,
-                getLeftOperand().getAdress()
-        ));
-        compiler.getRegisterManager().switchPoppedRegisters();
+        if (!getLeftOperand().isDotOperation()) {
+            /* On génère la partie droite */
+            getRightOperand().codeGenInst(compiler);
+            GPRegister reg = isExpr ? regManager.peekRegister() : regManager.popRegister();
+
+            compiler.addInstruction(new STORE(
+                    reg,
+                    getLeftOperand().getAdress()
+            ));
+            compiler.getRegisterManager().switchPoppedRegisters();
+        } else {
+            DotOperationField dotOp = (DotOperationField) getLeftOperand();
+            int fieldIdx = dotOp.getField().getFieldDefinition().getIndex();
+
+            GPRegister reg;
+            GPRegister adrReg;
+
+            /*
+             * On change l'ordre des opérations en fonction de si l'affectation est:
+             * c.x = 3
+             * vs
+             * c.x = autre_var = ... = 3
+             */
+            if (isExpr) {
+                /* On génère la partie droite */
+                getRightOperand().codeGenInst(compiler);
+                reg = regManager.peekRegister();
+
+                /* Puis l'adresse du field */
+                dotOp.gencodeAdress(compiler);
+                adrReg = compiler.getRegisterManager().popRegister();
+            } else {
+                /* On commence par l'adresse du field */
+                dotOp.gencodeAdress(compiler);
+                adrReg = compiler.getRegisterManager().peekRegister();
+
+                /* Puis on génère la partie droite */
+                getRightOperand().codeGenInst(compiler);
+                reg = regManager.popRegister();
+            }
+
+            RegisterOffset fieldAdr = new RegisterOffset(fieldIdx, adrReg);
+            compiler.addInstruction(new STORE(reg, fieldAdr));
+            compiler.getRegisterManager().switchPoppedRegisters();
+        }
     }
 
 
