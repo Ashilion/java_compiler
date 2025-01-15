@@ -89,6 +89,11 @@ public class DotOperationField extends AbstractDotOperation {
     }
 
     @Override
+    boolean isAffectable() {
+        return object.isAffectable();
+    }
+
+    @Override
     protected void prettyPrintChildren(PrintStream s, String prefix) {
         object.prettyPrintChildren(s,prefix);
         field.prettyPrintChildren(s,prefix);

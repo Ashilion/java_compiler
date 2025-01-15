@@ -38,6 +38,11 @@ public class Identifier extends AbstractIdentifier {
     }
 
     @Override
+    boolean isAffectable() {
+        return true;
+    }
+
+    @Override
     public Definition getDefinition() {
         return definition;
     }
