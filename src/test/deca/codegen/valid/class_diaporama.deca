@@ -13,3 +13,16 @@ class Point3D extends Point2D {
 
     }
 }
+
+{
+    Point2D p1, p2;
+    Point3D p3;
+
+    p1 = new Point2D();
+    p1.diag(1);
+
+    p3 = new Point3D();
+    p3.diag(2);
+
+    println("p3.z =", p3.z);
+}

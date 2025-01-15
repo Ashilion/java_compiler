@@ -1,0 +1,11 @@
+class A{
+    int returnParam(int x){
+        int a = x;
+        return a;
+    }
+}
+
+{
+    A a = new A();
+    println(a.returnParam(8));
+}

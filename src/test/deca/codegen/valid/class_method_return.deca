@@ -1,0 +1,9 @@
+class A{
+    float return2(){
+        return 2.0+2.0;
+    }
+}
+
+{
+
+}

@@ -1,0 +1,11 @@
+class A{
+    int getTwo(){
+        return 2;
+    }
+}
+
+class B extends A{
+    int getTwo(){
+        return 3;
+    }
+}

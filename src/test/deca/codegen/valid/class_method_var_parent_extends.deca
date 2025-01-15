@@ -1,0 +1,15 @@
+class B {
+
+}
+
+class A extends B{
+    int x = 2;
+    int returnParam(){
+        return x;
+    }
+}
+
+{
+    A a = new A();
+    println(a.returnParam());
+}
