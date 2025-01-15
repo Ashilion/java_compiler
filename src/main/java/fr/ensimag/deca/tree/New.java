@@ -45,8 +45,8 @@ public class New extends AbstractExpr {
         GPRegister resReg = compiler.getRegisterManager().getAvailableRegister();
 
         compiler.addInstruction(new NEW(allocSize, resReg));
-        RegisterOffset self = new RegisterOffset(classDef.getIndex(), Register.GB);
-        compiler.addInstruction(new LEA(self, Register.R0));
+        RegisterOffset selfMethods = new RegisterOffset(classDef.getIndex(), Register.GB);
+        compiler.addInstruction(new LEA(selfMethods, Register.R0), "R0 <- table des méthodes de " + className.getName());
 
         RegisterOffset selfAdress = new RegisterOffset(0, resReg);
         compiler.addInstruction(new STORE(Register.R0, selfAdress));
