@@ -10,11 +10,13 @@ import fr.ensimag.ima.pseudocode.Register;
 import fr.ensimag.ima.pseudocode.instructions.INT;
 
 /**
- * Conversion of a float into an int. Used for implicit conversions.
+ * Conversion of a float into an int. Used for explicit conversions.
  * 
  * @author gl52
  * @date 06/01/2025
  */
+
+// ToDo: ne pas le supprimer on en aura besoin pour (int) x avec x float
 public class ConvInt extends AbstractUnaryExpr {
     public ConvInt(AbstractExpr operand) {
         super(operand);
