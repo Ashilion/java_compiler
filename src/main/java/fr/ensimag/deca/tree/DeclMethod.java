@@ -169,5 +169,6 @@ public class DeclMethod extends AbstractDeclMethod{
         compiler.getRegisterManager().contextSwitchEnd();
         compiler.addInstruction(new RTS());
 
+        compiler.getRegisterManager().checkNoLeak(methodName.getName().getName());
     }
 }
