@@ -48,6 +48,10 @@ public abstract class AbstractIdentifier extends AbstractLValue {
         initialized = true;
     }
 
+    public boolean isDotOperation() {
+        return false;
+    }
+
     /**
      * Like {@link #getDefinition()}, but works only if the definition is a
      * ClassDefinition.

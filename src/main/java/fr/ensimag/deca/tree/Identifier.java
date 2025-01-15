@@ -244,8 +244,13 @@ public class Identifier extends AbstractIdentifier {
         }
         throw new DecacInternalError("getAdress() pour " + definition.getNature() + " pas implémenté");
     }
-    
-    
+
+    @Override
+    public void gencodeAdress(DecacCompiler compiler) {
+
+    }
+
+
     private Definition definition;
 
 
