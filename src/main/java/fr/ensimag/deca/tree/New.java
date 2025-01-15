@@ -41,7 +41,7 @@ public class New extends AbstractExpr {
         ClassDefinition classDef = className.getClassDefinition();
 
         /* +1 pour la self reference */
-        int allocSize = classDef.getNumberOfFields() + 1;
+        int allocSize = classDef.getTotalNumberOfFields() + 1;
         GPRegister resReg = compiler.getRegisterManager().getAvailableRegister();
 
         compiler.addInstruction(new NEW(allocSize, resReg));

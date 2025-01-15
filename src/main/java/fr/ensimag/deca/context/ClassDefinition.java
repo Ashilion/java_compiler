@@ -72,6 +72,12 @@ public class ClassDefinition extends TypeDefinition {
         return numberOfFields;
     }
 
+    public int getTotalNumberOfFields() {
+        if (superClass == null) return this.numberOfFields;
+
+        return superClass.getTotalNumberOfFields() + this.numberOfFields;
+    }
+
     public void incNumberOfFields() {
         this.numberOfFields++;
     }
