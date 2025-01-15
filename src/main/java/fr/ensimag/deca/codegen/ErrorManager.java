@@ -24,9 +24,11 @@ public class ErrorManager {
     public void generateAllErrors(DecacCompiler compiler) {
         if (compiler.getCompilerOptions().getNoCheck()) return;
 
-        compiler.addComment("Execution errors");
-        for (AbstractError error : setUsedErrors) {
-            error.genCode(compiler);
+        if(!setUsedErrors.isEmpty()) {
+            compiler.addComment("Execution errors");
+            for (AbstractError error : setUsedErrors) {
+                error.genCode(compiler);
+            }
         }
     }
 
