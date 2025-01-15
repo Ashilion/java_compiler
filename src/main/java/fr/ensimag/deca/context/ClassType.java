@@ -53,7 +53,7 @@ public class ClassType extends Type {
 
     @Override
     public boolean sameType(Type otherType) {
-        return getName().equals(otherType.getName());
+        return getName().equals(otherType.getName()) || otherType.isClassOrNull();
     }
 
     /**
