@@ -11,6 +11,11 @@ import org.apache.commons.lang.Validate;
  * @date 01/01/2025
  */
 public class MethodDefinition extends ExpDefinition {
+    private final Signature signature;
+    private Label label;
+    private Label labelFin;
+    private int index;
+    private int offsetTable;
 
     @Override
     public boolean isMethod() {
@@ -40,7 +45,13 @@ public class MethodDefinition extends ExpDefinition {
         return index;
     }
 
-    private int index;
+    public int getOffsetTable(){
+        return offsetTable;
+    }
+
+    public void setOffsetTable(int offsetTable) {
+        this.offsetTable = offsetTable;
+    }
 
     @Override
     public MethodDefinition asMethodDefinition(String errorMessage, Location l)
@@ -48,10 +59,7 @@ public class MethodDefinition extends ExpDefinition {
         return this;
     }
 
-    private final Signature signature;
-    private Label label;
-    private Label labelFin;
-    
+
     /**
      * 
      * @param type Return type of the method
