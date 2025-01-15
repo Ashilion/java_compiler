@@ -39,10 +39,15 @@ public class EnvironmentType {
         STRING = new StringType(stringSymb);
         // not added to envTypes, it's not visible for the user.
 
+        Symbol nullSymb = compiler.createSymbol("null");
+        NULL = new NullType(nullSymb);
+        envTypes.put(nullSymb, new TypeDefinition(NULL, Location.BUILTIN));
+
         //TODO ajouter la method equals a Object
         Symbol objectSymb = compiler.createSymbol("Object");
         ClassType objectClass = new ClassType(objectSymb, Location.BUILTIN, null);
         envTypes.put(objectSymb, objectClass.getDefinition());
+
     }
 
     private final Map<Symbol, TypeDefinition> envTypes;
@@ -79,4 +84,5 @@ public class EnvironmentType {
     public final FloatType   FLOAT;
     public final StringType  STRING;
     public final BooleanType BOOLEAN;
+    public final NullType    NULL;
 }

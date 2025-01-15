@@ -105,13 +105,19 @@ public class DeclField extends AbstractDeclField{
         if (initialization.exists()) varName.setInitialized();
         else {
             if(declaredType.isInt()) {
-                initialization = new Initialization(new IntLiteral(0));
+                IntLiteral val = new IntLiteral(0);
+                val.verifyExpr(compiler, localEnv, currentClass);
+                initialization = new Initialization(val);
             }
             else if(declaredType.isFloat()) {
-                initialization = new Initialization(new FloatLiteral(0));
+                FloatLiteral val = new FloatLiteral(0);
+                val.verifyExpr(compiler, localEnv, currentClass);
+                initialization = new Initialization(val);
             }
             else if(declaredType.isClass()) {
-                initialization = new Initialization(new Null());
+                Null val = new Null();
+                val.verifyExpr(compiler, localEnv, currentClass);
+                initialization = new Initialization(val);
             }
             else{
                 throw new ContextualError(
