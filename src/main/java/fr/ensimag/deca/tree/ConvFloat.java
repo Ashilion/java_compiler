@@ -21,7 +21,6 @@ public class ConvFloat extends AbstractUnaryExpr {
     public ConvFloat(AbstractExpr operand) {
         super(operand);
     }
-
     @Override
     public Type verifyExpr(DecacCompiler compiler, EnvironmentExp localEnv,
             ClassDefinition currentClass) {
@@ -67,6 +66,18 @@ public class ConvFloat extends AbstractUnaryExpr {
     @Override
     protected String getOperatorName() {
         return "/* conv float */";
+    }
+
+    @Override
+    public boolean equals(Object obj) {
+        System.out.print("equals convfloat");
+        if (this == obj) return true;
+        if (obj == null || getClass() != obj.getClass()) return false;
+        ConvFloat comp = (ConvFloat) obj;
+        if (getOperatorName().equals(comp.getOperatorName())) {
+            return this.getOperand().equals((comp.getOperand()));
+        }
+        return false;
     }
 
 }

@@ -59,10 +59,23 @@ public class ConvInt extends AbstractUnaryExpr {
         return new KnownValue<Integer>(value.getValue().intValue());
     }
 
+    @Override
+    public boolean equals(Object obj) {
+        System.out.print("equals convint");
+        if (this == obj) return true;
+        if (obj == null || getClass() != obj.getClass()) return false;
+        ConvInt comp = (ConvInt) obj;
+        if (getOperatorName().equals(comp.getOperatorName())) {
+            return this.getOperand().equals((comp.getOperand()));
+        }
+        return false;
+    }
+
 
     @Override
     protected String getOperatorName() {
         return "/* conv int */";
     }
+
 
 }
