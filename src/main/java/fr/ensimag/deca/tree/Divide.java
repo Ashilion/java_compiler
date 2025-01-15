@@ -71,25 +71,13 @@ public class Divide extends AbstractOpArith {
     @Override       // Optimisation spécifique au Plus, donc on override
     protected AbstractExpr tryConstantFolding(DecacCompiler compiler) {
 
+        if (getLeftOperand().equals(getRightOperand())){ // x/x=1
+            return new KnownValue<Number>(1);
+        }
         if (getRightOperand().Contained(getLeftOperand())!=null){
-            Multiply rempl= (Multiply) getRightOperand().Contained(getLeftOperand());
-            if (rempl.getRightOperand().Contained(getLeftOperand())!=null){
-                if (rempl.getLeftOperand().getType().isFloat()){
-                    rempl.replaceChildWith(rempl.getRightOperand(), new FloatLiteral(1.0f));
-                }
-                else{
-                    rempl.replaceChildWith(rempl.getRightOperand(), new IntLiteral(1));
-                }
-            }
-            else{
-                if (rempl.getRightOperand().getType().isFloat()){
-                    rempl.replaceChildWith(rempl.getRightOperand(), new FloatLiteral(1.0f));
-                }
-                else{
-                    rempl.replaceChildWith(rempl.getLeftOperand(), new IntLiteral(1));
-                }
-            }
+            ((Multiply) getRightOperand()).replaceBy1(getLeftOperand());
 
+            Multiply rempl= (Multiply) getRightOperand().Contained(getLeftOperand());
             if (rempl.getLeftOperand().getType().isFloat()){
                 this.replaceChildWith(getLeftOperand(), new FloatLiteral(1.0f));
             }
@@ -99,9 +87,7 @@ public class Divide extends AbstractOpArith {
 
         }
 
-        if (getLeftOperand().equals(getRightOperand())){ // x/x=1
-            return new KnownValue<Number>(1);
-        }
+
 
         AbstractExpr left = getLeftOperand().tryConstantFolding(compiler);
         AbstractExpr right = getRightOperand().tryConstantFolding(compiler);

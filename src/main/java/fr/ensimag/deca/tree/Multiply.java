@@ -79,6 +79,16 @@ public class Multiply extends AbstractOpArith {
 
 
 
+
+        if (getLeftOperand().tryConstantFolding(compiler) != null) {
+            /* On remplace à gauche par la partie connue */
+            replaceChildWith(getLeftOperand(), getLeftOperand().tryConstantFolding(compiler));
+        }
+
+        if (getRightOperand().tryConstantFolding(compiler) != null) {
+            replaceChildWith(getRightOperand(), getRightOperand().tryConstantFolding(compiler));
+        }
+
         /* Cas où seulement la valeur de la partie de gauche est connue */
         if (leftVal != null) {
             /* Cas où la partie de gauche est =0: la valeur sera donc 0*/
@@ -90,7 +100,7 @@ public class Multiply extends AbstractOpArith {
                 return getRightOperand();
             }
 
-            if (getRightOperand() instanceof Multiply){ // si la partie inconnue est une addition
+            if (getRightOperand() instanceof Multiply){ // si la partie inconnue est une multiplication
                 if (((Multiply) getRightOperand()).getRightOperand().tryConstantFolding(compiler)==null){ //on test une commutation
                     this.replaceChildWith(getLeftOperand(),((Multiply) getRightOperand()).getRightOperand());
                     getRightOperand().replaceChildWith(((Multiply) getRightOperand()).getRightOperand(), left);
@@ -135,7 +145,7 @@ public class Multiply extends AbstractOpArith {
                 } else if (((Multiply) getLeftOperand()).getLeftOperand().tryConstantFolding(compiler)==null) {//on test une commutation
                     this.replaceChildWith(getRightOperand(),((Multiply) getLeftOperand()).getLeftOperand());
                     getLeftOperand().replaceChildWith(((Multiply) getLeftOperand()).getLeftOperand(), right);
-                    if (getLeftOperand().tryConstantFolding(compiler)==null) {//on test une  autre commutation
+                    if (getLeftOperand().tryConstantFolding(compiler)==null) {//on test une autre commutation
                         AbstractExpr nouv = getRightOperand();
                         this.replaceChildWith(getRightOperand(),((Multiply) getLeftOperand()).getRightOperand());
                         getLeftOperand().replaceChildWith(((Multiply) getLeftOperand()).getRightOperand(), nouv);
@@ -152,6 +162,10 @@ public class Multiply extends AbstractOpArith {
 
         if (getRightOperand().tryConstantFolding(compiler) != null) {
             replaceChildWith(getRightOperand(), getRightOperand().tryConstantFolding(compiler));
+        }
+
+        if ((getLeftOperand().tryConstantFolding(compiler)!= null) && (getRightOperand().tryConstantFolding(compiler) != null)) {
+            return applyOp(leftVal, rightVal);
         }
 
         /* On ne peut remplacer tout le noeud */
@@ -184,15 +198,39 @@ public class Multiply extends AbstractOpArith {
             if (getRightOperand().Contained(x).equals(x)){
                 return this;
             }
-            this.getRightOperand().Contained(x);
+            return this.getRightOperand().Contained(x);
         }
         if (this.getLeftOperand().Contained(x)!=null){
-            if (getRightOperand().Contained(x).equals(x)){
+            if (getLeftOperand().Contained(x).equals(x)){
                 return this;
             }
-            this.getRightOperand().Contained(x);
+            return this.getLeftOperand().Contained(x);
         }
 
         return null;
+    }
+
+    public void replaceBy1( AbstractExpr x){ //supose que x est compris dans la mult
+        Multiply rempl= (Multiply) this.Contained(x);
+        System.out.print("replaceBy1");
+        if (rempl.getRightOperand().Contained(x)!=null){
+            if (rempl.getLeftOperand().getType().isFloat()){
+                rempl.replaceChildWith(rempl.getRightOperand(), new FloatLiteral(1.0f));
+            }
+            else{
+                rempl.replaceChildWith(rempl.getRightOperand(), new IntLiteral(1));
+            }
+        }
+        else{
+            if (rempl.getRightOperand().getType().isFloat()){
+                rempl.replaceChildWith(rempl.getLeftOperand(), new FloatLiteral(1.0f));
+            }
+            else{
+                rempl.replaceChildWith(rempl.getLeftOperand(), new IntLiteral(1));
+            }
+        }
+
+
+
     }
 }

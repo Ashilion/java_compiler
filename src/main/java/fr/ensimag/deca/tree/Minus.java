@@ -57,7 +57,6 @@ public class Minus extends AbstractOpArith {
     @Override       // Optimisation spécifique au Minus, donc on override
     protected AbstractExpr tryConstantFolding(DecacCompiler compiler) {
 
-        //ToDo: Cas général, a overide le equals surement
         if (getLeftOperand().equals(getRightOperand())){ // x-x=0
             return new KnownValue<Number>(0);
         }

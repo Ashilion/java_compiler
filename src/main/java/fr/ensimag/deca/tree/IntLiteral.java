@@ -45,6 +45,7 @@ public class IntLiteral extends AbstractExpr {
 
     @Override
     public boolean equals(Object obj) {
+        System.out.println("equals int litteral");
         if (obj instanceof IntLiteral) {
             IntLiteral o = (IntLiteral) obj;
             return o.value == this.value;
