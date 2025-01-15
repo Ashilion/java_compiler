@@ -146,6 +146,17 @@ public class RegisterManager {
         }
     }
 
+    public boolean checkNoLeak(String scopeName) {
+        Logger logger = Logger.getLogger(RegisterManager.class);
+        if (usedRegisters.isEmpty()) {
+            logger.info("All registers are freed for scope " + scopeName);
+            return true;
+        }
+
+        logger.info(usedRegisters.size() + " registers aren't freed in scope " + scopeName);
+        return false;
+    }
+
     public boolean checkNoLeak() {
         Logger logger = Logger.getLogger(RegisterManager.class);
         if (usedRegisters.isEmpty()) {
