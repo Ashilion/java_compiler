@@ -137,4 +137,9 @@ public class DotOperationMethod extends AbstractDotOperation {
     public Type verifyType(DecacCompiler compiler) throws ContextualError {
         throw new UnsupportedOperationException("Not supported yet.");
     }
+
+    @Override
+    public void gencodeAdress(DecacCompiler compiler) {
+
+    }
 }
