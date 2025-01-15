@@ -9,3 +9,10 @@ class B extends A{
         return 3;
     }
 }
+
+{
+  A a = new A();
+  println("a.getTwo() = ",a.getTwo());
+  B b = new B();
+  println("b.getTwo() = ", b.getTwo());
+}
