@@ -111,7 +111,6 @@ public class DeclClass extends AbstractDeclClass {
             //label de chaque methode
             int methodIndex = this.className.getDefinition().getIndex() + compteur;
             m.setOffsetTable(compteur);
-            System.out.println(className.getName() + " " + m.getLabel() + " a l'idx " + compteur);
             RegisterOffset methodOffset = new RegisterOffset(methodIndex, Register.GB);
             compiler.addInstruction(new LOAD(new LabelOperand(m.getLabel()), Register.R0));
             compiler.addInstruction(new STORE(Register.R0, methodOffset));
