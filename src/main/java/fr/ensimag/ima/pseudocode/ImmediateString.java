@@ -16,6 +16,10 @@ public class ImmediateString extends Operand {
 
     @Override
     public String toString() {
-        return "\"" + value.replace("\\\"", "\"\"") + "\"";
+        String escaped = this.value
+                .replace("\\\"", "\"\"")
+                .replace("\\\\", "\\");
+
+        return "\"" + escaped + "\"";
     }
 }
