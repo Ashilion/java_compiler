@@ -4,10 +4,12 @@ import fr.ensimag.deca.DecacCompiler;
 import fr.ensimag.ima.pseudocode.GPRegister;
 import fr.ensimag.ima.pseudocode.instructions.POP;
 import fr.ensimag.ima.pseudocode.instructions.PUSH;
+import org.apache.log4j.Logger;
 
 import java.util.LinkedList;
 
 public class RegisterManager {
+    private static final Logger log = Logger.getLogger(RegisterManager.class);
     private GPRegister[] registers; // tous les registres existant
 
     /*
@@ -142,5 +144,16 @@ public class RegisterManager {
         for (int i = registers.length - 1; i >= 2; i--) {
             compiler.addInstruction(new POP(registers[i]));
         }
+    }
+
+    public boolean checkNoLeak() {
+        Logger logger = Logger.getLogger(RegisterManager.class);
+        if (usedRegisters.isEmpty()) {
+            logger.info("All registers are freed");
+            return true;
+        }
+
+        logger.info(usedRegisters.size() + " registers aren't freed");
+        return false;
     }
 }
