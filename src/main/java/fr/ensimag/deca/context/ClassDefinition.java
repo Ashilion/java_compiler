@@ -19,6 +19,9 @@ public class ClassDefinition extends TypeDefinition {
     private final EnvironmentExp members;
     private final ClassDefinition superClass;
     private Label initLabel;
+
+
+    private Label currentEndMethodLabel;
     /*
      * La liste de TOUTES les méthodes de la classe.
      * Contient donc les méthodes héritées et les méthodes spécifiques
@@ -64,6 +67,13 @@ public class ClassDefinition extends TypeDefinition {
         this.initLabel = initLabel;
     }
 
+    public Label getCurrentEndMethodLabel() {
+        return currentEndMethodLabel;
+    }
+
+    public void setCurrentEndMethodLabel(Label currentEndMethodLabel) {
+        this.currentEndMethodLabel = currentEndMethodLabel;
+    }
     public void setNumberOfFields(int numberOfFields) {
         this.numberOfFields = numberOfFields;
     }

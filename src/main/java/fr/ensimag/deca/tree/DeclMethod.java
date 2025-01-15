@@ -93,6 +93,7 @@ public class DeclMethod extends AbstractDeclMethod{
         methodName.setDefinition(methDef);
         methDef.setLabel(new Label("code."+currentClass.getType().getName().getName()+"."+methodName.getName()));
         methDef.setLabelFin(new Label("fin."+currentClass.getType().getName().getName()+"."+methodName.getName()));
+        currentClass.setCurrentEndMethodLabel(methDef.getLabelFin());
         currentClass.incNumberOfMethods();
 
         ExpDefinition parentDef = parent.getMembers().get(methodSymbol);
@@ -146,7 +147,8 @@ public class DeclMethod extends AbstractDeclMethod{
 
     @Override
     protected void verifyDeclMethodBody(DecacCompiler compiler, ClassDefinition currentClass) throws ContextualError{
-        EnvironmentExp paramEnv = listParam.verifyParameters(compiler);
+        EnvironmentExp paramEnv = new EnvironmentExp(currentClass.getMembers());
+        listParam.verifyParameters(compiler, paramEnv);
         declVariables.verifyListDeclVariable(compiler, paramEnv, currentClass);
         inst.verifyListInst(compiler, paramEnv, currentClass, returnType.getType());
 
@@ -160,15 +162,13 @@ public class DeclMethod extends AbstractDeclMethod{
         declVariables.codeGenDeclVar(compiler);
         inst.codeGenListInst(compiler);
 
-        if(this.methodName.getMethodDefinition().getType().isVoid()){
-            // Restauration des registres , sauter a ce label en cas de return
-            compiler.addLabel(this.methodName.getMethodDefinition().getLabelFin());
-            compiler.getRegisterManager().contextSwitchEnd();
-            compiler.addInstruction(new RTS());
+
+        if(!this.methodName.getMethodDefinition().getType().isVoid()){
+            compiler.getErrorManager().addBRA(NoReturnError.getInstance(), compiler);
         }
-        else{
-            compiler.getErrorManager().addBSR(NoReturnError.getInstance(), compiler);
-        }
+        compiler.addLabel(this.methodName.getMethodDefinition().getLabelFin());
+        compiler.getRegisterManager().contextSwitchEnd();
+        compiler.addInstruction(new RTS());
 
     }
 }
