@@ -117,11 +117,17 @@ public class Assign extends AbstractBinaryExpr {
 
                 /* Puis l'adresse du field */
                 dotOp.gencodeAdress(compiler);
-                adrReg = compiler.getRegisterManager().popRegister();
+                adrReg = regManager.popRegister();
             } else {
-                /* On commence par l'adresse du field */
+                /*
+                 * On commence par l'adresse du field.
+                 * On ne pop pas car sinon le pop d'après va
+                 * écraser la valeur (puisque le registre sera marqué comme dispo).
+                 *
+                 * On fait le pop en dessous si nécessaire
+                 */
                 dotOp.gencodeAdress(compiler);
-                adrReg = compiler.getRegisterManager().peekRegister();
+                adrReg = regManager.peekRegister();
 
                 /* Puis on génère la partie droite */
                 getRightOperand().codeGenInst(compiler);
@@ -130,7 +136,13 @@ public class Assign extends AbstractBinaryExpr {
 
             RegisterOffset fieldAdr = new RegisterOffset(fieldIdx, adrReg);
             compiler.addInstruction(new STORE(reg, fieldAdr));
-            compiler.getRegisterManager().switchPoppedRegisters();
+            regManager.switchPoppedRegisters();
+
+            /* Pop du else qui n'avais pas pu être fait + tôt */
+            if (!isExpr) {
+                regManager.popRegister();
+                regManager.switchPoppedRegisters();
+            }
         }
     }
 
