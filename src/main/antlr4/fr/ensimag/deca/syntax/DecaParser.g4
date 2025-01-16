@@ -26,6 +26,7 @@ options {
 @header {
     import fr.ensimag.deca.tree.*;
     import java.io.PrintStream;
+    import fr.ensimag.ima.pseudocode.InlinePortion;
 }
 
 @members {
@@ -598,6 +599,11 @@ decl_method returns[AbstractDeclMethod tree]
         $tree.setLocation($type.tree.getLocation());
         }
       | ASM OPARENT code=multi_line_string CPARENT SEMI {
+            Asm asm = new Asm($multi_line_string.text);
+            ListInst insts = new ListInst();
+            insts.add(asm);
+            $tree = new DeclMethod($type.tree, $ident.tree, $params.tree, new ListDeclVar(), insts);
+            $tree.setLocation($type.tree.getLocation());
         }
       ) {
 

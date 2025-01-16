@@ -20,6 +20,9 @@ public class DeclMethod extends AbstractDeclMethod{
     private final ListDeclVar declVariables;
     private final ListInst inst;
 
+    /* Juste pour le decompile */
+    private final boolean isAsm = false;
+
     public ListParam getListParam() {
         return listParam;
     }
@@ -46,13 +49,13 @@ public class DeclMethod extends AbstractDeclMethod{
         methodName.decompile(s);
         s.print("(");
         listParam.decompile(s);
-        s.println(") {");
+        if (this.isAsm) s.println(") {");
+        else s.println(") ");
         s.indent();
         declVariables.decompile(s);
         inst.decompile(s);
         s.unindent();
-        s.println("}");
-
+        if (this.isAsm) s.println("}");
     }
 
     @Override
