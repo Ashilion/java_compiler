@@ -45,9 +45,6 @@ public class DeclVar extends AbstractDeclVar {
         /* On vérifie l'initialisation */
         initialization.verifyInitialization(compiler, declaredType, localEnv, currentClass);
 
-        /* Pour les warnings */
-        if (initialization.exists()) varName.setInitialized();
-
         /*
          * On essaie d'ajouter la variable au contexte courant en vérifiant qu'une variable du même nom
          * n'y est pas déjà déclarée.

@@ -14,17 +14,7 @@ import org.apache.commons.lang.Validate;
  * @date 01/01/2025
  */
 public class Initialization extends AbstractInitialization {
-
-    public AbstractExpr getExpression() {
-        return expression;
-    }
-
     private AbstractExpr expression;
-
-    public void setExpression(AbstractExpr expression) {
-        Validate.notNull(expression);
-        this.expression = expression;
-    }
 
     public Initialization(AbstractExpr expression) {
         Validate.notNull(expression);

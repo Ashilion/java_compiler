@@ -29,8 +29,6 @@ public class Return extends AbstractReturn{
         }
         else {
             jumpLabel = currentClass.getCurrentEndMethodLabel();
-            //todo refactor avec RValue
-            //returnExpr.verifyRValue(compiler, localEnv, currentClass, returnType);
             Type expType = returnExpr.verifyExpr(compiler, localEnv, currentClass);
             Type.implicitCastIfNeeded(this, returnExpr, returnType, compiler, localEnv, currentClass);
 
@@ -74,6 +72,11 @@ public class Return extends AbstractReturn{
     @Override
     protected void prettyPrintChildren(PrintStream s, String prefix) {
         returnExpr.prettyPrintChildren(s, prefix);
+    }
+
+    @Override
+    protected void iterChildren(TreeFunction f) {
+        returnExpr.iterChildren(f);
     }
 
     @Override

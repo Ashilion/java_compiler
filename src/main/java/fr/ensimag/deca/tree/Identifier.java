@@ -202,8 +202,6 @@ public class Identifier extends AbstractIdentifier {
 
             setDefinition(d);
         }
-        compiler.environmentType.verifyType(d.getType().getName(), getLocation());
-
         setType(d.getType());
         return getType();
     }
