@@ -3,6 +3,7 @@ package fr.ensimag.deca.tree;
 import fr.ensimag.deca.DecacCompiler;
 import fr.ensimag.deca.codegen.NullDerefError;
 import fr.ensimag.deca.context.*;
+import fr.ensimag.deca.tools.DecacInternalError;
 import fr.ensimag.deca.tools.IndentPrintStream;
 import fr.ensimag.deca.tools.SymbolTable;
 import fr.ensimag.ima.pseudocode.*;
@@ -87,22 +88,21 @@ public class DotOperationField extends AbstractDotOperation {
      * Foo foo = new Foo();
      * foo.x = 3;
      * <p>
-     * On va charger 1(LB) dans un registre
+     * On va charger 1(LB) dans un registre.
+     *
+     * Pour:
+     * this.x (avec x le premier champ de la classe)
+     * On va charger 1(@self) dans un registre (avec @self = -2(LB))
      *
      * @param compiler
      */
     @Override
     public void gencodeAdress(DecacCompiler compiler) {
         if (object.isAffectable()) {
-            AbstractIdentifier obId = (AbstractIdentifier) object;
-            DAddr objAdr = obId.getAdress();
-
-            GPRegister tempReg = compiler.getRegisterManager().getAvailableRegister();
-            compiler.addInstruction(new LOAD(objAdr, tempReg));
-            if (!compiler.getCompilerOptions().getNoCheck()) {
-                compiler.addInstruction(new CMP(new NullOperand(), tempReg));
-                compiler.getErrorManager().addBEQ(NullDerefError.getInstance(), compiler);
-            }
+            AbstractLValue obId = (AbstractLValue) object;
+            obId.gencodeAdress(compiler);
+        } else {
+            throw new DecacInternalError("Erreur: " + this.decompile() + " n'a pas été détecté en phase B");
         }
     }
 

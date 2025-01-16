@@ -1,19 +1,18 @@
 package fr.ensimag.deca.tree;
 
 import fr.ensimag.deca.DecacCompiler;
+import fr.ensimag.deca.codegen.NullDerefError;
 import fr.ensimag.deca.context.ClassDefinition;
 import fr.ensimag.deca.context.ContextualError;
 import fr.ensimag.deca.context.EnvironmentExp;
 import fr.ensimag.deca.context.Type;
 import fr.ensimag.deca.tools.IndentPrintStream;
-import fr.ensimag.ima.pseudocode.GPRegister;
-import fr.ensimag.ima.pseudocode.Register;
-import fr.ensimag.ima.pseudocode.RegisterOffset;
+import fr.ensimag.ima.pseudocode.*;
 import fr.ensimag.ima.pseudocode.instructions.LOAD;
 
 import java.io.PrintStream;
 
-public class This extends AbstractExpr{
+public class This extends AbstractLValue {
     DeclClass currentClass;
 
     @Override
@@ -42,9 +41,25 @@ public class This extends AbstractExpr{
     }
 
     @Override
+    public void gencodeAdress(DecacCompiler compiler) {
+        DAddr selfAdr = getAdress();
+        compiler.addInstruction(new LOAD(selfAdr, compiler.getRegisterManager().getAvailableRegister()));
+    }
+
+    @Override
     protected void codeGenInst(DecacCompiler compiler) {
         GPRegister register = compiler.getRegisterManager().getAvailableRegister();
         compiler.addInstruction(new LOAD(new RegisterOffset(-2, Register.LB), register));
+    }
+
+    @Override
+    public DAddr getAdress() {
+        return new RegisterOffset(-2, Register.LB);
+    }
+
+    @Override
+    boolean isAffectable() {
+        return true;
     }
 
 

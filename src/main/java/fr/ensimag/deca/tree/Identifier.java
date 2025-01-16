@@ -276,7 +276,14 @@ public class Identifier extends AbstractIdentifier {
 
     @Override
     public void gencodeAdress(DecacCompiler compiler) {
+        DAddr objAdr = getAdress();
 
+        GPRegister tempReg = compiler.getRegisterManager().getAvailableRegister();
+        compiler.addInstruction(new LOAD(objAdr, tempReg));
+        if (!compiler.getCompilerOptions().getNoCheck()) {
+            compiler.addInstruction(new CMP(new NullOperand(), tempReg));
+            compiler.getErrorManager().addBEQ(NullDerefError.getInstance(), compiler);
+        }
     }
 
 
