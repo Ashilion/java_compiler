@@ -70,7 +70,6 @@ public class ConvFloat extends AbstractUnaryExpr {
 
     @Override
     public boolean equals(Object obj) {
-        System.out.print("equals convfloat");
         if (this == obj) return true;
         if (obj == null || getClass() != obj.getClass()) return false;
         ConvFloat comp = (ConvFloat) obj;

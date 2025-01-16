@@ -212,7 +212,6 @@ public class Multiply extends AbstractOpArith {
 
     public void replaceBy1( AbstractExpr x){ //supose que x est compris dans la mult
         Multiply rempl= (Multiply) this.Contained(x);
-        System.out.print("replaceBy1");
         if (rempl.getRightOperand().Contained(x)!=null){
             if (rempl.getLeftOperand().getType().isFloat()){
                 rempl.replaceChildWith(rempl.getRightOperand(), new FloatLiteral(1.0f));

@@ -54,9 +54,7 @@ public class FloatLiteral extends AbstractExpr {
 
     @Override
     public boolean equals(Object obj) {
-        System.out.println("floatlit");
         if (obj instanceof FloatLiteral) {
-            System.out.println("floatlit2");
             FloatLiteral o = (FloatLiteral) obj;
             return o.value == this.value;
         }

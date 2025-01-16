@@ -61,7 +61,6 @@ public class ConvInt extends AbstractUnaryExpr {
 
     @Override
     public boolean equals(Object obj) {
-        System.out.print("equals convint");
         if (this == obj) return true;
         if (obj == null || getClass() != obj.getClass()) return false;
         ConvInt comp = (ConvInt) obj;
