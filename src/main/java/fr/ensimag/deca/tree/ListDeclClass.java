@@ -3,6 +3,7 @@ package fr.ensimag.deca.tree;
 import fr.ensimag.deca.DecacCompiler;
 import fr.ensimag.deca.context.ContextualError;
 import fr.ensimag.deca.tools.IndentPrintStream;
+import fr.ensimag.ima.pseudocode.instructions.ADDSP;
 import org.apache.log4j.Logger;
 
 import java.io.PrintStream;
@@ -67,6 +68,18 @@ public class ListDeclClass extends TreeList<AbstractDeclClass> {
 
     public void codeGenMethodTable(DecacCompiler compiler) {
         addFirst(compiler.getObjectClass());
+
+        /*
+         * IMPORTANT: on compte le nombre total de méthodes qui vont être ajouté, et on
+         * augmente le ptr de pile en conséquence.
+         * Sinon ce qui est chargé sera écrasé par les variables locales...
+         */
+        int nbMethods = getList().size();
+        for (AbstractDeclClass decl : getList()) {
+            nbMethods += decl.className.getClassDefinition().getAllMethods().size();
+        }
+        compiler.addInstruction(new ADDSP(nbMethods));
+
         for (AbstractDeclClass decl : getList()) {
             decl.codeGenMethodTable(compiler);
         }
