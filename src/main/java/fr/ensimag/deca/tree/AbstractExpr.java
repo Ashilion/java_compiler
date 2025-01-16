@@ -154,6 +154,11 @@ public abstract class AbstractExpr extends AbstractInst {
     protected void codeGenInst(DecacCompiler compiler) {
         throw new UnsupportedOperationException("not yet implemented");
     }
+
+    @Override
+    public boolean isExpression() {
+        return true;
+    }
     
 
     @Override

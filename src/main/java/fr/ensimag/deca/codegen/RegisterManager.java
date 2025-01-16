@@ -101,7 +101,6 @@ public class RegisterManager {
          * Si on en trouve un libre, on le marque comme utilisé et on le retourne.
          */
         for (int i = 2; i < registers.length; i++) {
-
             GPRegister reg = registers[i];
             if (!reg.isUsed()) {
                 reg.setIsUsed(true);
@@ -125,6 +124,18 @@ public class RegisterManager {
         return ancien;
     }
 
+    private void setAllAvailable() {
+        for (int i = 2; i < registers.length; i++) {
+            GPRegister reg = registers[i];
+            reg.setIsUsed(false);
+        }
+        usedRegisters.clear();
+    }
+
+    public int countUsedRegisters() {
+        return usedRegisters.size();
+    }
+
 
     public void contextSwitchStart() {
         /*
@@ -137,7 +148,7 @@ public class RegisterManager {
         }
 
         /* Plus aucun registre n'est utilisé */
-        usedRegisters.clear();
+        setAllAvailable();
     }
 
     public void contextSwitchEnd() {
@@ -153,7 +164,7 @@ public class RegisterManager {
             return true;
         }
 
-        logger.info(usedRegisters.size() + " registers aren't freed in scope " + scopeName);
+        logger.info(usedRegisters.size() + " registers aren't freed in scope " + scopeName + " -> " + usedRegisters);
         return false;
     }
 
@@ -164,7 +175,7 @@ public class RegisterManager {
             return true;
         }
 
-        logger.info(usedRegisters.size() + " registers aren't freed");
+        logger.info(usedRegisters.size() + " registers aren't freed -> " + usedRegisters);
         return false;
     }
 }
