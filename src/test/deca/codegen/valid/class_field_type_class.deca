@@ -1,0 +1,11 @@
+// Description:
+//    appel de fonction avec 2 paramètres
+//
+// Resultats:
+
+class A{
+    int x;
+}
+class B{
+    A a = new A();
+}

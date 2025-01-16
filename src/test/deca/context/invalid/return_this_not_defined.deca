@@ -1,0 +1,16 @@
+// Description:
+//    Tente de remonter d'un cran
+//
+
+class A{
+
+    int returnParam(){
+        int x = 2;
+        return this.x;
+    }
+}
+
+{
+    A a = new A();
+    println(a.returnParam());
+}

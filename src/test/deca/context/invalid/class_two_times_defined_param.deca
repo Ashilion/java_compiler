@@ -1,0 +1,5 @@
+class A{
+    int meth(int x, int x){
+
+    }
+}

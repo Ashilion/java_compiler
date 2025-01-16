@@ -1,0 +1,11 @@
+// Description:
+//    ne fait pas d'initialisation
+//
+// Resultats:
+//    3
+
+{
+    int x;
+    x=3;
+    println(x);
+}

@@ -1,0 +1,21 @@
+// Description:
+//    set puis retourne 2
+//
+// Resultats:
+// 2
+
+class A{
+    int x;
+    void setX(int a){
+        this.x = a;
+    }
+    int getX(){
+        return this.x;
+    }
+}
+
+{
+    A a = new A();
+    a.setX(2);
+    println(a.getX());
+}

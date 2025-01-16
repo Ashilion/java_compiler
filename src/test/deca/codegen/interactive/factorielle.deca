@@ -1,0 +1,27 @@
+// Description:
+//    Calcul d'une factorielle avec readint
+//
+// Resultats:
+//    120
+//
+// Historique:
+//    cree le 16/01/2025
+//
+// Input:
+//    5! = 120
+
+class Fact {
+    int compute(int x) {
+        if (x < 2) {
+            return 1;
+        }
+
+        return x * this.compute(x - 1);
+    }
+}
+
+{
+    Fact fact = new Fact();
+    int n = readInt();
+    println(n, "! = ", fact.compute(n));
+}
