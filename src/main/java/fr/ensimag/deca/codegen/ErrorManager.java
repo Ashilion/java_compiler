@@ -25,9 +25,11 @@ public class ErrorManager {
         if (compiler.getCompilerOptions().getNoCheck()) return;
         if (setUsedErrors.isEmpty()) return;
 
-        compiler.addComment("Execution errors");
-        for (AbstractError error : setUsedErrors) {
-            error.genCode(compiler);
+        if(!setUsedErrors.isEmpty()) {
+            compiler.addComment("Execution errors");
+            for (AbstractError error : setUsedErrors) {
+                error.genCode(compiler);
+            }
         }
     }
 
