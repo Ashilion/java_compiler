@@ -23,6 +23,7 @@ public class ErrorManager {
 
     public void generateAllErrors(DecacCompiler compiler) {
         if (compiler.getCompilerOptions().getNoCheck()) return;
+        if (setUsedErrors.isEmpty()) return;
 
         compiler.addComment("Execution errors");
         for (AbstractError error : setUsedErrors) {
