@@ -53,7 +53,7 @@ public class DotOperationMethod extends AbstractDotOperation {
             Type argType = e.verifyExpr(compiler, localEnv, currentClass);
             signature.add(argType);
         }
-        if(!signature.equals(methodDefinition.getSignature())){
+        if(!methodDefinition.getSignature().isCorrectCallSignature(signature)){
             throw new ContextualError("Signature do not match for class " + classType.getName(), getLocation());
         }
         //Tout est bon on peut set le type

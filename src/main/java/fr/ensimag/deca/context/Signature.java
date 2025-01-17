@@ -25,4 +25,14 @@ public class Signature {
         return false;
     }
 
+    public boolean isCorrectCallSignature(Signature callSignature) {
+        if (args.size() != callSignature.args.size()) return false;
+
+        for (int i = 0; i < args.size(); i++) {
+            Type t = args.get(i);
+            if (!t.canBeAssignedWith(callSignature.args.get(i))) return false;
+        }
+
+        return true;
+    }
 }
