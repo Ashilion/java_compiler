@@ -162,7 +162,7 @@ if __name__ == '__main__':
         print(f"Error: {valid_dir} does not exist.")
         exit(1)
 
-    to_run = valid_dir.glob("*.deca")
+    to_run = valid_dir.rglob("*.deca")
     with ProcessPoolExecutor() as executor:
         results = list(executor.map(run_test, to_run))
     
