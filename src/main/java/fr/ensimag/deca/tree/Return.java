@@ -1,7 +1,6 @@
 package fr.ensimag.deca.tree;
 
 import fr.ensimag.deca.DecacCompiler;
-import fr.ensimag.deca.codegen.RegisterManager;
 import fr.ensimag.deca.context.ClassDefinition;
 import fr.ensimag.deca.context.ContextualError;
 import fr.ensimag.deca.context.EnvironmentExp;
@@ -45,7 +44,7 @@ public class Return extends AbstractReturn{
             expType = returnExpr.getType();
 
             /* On vérifie que les types matchent */
-            if (!returnType.sameType(expType)) {
+            if (!returnType.canBeAssignedWith(expType)) {
                 throw new ContextualError(
                         "Le type de l'expression ne correspond pas à celui de l'identifiant "
                                 + " (" + returnType + " <- " + expType + ")",

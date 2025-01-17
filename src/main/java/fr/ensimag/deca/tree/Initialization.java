@@ -46,7 +46,7 @@ public class Initialization extends AbstractInitialization {
             this.replaceChildWith(expression, newChild);
         }
 
-        if ((t.sameType(expression.getType()))) return;
+        if ((t.canBeAssignedWith(expression.getType()))) return;
 
         /* Si ça n'est pas le cas, on lève une erreur */
         throw new ContextualError(
