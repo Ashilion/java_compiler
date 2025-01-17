@@ -61,7 +61,7 @@ public class ClassType extends Type {
         if (!otherType.isClassOrNull()) return false;
         if (otherType.isNull()) return true;
 
-        return sameType(otherType) || isSubClassOf((ClassType) otherType);
+        return sameType(otherType) || ((ClassType) otherType).isSubClassOf(this);
     }
 
     /**
