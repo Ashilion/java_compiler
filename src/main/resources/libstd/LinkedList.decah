@@ -1,0 +1,69 @@
+/* Exemple des possibilités offertes par decac */
+
+/**
+ * Représente un noeud d'une liste chainée
+ * val: la valeur du noeud
+ * next: le noeud suivant
+ */
+class Node {
+    int val;
+    Node next;
+
+    void setVal(int val) {
+        this.val = val;
+    }
+}
+
+/**
+ * Liste chainée d'entiers
+ * head: la tête de la liste
+ */
+class LinkedList {
+    Node head = null;
+
+    void append(int val) {
+        Node current;
+        Node toInsert = new Node();
+        toInsert.setVal(val);
+
+        /* Cas où la liste est vide */
+        if (this.head == null) {
+            this.head = toInsert;
+        } else {
+            current = this.head;
+            while (current.next != null) {
+                current = current.next;
+            }
+
+            current.next = toInsert;
+        }
+    }
+
+    void push(int val) {
+        Node tmp;
+        Node toInsert = new Node();
+        toInsert.setVal(val);
+
+        if (this.head == null) {
+            this.head = toInsert;
+        } else {
+            toInsert.next = this.head;
+            this.head = toInsert;
+        }
+    }
+
+    void printList() {
+        Node current = this.head;
+        print("(");
+        while (current != null) {
+            print(current.val);
+            if (current.next != null) {
+                print(", ");
+            }
+
+            current = current.next;
+        }
+
+        print(")");
+    }
+}
