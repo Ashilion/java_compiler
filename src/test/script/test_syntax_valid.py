@@ -47,7 +47,7 @@ if __name__ == '__main__':
         print(f"Error: The directory {deca_dir} does not exist.")
         exit(1)
 
-    to_run = deca_dir.glob("*.deca")
+    to_run = deca_dir.rglob("*.deca")
     with ProcessPoolExecutor() as executor:
         results = list(executor.map(run_test, to_run))
     

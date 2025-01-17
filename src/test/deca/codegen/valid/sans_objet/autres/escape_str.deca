@@ -1,0 +1,11 @@
+// Description:
+//    Test pour les strings avec des char à escape
+//
+// Resultats:
+//    On lit que: "en général, \n cause un flush".
+//
+// Historique:
+//    cree le 01/01/2025
+{
+    println("On lit que: \"en général, \\n cause un flush\".");
+}

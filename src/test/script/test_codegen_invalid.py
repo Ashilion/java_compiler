@@ -13,7 +13,7 @@ def run_test(deca_file):
 
     try:
         # Fichier ass correspondant
-        ass_file = valid_dir / deca_file.with_suffix(".ass").name
+        ass_file = Path(deca_file.as_posix()).parent / deca_file.with_suffix(".ass").name
 
         # Compiler le fichier avec la commande decac
         compile_process = subprocess.run(
@@ -76,7 +76,7 @@ if __name__ == '__main__':
         print(f"Error: {valid_dir} does not exist.")
         exit(1)
 
-    to_run = valid_dir.glob("*.deca")
+    to_run = valid_dir.rglob("*.deca")
     with ProcessPoolExecutor() as executor:
         results = list(executor.map(run_test, to_run))
 
