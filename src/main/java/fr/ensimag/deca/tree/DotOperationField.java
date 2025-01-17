@@ -145,17 +145,17 @@ public class DotOperationField extends AbstractDotOperation {
 
     @Override
     public Definition getDefinition() {
-        throw new UnsupportedOperationException("Not supported yet.");
+        return field.getDefinition();
     }
 
     @Override
     public FieldDefinition getFieldDefinition() {
-        throw new UnsupportedOperationException("Not supported yet.");
+        return field.getFieldDefinition();
     }
 
     @Override
     public MethodDefinition getMethodDefinition() {
-        throw new UnsupportedOperationException("Not supported yet.");
+        throw new DecacInternalError("Impossible to get MethodDefinition for a field");
     }
 
     @Override
