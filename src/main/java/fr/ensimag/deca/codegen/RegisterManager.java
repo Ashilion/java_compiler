@@ -88,6 +88,7 @@ public class RegisterManager {
         if (!poppedRegisters.isEmpty()) {
             GPRegister reg = poppedRegisters.pop();
             compiler.addInstruction(new POP(reg));
+            compiler.getTstoManager().addPop();
         }
     }
 
@@ -117,6 +118,7 @@ public class RegisterManager {
          */
         GPRegister ancien = usedRegisters.removeLast();
         compiler.addInstruction(new PUSH(ancien));
+        compiler.getTstoManager().addPush();
         ancien.setIsUsed(true);
         usedRegisters.push(ancien);
         nbPushed++;
@@ -145,6 +147,7 @@ public class RegisterManager {
          */
         for (int i = 2; i < registers.length; i++) {
             compiler.addInstruction(new PUSH(registers[i]));
+            compiler.getTstoManager().addPush();
         }
 
         /* Plus aucun registre n'est utilisé */
@@ -154,6 +157,7 @@ public class RegisterManager {
     public void contextSwitchEnd() {
         for (int i = registers.length - 1; i >= 2; i--) {
             compiler.addInstruction(new POP(registers[i]));
+            compiler.getTstoManager().addPop();
         }
     }
 

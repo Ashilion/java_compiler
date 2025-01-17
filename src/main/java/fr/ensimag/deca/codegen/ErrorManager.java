@@ -50,4 +50,10 @@ public class ErrorManager {
 
         compiler.addInstruction(new BEQ(error.getLabel(compiler)));
     }
+
+    public void addBOV(AbstractError error, DecacCompiler compiler, int index) {
+        if (compiler.getCompilerOptions().getNoCheck()) return;
+
+        compiler.insertInstruction(new BOV(error.getLabel(compiler)), index);
+    }
 }

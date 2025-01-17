@@ -73,6 +73,7 @@ public class DeclVar extends AbstractDeclVar {
          * Si la déclaration contient une initialisation, on la stocke à la bonne adresse.
          */
         compiler.addInstruction(new ADDSP(1));
+        compiler.getTstoManager().addPush();
 
         if (initialization.codeGenInitialization(compiler)) {
             GPRegister reg = compiler.getRegisterManager().popRegister();

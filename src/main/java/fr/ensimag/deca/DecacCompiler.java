@@ -2,6 +2,7 @@ package fr.ensimag.deca;
 
 import fr.ensimag.deca.codegen.ErrorManager;
 import fr.ensimag.deca.codegen.RegisterManager;
+import fr.ensimag.deca.codegen.TstoManager;
 import fr.ensimag.deca.codegen.labels.LabelManager;
 import fr.ensimag.deca.context.EnvironmentType;
 import fr.ensimag.deca.syntax.DecaLexer;
@@ -43,6 +44,7 @@ import org.apache.log4j.Logger;
 public class DecacCompiler {
     private static final Logger LOG = Logger.getLogger(DecacCompiler.class);
     private RegisterManager registerManager;
+    private final TstoManager tstoManager = new TstoManager();
     /**
      * Portable newline character.
      */
@@ -79,6 +81,10 @@ public class DecacCompiler {
      */
     public ErrorManager getErrorManager() {
         return errorManager;
+    }
+
+    public TstoManager getTstoManager() {
+        return tstoManager;
     }
 
     /**
@@ -134,6 +140,14 @@ public class DecacCompiler {
      */
     public void addInstruction(Instruction instruction, String comment) {
         program.addInstruction(instruction, comment);
+    }
+
+    public int getSizeProgram() {
+        return program.getSizeProgram();
+    }
+
+    public void insertInstruction(Instruction instruction, int index) {
+        program.insertInstruction(instruction, index);
     }
 
     /**

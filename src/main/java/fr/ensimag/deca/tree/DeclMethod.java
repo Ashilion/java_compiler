@@ -166,6 +166,7 @@ public class DeclMethod extends AbstractDeclMethod{
     public void codeGenDeclMethod(DecacCompiler compiler) {
         compiler.addLabel(this.methodName.getMethodDefinition().getLabel());
         // Sauvegarde des registres
+        compiler.getTstoManager().start(compiler);
         compiler.getRegisterManager().contextSwitchStart();
         declVariables.codeGenDeclVar(compiler);
         inst.codeGenListInst(compiler);
@@ -177,6 +178,8 @@ public class DeclMethod extends AbstractDeclMethod{
         compiler.addLabel(this.methodName.getMethodDefinition().getLabelFin());
         compiler.getRegisterManager().contextSwitchEnd();
         compiler.addInstruction(new RTS());
+
+        compiler.getTstoManager().genCodeTsto(compiler);
 
         compiler.getRegisterManager().checkNoLeak(methodName.getName().getName());
     }

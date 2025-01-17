@@ -33,6 +33,14 @@ public class IMAProgram {
         lines.add(new Line(null, i, s));
     }
 
+    public void insertInstruction(Instruction i, int index){
+        lines.add(index, new Line(i));
+    }
+
+    public int getSizeProgram(){
+        return lines.size();
+    }
+
     /**
      * Append the content of program p to the current program. The new program
      * and p may or may not share content with this program, so p should not be

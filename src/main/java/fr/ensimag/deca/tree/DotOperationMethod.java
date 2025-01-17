@@ -70,6 +70,7 @@ public class DotOperationMethod extends AbstractDotOperation {
     protected void codeGenInst(DecacCompiler compiler) {
         int nombreParam = methodArgs.getList().size()+1;
         compiler.addInstruction(new ADDSP(nombreParam));
+        compiler.getTstoManager().addPush(nombreParam);
         object.codeGenInst(compiler);
         GPRegister reg = compiler.getRegisterManager().popRegister();
         compiler.addInstruction(new STORE(reg,new RegisterOffset(0, Register.SP)));
@@ -96,6 +97,7 @@ public class DotOperationMethod extends AbstractDotOperation {
         int offset = method.getMethodDefinition().getOffsetTable();
         compiler.addInstruction(new BSR(new RegisterOffset(offset,registreSelf)));
         compiler.addInstruction(new SUBSP(nombreParam));
+        compiler.getTstoManager().addPop(nombreParam);
         compiler.addInstruction(new LOAD(Register.R0,registreSelf ));
         compiler.getRegisterManager().switchPoppedRegisters();
     }
