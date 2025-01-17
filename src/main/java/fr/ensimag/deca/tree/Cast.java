@@ -32,14 +32,14 @@ public class Cast extends AbstractBinaryExpr {
         }
 
         /* Cas spécifiques pour les cast int/float */
-        if (targetType.isInt()) {
+        if (targetType.isInt() && exprType.isFloat()) {
             /* On remplace le noeud droit par un noeud ConvInt */
             ConvInt conv = new ConvInt(expr);
             conv.verifyExpr(compiler, localEnv, currentClass);
             replaceChildWith(expr, conv);
             this.isTrivial = true;
 
-        } else if (targetType.isFloat()) {
+        } else if (targetType.isFloat() && exprType.isInt()) {
             ConvFloat conv = new ConvFloat(expr);
             conv.verifyExpr(compiler, localEnv, currentClass);
             replaceChildWith(expr, conv);
