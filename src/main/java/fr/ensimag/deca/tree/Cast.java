@@ -46,6 +46,13 @@ public class Cast extends AbstractBinaryExpr {
             this.isTrivial = true;
 
         } else if (targetType.isClass() && exprType.isClassOrNull()) {
+            /* Si l'expression est "null" on peut faire le cast */
+            if (exprType.isNull()) {
+                this.isTrivial = true;
+                setType(targetType);
+                return targetType;
+            }
+
             ClassDefinition targetDef = getLeftOperand().getClassDefinition();
             ClassType targetClsType = targetDef.getType();
             ClassType exprClsType = expr.getType().asClassType(
@@ -64,7 +71,6 @@ public class Cast extends AbstractBinaryExpr {
              * A a2 = (B) a;        // ici type(a) (= A) n'est pas subtype de B
              */
             this.isTrivial = exprClsType.isSubClassOf(targetClsType);
-            System.out.println(exprClsType.getName() + " -> " + targetType.getName() + " isTrivial = " + isTrivial);
 
         } else {
             throw new ContextualError(
@@ -84,7 +90,6 @@ public class Cast extends AbstractBinaryExpr {
 
         /* Rien à faire si le cast est trivial */
         if (this.isTrivial) {
-            System.out.println("codegen trivial");
             return;
         }
 
