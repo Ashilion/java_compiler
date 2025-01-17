@@ -1,9 +1,14 @@
-class B {
+// Description:
+//    Return un field de la classe mère
+//
+// Resultats:
+//    2
 
+class B {
+    int x = 2;
 }
 
 class A extends B{
-    int x = 2;
     int returnParam(){
         return x;
     }

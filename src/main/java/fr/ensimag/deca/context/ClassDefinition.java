@@ -74,13 +74,6 @@ public class ClassDefinition extends TypeDefinition {
     public void setCurrentEndMethodLabel(Label currentEndMethodLabel) {
         this.currentEndMethodLabel = currentEndMethodLabel;
     }
-    public void setNumberOfFields(int numberOfFields) {
-        this.numberOfFields = numberOfFields;
-    }
-
-    public int getNumberOfFields() {
-        return numberOfFields;
-    }
 
     public int getTotalNumberOfFields() {
         if (superClass == null) return this.numberOfFields;
@@ -94,11 +87,6 @@ public class ClassDefinition extends TypeDefinition {
 
     public int getNumberOfMethods() {
         return numberOfMethods;
-    }
-
-    public void setNumberOfMethods(int n) {
-        Validate.isTrue(n >= 0);
-        numberOfMethods = n;
     }
 
     public int incNumberOfMethods() {

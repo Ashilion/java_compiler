@@ -1,0 +1,21 @@
+// Description:
+//    appel de fonction avec 2 paramètres
+//
+// Resultats:
+// Result of (2 + 3) * 4 should be 20 : 20
+
+class MathUtils {
+    int add(int a, int b) {
+        return a + b;
+    }
+
+    int multiply(int a, int b) {
+        return a * b;
+    }
+}
+
+{
+    MathUtils m = new MathUtils();
+    int result = m.multiply(m.add(2, 3), 4);
+    println("Result of (2 + 3) * 4 should be 20 : ",result);
+}

@@ -14,7 +14,6 @@ public class MethodDefinition extends ExpDefinition {
     private final Signature signature;
     private Label label;
     private Label labelFin;
-    private int index;
     private int offsetTable;
 
     @Override
@@ -39,10 +38,6 @@ public class MethodDefinition extends ExpDefinition {
     }
     public void setLabelFin(Label label) {
         this.labelFin = label;
-    }
-
-    public int getIndex() {
-        return index;
     }
 
     public int getOffsetTable(){
@@ -70,7 +65,6 @@ public class MethodDefinition extends ExpDefinition {
     public MethodDefinition(Type type, Location location, Signature signature, int index) {
         super(type, location);
         this.signature = signature;
-        this.index = index;
     }
 
     public Signature getSignature() {

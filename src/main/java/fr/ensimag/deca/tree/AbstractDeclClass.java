@@ -49,11 +49,6 @@ public abstract class AbstractDeclClass extends Tree {
         this.className.getDefinition().setIndex(index);
     }
 
-    protected int getIndex(){
-        return this.className.getDefinition().getIndex();
-    }
-
-
     protected abstract void codeGenMethodTable(DecacCompiler compiler);
 
     public static AbstractDeclClass createObject(DecacCompiler compiler) {

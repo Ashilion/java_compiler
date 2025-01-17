@@ -1,0 +1,21 @@
+// Description:
+//    Initialisation à null, puis réellement initialisé
+//
+// Resultats:
+//    p should be null initially
+//    p should no longer be null after instantiation, x=2
+
+class Point2D{
+    int x=2;
+}
+
+{
+    Point2D p=null;
+
+    if(p==null){
+        println("p should be null initially");
+    }
+
+    p = new Point2D();
+    println("p should no longer be null after instantiation, x=",p.x);
+}

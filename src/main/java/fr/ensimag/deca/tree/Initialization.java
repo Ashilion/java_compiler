@@ -14,17 +14,7 @@ import org.apache.commons.lang.Validate;
  * @date 01/01/2025
  */
 public class Initialization extends AbstractInitialization {
-
-    public AbstractExpr getExpression() {
-        return expression;
-    }
-
     private AbstractExpr expression;
-
-    public void setExpression(AbstractExpr expression) {
-        Validate.notNull(expression);
-        this.expression = expression;
-    }
 
     public Initialization(AbstractExpr expression) {
         Validate.notNull(expression);
@@ -46,7 +36,7 @@ public class Initialization extends AbstractInitialization {
             this.replaceChildWith(expression, newChild);
         }
 
-        if ((t.sameType(expression.getType()))) return;
+        if ((t.canBeAssignedWith(expression.getType()))) return;
 
         /* Si ça n'est pas le cas, on lève une erreur */
         throw new ContextualError(

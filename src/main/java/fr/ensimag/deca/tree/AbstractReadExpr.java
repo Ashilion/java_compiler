@@ -20,9 +20,7 @@ public abstract class AbstractReadExpr extends AbstractExpr {
         super();
     }
 
-    public NullaryInstruction getInstruction() {
-        throw new UnsupportedOperationException();
-    }
+    public abstract NullaryInstruction getInstruction();
 
     @Override
     protected void codeGenInst(DecacCompiler compiler) {

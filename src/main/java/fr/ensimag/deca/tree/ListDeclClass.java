@@ -3,7 +3,9 @@ package fr.ensimag.deca.tree;
 import fr.ensimag.deca.DecacCompiler;
 import fr.ensimag.deca.context.ContextualError;
 import fr.ensimag.deca.tools.IndentPrintStream;
+import fr.ensimag.ima.pseudocode.Label;
 import fr.ensimag.ima.pseudocode.instructions.ADDSP;
+import fr.ensimag.ima.pseudocode.instructions.BSR;
 import org.apache.log4j.Logger;
 
 import java.io.PrintStream;
@@ -83,6 +85,13 @@ public class ListDeclClass extends TreeList<AbstractDeclClass> {
         for (AbstractDeclClass decl : getList()) {
             decl.codeGenMethodTable(compiler);
         }
+
+        /*
+         * Fix pour que la LB soit au bon endroit quand on arrive dans le main.
+         * Impossible de modifier LB directement
+         */
+        compiler.addInstruction(new BSR(new Label("main")));
+        compiler.addLabel(new Label("main"));
     }
 
     public void codeGenInitMethode(DecacCompiler compiler) {

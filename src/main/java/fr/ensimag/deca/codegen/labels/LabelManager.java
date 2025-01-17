@@ -1,9 +1,10 @@
 package fr.ensimag.deca.codegen.labels;
 
 public class LabelManager {
-    IfLabelManager ifLabels = new IfLabelManager();
-    WhileLabelManager whileLabels = new WhileLabelManager();
-    OpBoolLabelManager opBoolLabels = new OpBoolLabelManager();
+    private final IfLabelManager ifLabels = new IfLabelManager();
+    private final WhileLabelManager whileLabels = new WhileLabelManager();
+    private final OpBoolLabelManager opBoolLabels = new OpBoolLabelManager();
+    private final CastLabelManager castLabels = new CastLabelManager();
 
     public IfLabelManager getIfLabels() {
         return ifLabels;
@@ -15,5 +16,9 @@ public class LabelManager {
 
     public WhileLabelManager getWhileLabels() {
         return whileLabels;
+    }
+
+    public CastLabelManager getCastLabels() {
+        return castLabels;
     }
 }

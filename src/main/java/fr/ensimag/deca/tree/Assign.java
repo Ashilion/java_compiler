@@ -64,7 +64,7 @@ public class Assign extends AbstractBinaryExpr {
         expType = getRightOperand().getType();
 
         /* On vérifie que les types matchent */
-        if (!idType.sameType(expType)) {
+        if (!idType.canBeAssignedWith(expType)) {
             throw new ContextualError(
                     "Le type de l'expression ne correspond pas à celui de l'identifiant "
                     + " (" + idType + " <- " + expType + ")",

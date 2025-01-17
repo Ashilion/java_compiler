@@ -1,7 +1,6 @@
 package fr.ensimag.deca.tree;
 
 import fr.ensimag.deca.DecacCompiler;
-import fr.ensimag.deca.codegen.RegisterManager;
 import fr.ensimag.deca.context.ClassDefinition;
 import fr.ensimag.deca.context.ContextualError;
 import fr.ensimag.deca.context.EnvironmentExp;
@@ -29,8 +28,6 @@ public class Return extends AbstractReturn{
         }
         else {
             jumpLabel = currentClass.getCurrentEndMethodLabel();
-            //todo refactor avec RValue
-            //returnExpr.verifyRValue(compiler, localEnv, currentClass, returnType);
             Type expType = returnExpr.verifyExpr(compiler, localEnv, currentClass);
             Type.implicitCastIfNeeded(this, returnExpr, returnType, compiler, localEnv, currentClass);
 
@@ -45,7 +42,7 @@ public class Return extends AbstractReturn{
             expType = returnExpr.getType();
 
             /* On vérifie que les types matchent */
-            if (!returnType.sameType(expType)) {
+            if (!returnType.canBeAssignedWith(expType)) {
                 throw new ContextualError(
                         "Le type de l'expression ne correspond pas à celui de l'identifiant "
                                 + " (" + returnType + " <- " + expType + ")",
@@ -74,6 +71,11 @@ public class Return extends AbstractReturn{
     @Override
     protected void prettyPrintChildren(PrintStream s, String prefix) {
         returnExpr.prettyPrintChildren(s, prefix);
+    }
+
+    @Override
+    protected void iterChildren(TreeFunction f) {
+        returnExpr.iterChildren(f);
     }
 
     @Override

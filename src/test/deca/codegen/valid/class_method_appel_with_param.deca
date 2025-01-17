@@ -1,3 +1,9 @@
+// Description:
+//    retourne le paramètre
+//
+// Resultats:
+// 8
+
 class A{
     int returnParam(int x){
         int a = x;

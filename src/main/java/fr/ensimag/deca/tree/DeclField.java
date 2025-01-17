@@ -2,6 +2,7 @@ package fr.ensimag.deca.tree;
 
 import fr.ensimag.deca.DecacCompiler;
 import fr.ensimag.deca.context.*;
+import fr.ensimag.deca.tools.DecacInternalError;
 import fr.ensimag.deca.tools.IndentPrintStream;
 import fr.ensimag.deca.tools.SymbolTable;
 import fr.ensimag.ima.pseudocode.GPRegister;
@@ -102,8 +103,7 @@ public class DeclField extends AbstractDeclField{
         initialization.verifyInitialization(compiler, declaredType, localEnv, currentClass);
 
         /* Pour les warnings */
-        if (initialization.exists()) varName.setInitialized();
-        else {
+        if (!initialization.exists()){
             if(declaredType.isInt()) {
                 IntLiteral val = new IntLiteral(0);
                 val.verifyExpr(compiler, localEnv, currentClass);
@@ -123,9 +123,9 @@ public class DeclField extends AbstractDeclField{
                 initialization.setLocation(this.getLocation());
             }
             else{
-                throw new ContextualError(
-                        "Impossible to initialize "+ this.varName.getName()+" with " + declaredType.getName(),
-                        this.getLocation());
+                throw new DecacInternalError(
+                        "La variable "+ this.varName.getName()+" n'est pas de meme type que " + declaredType.getName()
+                        + " et cela n'a pas été détecté avant");
             }
             initialization.verifyInitialization(compiler, declaredType, localEnv, currentClass);
         }
