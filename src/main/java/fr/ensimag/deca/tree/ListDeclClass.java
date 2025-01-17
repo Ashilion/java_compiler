@@ -80,7 +80,9 @@ public class ListDeclClass extends TreeList<AbstractDeclClass> {
         for (AbstractDeclClass decl : getList()) {
             nbMethods += decl.className.getClassDefinition().getAllMethods().size();
         }
+        compiler.getTstoManager().start(compiler);
         compiler.addInstruction(new ADDSP(nbMethods));
+        compiler.getTstoManager().addPush(nbMethods);
 
         for (AbstractDeclClass decl : getList()) {
             decl.codeGenMethodTable(compiler);
