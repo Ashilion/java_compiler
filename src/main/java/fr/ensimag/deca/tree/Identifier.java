@@ -268,6 +268,8 @@ public class Identifier extends AbstractIdentifier {
         } else if (definition.isParam()) {
             ParamDefinition paramDef = (ParamDefinition) definition;
             return new RegisterOffset(paramDef.getOffset(), Register.LB);
+        } else if (definition.isField()) {
+            return new RegisterOffset(-2, Register.LB);
         }
         throw new DecacInternalError("getAdress() pour " + definition.getNature() + " pas implémenté");
     }
