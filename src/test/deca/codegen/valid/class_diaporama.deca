@@ -2,13 +2,12 @@
 //    appel de fonction avec 2 paramètres
 //
 // Resultats:
-// p3.z =2
+// p3.z = 2
 
 class Point2D {
     int x, y;
 
     void diag(int a) {
-        println("passe dans diag a = ",a);
         x=x+a;
         y=y+a;
     }
@@ -34,5 +33,5 @@ class Point3D extends Point2D {
     p3 = new Point3D();
     p3.diag(2);
 
-    println("p3.z =", p3.z);
+    println("p3.z = ", p3.z);
 }
