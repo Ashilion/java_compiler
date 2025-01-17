@@ -1,11 +1,10 @@
 package fr.ensimag.deca.context;
 
+import fr.ensimag.deca.tools.SymbolTable;
 import fr.ensimag.deca.tree.Location;
 import fr.ensimag.ima.pseudocode.Label;
-import org.apache.commons.lang.Validate;
 
 import java.util.LinkedList;
-import java.util.List;
 
 /**
  * Definition of a class.
@@ -113,6 +112,11 @@ public class ClassDefinition extends TypeDefinition {
 
     public EnvironmentExp getMembers() {
         return members;
+    }
+
+    /* Seulement à cause du Object.equals */
+    public void addMember(SymbolTable.Symbol name, MethodDefinition member) throws EnvironmentExp.DoubleDefException {
+        members.declare(name, member);
     }
 
     public ClassDefinition(ClassType type, Location location, ClassDefinition superClass) {
