@@ -33,6 +33,14 @@ public class IMAProgram {
         lines.add(new Line(null, i, s));
     }
 
+    public void insertInstruction(Instruction i, int index){
+        lines.add(index, new Line(i));
+    }
+
+    public int getSizeProgram(){
+        return lines.size();
+    }
+
     /**
      * Append the content of program p to the current program. The new program
      * and p may or may not share content with this program, so p should not be
@@ -41,7 +49,7 @@ public class IMAProgram {
     public void append(IMAProgram p) {
         lines.addAll(p.lines);
     }
-    
+
     /**
      * Add a line at the front of the program.
      */
@@ -71,7 +79,7 @@ public class IMAProgram {
     public void addFirst(Instruction i) {
         addFirst(new Line(i));
     }
-    
+
     public void addFirst(Instruction i, String comment) {
         addFirst(new Line(null, i, comment));
     }
