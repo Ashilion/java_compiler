@@ -604,6 +604,7 @@ decl_method returns[AbstractDeclMethod tree]
             insts.add(asm);
             $tree = new DeclMethod($type.tree, $ident.tree, $params.tree, new ListDeclVar(), insts);
             $tree.setLocation($type.tree.getLocation());
+            ((DeclMethod) $tree).setAsm();
         }
       ) {
 
