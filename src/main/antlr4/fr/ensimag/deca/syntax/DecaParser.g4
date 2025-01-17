@@ -436,6 +436,9 @@ primary_expr returns[AbstractExpr tree]
     | cast=OPARENT type CPARENT OPARENT expr CPARENT {
             assert($type.tree != null);
             assert($expr.tree != null);
+
+            $tree = new Cast($type.tree, $expr.tree);
+            setLocation($tree, $cast);
         }
     | literal {
             assert($literal.tree != null);
@@ -604,6 +607,7 @@ decl_method returns[AbstractDeclMethod tree]
             insts.add(asm);
             $tree = new DeclMethod($type.tree, $ident.tree, $params.tree, new ListDeclVar(), insts);
             $tree.setLocation($type.tree.getLocation());
+            ((DeclMethod) $tree).setAsm();
         }
       ) {
 

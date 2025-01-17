@@ -28,7 +28,8 @@ public class Asm extends AbstractInst {
 
     @Override
     public void decompile(IndentPrintStream s) {
-        s.print("asm(\"" + this.asmCode + "\");");
+        String decompiledAsm = asmCode.replace("\"", "\\\"");
+        s.print("asm(\"" + decompiledAsm + "\");");
     }
 
     @Override

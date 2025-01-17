@@ -20,6 +20,11 @@ public abstract class Type {
      */
     public abstract boolean sameType(Type otherType);
 
+    public boolean canBeAssignedWith(Type otherType) {
+        /* Dans le cas général, équivalent à sameType (sauf pour les classes) */
+        return sameType(otherType);
+    }
+
     @Override
     public boolean equals(Object obj) {
         if (obj instanceof Type) {
