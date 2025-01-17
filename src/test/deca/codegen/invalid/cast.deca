@@ -11,6 +11,6 @@ class B extends A{
 }
 
 {
-  B b = new A();
+  B b = (B) (new A());
   println("b.getTwo() = ", b.getTwo());
 }
