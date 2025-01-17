@@ -1,0 +1,27 @@
+// Resultats:
+// Pas d'erreur levée: ok
+
+class Foo {
+
+}
+
+class Bar extends Foo {
+
+}
+
+class Baz extends Bar {
+
+}
+
+
+{
+    // Cas trivial (Bar extends Foo)
+    Foo foo = (Foo) (new Baz());
+
+    // Cas non-trivial:
+    // type statique de foo est Foo (Foo extends pas Bar)
+    // MAIS type dynamique de foo est Baz, qui extends Bar
+    Bar bar = (Bar) (foo);
+
+    println("Pas d'erreur levée: ok");
+}
