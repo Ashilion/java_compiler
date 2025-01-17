@@ -48,6 +48,9 @@ public class DotOperationField extends AbstractDotOperation {
         FieldDefinition fieldDefinition = (FieldDefinition) fieldDef;
         // Si la visibilité est protected et qu'on est pas dans une classe fille il y a un probleme
         // todo verifier ce qu'on fait si on est dans la classe elle meme
+        if(fieldDefinition.getVisibility().equals(Visibility.PROTECTED) && currentClass == null){
+            throw new ContextualError("Field " + field.getName().getName() + " is protected and cant be accessed in main", getLocation());
+        }
         if(fieldDefinition.getVisibility().equals(Visibility.PROTECTED) && (!currentClass.getType().isSubClassOf(classDefinition.getType()))){
             throw new ContextualError("Field " + field.getName().getName() + " is protected and cant be accessed here", getLocation());
         }
