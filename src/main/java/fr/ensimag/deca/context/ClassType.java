@@ -70,6 +70,9 @@ public class ClassType extends Type {
     public boolean isSubClassOf(ClassType potentialSuperClass) {
         ClassDefinition def=this.definition;
         ClassDefinition parent = def.getSuperClass();
+        if(def==potentialSuperClass.getDefinition()){
+            return true;
+        }
         while (parent!=null){
             if(parent==potentialSuperClass.getDefinition()){
                 return true;
