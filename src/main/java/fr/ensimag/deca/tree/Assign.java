@@ -54,11 +54,11 @@ public class Assign extends AbstractBinaryExpr {
         Type.implicitCastIfNeeded(this, getRightOperand(), idType, compiler, localEnv, currentClass);
 
         /* Cast si c'est un int float */
-        if ((getRightOperand().getType().isFloat() && idType.isInt())){
-            ConvInt newChild = new ConvInt(getRightOperand());
-            newChild.verifyExpr(compiler, localEnv, currentClass);
-            this.replaceChildWith(getRightOperand(), newChild);
-        }
+//        if ((getRightOperand().getType().isFloat() && idType.isInt())){
+//            ConvInt newChild = new ConvInt(getRightOperand());
+//            newChild.verifyExpr(compiler, localEnv, currentClass);
+//            this.replaceChildWith(getRightOperand(), newChild);
+//        }
 
         /* Car il a potentiellement changé à cause du cast implicite */
         expType = getRightOperand().getType();

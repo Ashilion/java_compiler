@@ -1,0 +1,6 @@
+// Test du plus float
+// Resultats:
+// 2
+{
+    println(4/2);
+}
