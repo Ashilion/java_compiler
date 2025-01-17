@@ -238,19 +238,8 @@ public class Identifier extends AbstractIdentifier {
             RegisterOffset fieldAdr = new RegisterOffset(offset, reg);
             compiler.addInstruction(new LOAD(fieldAdr, reg));
         }
-        else if(definition.isClass()){
-            Logger.getLogger(DecacCompiler.class).info("Identifier " + getName() + " is a class");
-            DAddr objAdr = this.getAdress();
-            GPRegister tempReg = compiler.getRegisterManager().getAvailableRegister();
-
-            compiler.addInstruction(new LOAD(objAdr, tempReg));
-            if (!compiler.getCompilerOptions().getNoCheck()) {
-                compiler.addInstruction(new CMP(new NullOperand(), tempReg));
-                compiler.getErrorManager().addBEQ(NullDerefError.getInstance(), compiler);
-            }
-        }
         else{
-            Logger.getLogger(DecacCompiler.class).info("Identifier " + getName() + " is a ??");
+            throw new DecacInternalError("Identifier " + getName() + " is a ?? (not field, nor var, nor param)");
 
         }
     }
