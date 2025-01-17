@@ -2,7 +2,7 @@
 //    appel de fonction avec 2 paramètres
 //
 // Resultats:
-// 2
+// p3.z =2
 
 class Point2D {
     int x, y;

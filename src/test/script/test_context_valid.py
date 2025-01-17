@@ -28,7 +28,7 @@ if not deca_dir.is_dir():
     exit(1)
 
 # Parcourir tous les fichiers deca
-for deca_file in deca_dir.glob("*.deca"):
+for deca_file in deca_dir.rglob("*.deca"):
     try:
         # On execute le tes de syntax
         result = subprocess.run(

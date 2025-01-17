@@ -6,7 +6,8 @@
 //
 // Historique:
 //    cree le 01/01/2025
-
+// Resultats:
+//    a.getX() = 1
 // Un exemple de programme Deca
 
 class A {

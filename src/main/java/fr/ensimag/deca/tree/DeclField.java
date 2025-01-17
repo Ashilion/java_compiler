@@ -71,17 +71,13 @@ public class DeclField extends AbstractDeclField{
         SymbolTable.Symbol fieldSymbol = this.varName.getName();
 
         ClassDefinition parentClass = currentClass.getSuperClass();
-        while (parentClass != null) {
-            ExpDefinition parentDef = parentClass.getMembers().get(fieldSymbol);
+        ExpDefinition parentDef = parentClass.getMembers().get(fieldSymbol);
 
-            if (parentDef!=null && !parentDef.isField()) {
-                throw new ContextualError(
-                        "Field '" + fieldSymbol.getName() + "' is already defined in a parent class and is not a field",
-                        getLocation()
-                );
-            }
-
-            parentClass = parentClass.getSuperClass();
+        if (parentDef!=null && !parentDef.isField()) {
+            throw new ContextualError(
+                    "Field '" + fieldSymbol.getName() + "' is already defined in a parent class and is not a field",
+                    getLocation()
+            );
         }
 
     }
