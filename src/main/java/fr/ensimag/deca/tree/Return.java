@@ -67,6 +67,12 @@ public class Return extends AbstractReturn{
         returnExpr.decompile(s);
         s.println(";");
     }
+    @Override
+    public void replaceChildWith(Tree child, Tree replacement) {
+        if(child == returnExpr){
+            returnExpr = (AbstractExpr)replacement;
+        }
+    }
 
     @Override
     protected void prettyPrintChildren(PrintStream s, String prefix) {
