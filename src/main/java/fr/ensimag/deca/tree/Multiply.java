@@ -78,16 +78,7 @@ public class Multiply extends AbstractOpArith {
         }
 
 
-
-
-        if (getLeftOperand().tryConstantFolding(compiler) != null) {
-            /* On remplace à gauche par la partie connue */
-            replaceChildWith(getLeftOperand(), getLeftOperand().tryConstantFolding(compiler));
-        }
-
-        if (getRightOperand().tryConstantFolding(compiler) != null) {
-            replaceChildWith(getRightOperand(), getRightOperand().tryConstantFolding(compiler));
-        }
+        replaceIfKnown(compiler);
 
         /* Cas où seulement la valeur de la partie de gauche est connue */
         if (leftVal != null) {
@@ -100,25 +91,7 @@ public class Multiply extends AbstractOpArith {
                 return getRightOperand();
             }
 
-            if (getRightOperand() instanceof Multiply){ // si la partie inconnue est une multiplication
-                if (((Multiply) getRightOperand()).getRightOperand().tryConstantFolding(compiler)==null){ //on test une commutation
-                    this.replaceChildWith(getLeftOperand(),((Multiply) getRightOperand()).getRightOperand());
-                    getRightOperand().replaceChildWith(((Multiply) getRightOperand()).getRightOperand(), left);
-                    if (getRightOperand().tryConstantFolding(compiler)==null) { //on test une autre commutation
-                        AbstractExpr nouv = getLeftOperand();
-                        this.replaceChildWith(getLeftOperand(),((Multiply) getRightOperand()).getLeftOperand());
-                        getRightOperand().replaceChildWith(((Multiply) getRightOperand()).getLeftOperand(), nouv);
-                    }
-                } else if (((Multiply) getRightOperand()).getLeftOperand().tryConstantFolding(compiler)==null) {//on test une commutation
-                    this.replaceChildWith(getLeftOperand(),((Multiply) getRightOperand()).getLeftOperand());
-                    getRightOperand().replaceChildWith(((Multiply) getRightOperand()).getLeftOperand(), left);
-                    if (getRightOperand().tryConstantFolding(compiler)==null) {//on test une autre commutation
-                        AbstractExpr nouv = getLeftOperand();
-                        this.replaceChildWith(getLeftOperand(),((Multiply) getRightOperand()).getRightOperand());
-                        getRightOperand().replaceChildWith(((Multiply) getRightOperand()).getRightOperand(), nouv);
-                    }
-                }
-            }
+
 
         }
         /* Cas où seulement la valeur de la partie de droite est connue */
@@ -133,25 +106,7 @@ public class Multiply extends AbstractOpArith {
             }
 
 
-            if (getLeftOperand() instanceof Multiply){// si la partie inconnue est une multpilication
-                if (((Multiply) getLeftOperand()).getRightOperand().tryConstantFolding(compiler)==null){//on test une commutation
-                    this.replaceChildWith(getRightOperand(),((Multiply) getLeftOperand()).getRightOperand());
-                    getLeftOperand().replaceChildWith(((Multiply) getLeftOperand()).getRightOperand(), right);
-                    if (getLeftOperand().tryConstantFolding(compiler)==null) {//on test une autre  commutation
-                        AbstractExpr nouv = getRightOperand();
-                        this.replaceChildWith(getRightOperand(),((Multiply) getLeftOperand()).getLeftOperand());
-                        getLeftOperand().replaceChildWith(((Multiply) getLeftOperand()).getLeftOperand(), nouv);
-                    }
-                } else if (((Multiply) getLeftOperand()).getLeftOperand().tryConstantFolding(compiler)==null) {//on test une commutation
-                    this.replaceChildWith(getRightOperand(),((Multiply) getLeftOperand()).getLeftOperand());
-                    getLeftOperand().replaceChildWith(((Multiply) getLeftOperand()).getLeftOperand(), right);
-                    if (getLeftOperand().tryConstantFolding(compiler)==null) {//on test une autre commutation
-                        AbstractExpr nouv = getRightOperand();
-                        this.replaceChildWith(getRightOperand(),((Multiply) getLeftOperand()).getRightOperand());
-                        getLeftOperand().replaceChildWith(((Multiply) getLeftOperand()).getRightOperand(), nouv);
-                    }
-                }
-            }
+
 
         }
 
@@ -231,5 +186,57 @@ public class Multiply extends AbstractOpArith {
 
 
 
+    }
+    public void multCommutation(DecacCompiler compiler){
+        AbstractExpr left = getLeftOperand().tryConstantFolding(compiler);
+        AbstractExpr right = getRightOperand().tryConstantFolding(compiler);
+
+        KnownValue<Number> leftVal = null;
+        KnownValue<Number> rightVal = null;
+
+        if (left != null && left.isKnownValue()) leftVal = (KnownValue<Number>) left;
+        if (right != null && right.isKnownValue()) rightVal = (KnownValue<Number>) right;
+        if (rightVal!=null){
+            if (getLeftOperand() instanceof Multiply){// si la partie inconnue est une multpilication
+                if (((Multiply) getLeftOperand()).getRightOperand().tryConstantFolding(compiler)==null){//on test une commutation
+                    this.replaceChildWith(getRightOperand(),((Multiply) getLeftOperand()).getRightOperand());
+                    getLeftOperand().replaceChildWith(((Multiply) getLeftOperand()).getRightOperand(), right);
+                    if (getLeftOperand().tryConstantFolding(compiler)==null) {//on test une autre  commutation
+                        AbstractExpr nouv = getRightOperand();
+                        this.replaceChildWith(getRightOperand(),((Multiply) getLeftOperand()).getLeftOperand());
+                        getLeftOperand().replaceChildWith(((Multiply) getLeftOperand()).getLeftOperand(), nouv);
+                    }
+                } else if (((Multiply) getLeftOperand()).getLeftOperand().tryConstantFolding(compiler)==null) {//on test une commutation
+                    this.replaceChildWith(getRightOperand(),((Multiply) getLeftOperand()).getLeftOperand());
+                    getLeftOperand().replaceChildWith(((Multiply) getLeftOperand()).getLeftOperand(), right);
+                    if (getLeftOperand().tryConstantFolding(compiler)==null) {//on test une autre commutation
+                        AbstractExpr nouv = getRightOperand();
+                        this.replaceChildWith(getRightOperand(),((Multiply) getLeftOperand()).getRightOperand());
+                        getLeftOperand().replaceChildWith(((Multiply) getLeftOperand()).getRightOperand(), nouv);
+                    }
+                }
+            }
+        }
+        if(leftVal!=null){
+            if (getRightOperand() instanceof Multiply){ // si la partie inconnue est une multiplication
+                if (((Multiply) getRightOperand()).getRightOperand().tryConstantFolding(compiler)==null){ //on test une commutation
+                    this.replaceChildWith(getLeftOperand(),((Multiply) getRightOperand()).getRightOperand());
+                    getRightOperand().replaceChildWith(((Multiply) getRightOperand()).getRightOperand(), left);
+                    if (getRightOperand().tryConstantFolding(compiler)==null) { //on test une autre commutation
+                        AbstractExpr nouv = getLeftOperand();
+                        this.replaceChildWith(getLeftOperand(),((Multiply) getRightOperand()).getLeftOperand());
+                        getRightOperand().replaceChildWith(((Multiply) getRightOperand()).getLeftOperand(), nouv);
+                    }
+                } else if (((Multiply) getRightOperand()).getLeftOperand().tryConstantFolding(compiler)==null) {//on test une commutation
+                    this.replaceChildWith(getLeftOperand(),((Multiply) getRightOperand()).getLeftOperand());
+                    getRightOperand().replaceChildWith(((Multiply) getRightOperand()).getLeftOperand(), left);
+                    if (getRightOperand().tryConstantFolding(compiler)==null) {//on test une autre commutation
+                        AbstractExpr nouv = getLeftOperand();
+                        this.replaceChildWith(getLeftOperand(),((Multiply) getRightOperand()).getRightOperand());
+                        getRightOperand().replaceChildWith(((Multiply) getRightOperand()).getRightOperand(), nouv);
+                    }
+                }
+            }
+        }
     }
 }
