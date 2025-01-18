@@ -179,7 +179,9 @@ public class DecacCompiler {
          *
          * Avec la regex ce fichier devient mon.super.deca.fichier.ass
          */
-        String destFile = sourceFile.replaceFirst("\\.deca$", ".ass");
+
+        String destFile = sourceFile.replaceFirst("\\.deca$", "");
+        destFile = destFile + ".ass";
         PrintStream err = System.err;
         PrintStream out = System.out;
         LOG.debug("Compiling file " + sourceFile + " to assembly file " + destFile);
