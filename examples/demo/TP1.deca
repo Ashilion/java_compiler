@@ -1,6 +1,6 @@
 class Rational{
-    protected int num;
-    protected int denom;
+    protected int num=1;
+    protected int denom=1;
 
     int getNum(){
         return this.num;
