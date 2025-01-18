@@ -1,0 +1,15 @@
+class A{
+    int x = 2;
+}
+class B extends A{
+    int method(B b){
+        return 2*x;
+    }
+}
+
+{
+    A a = new A();
+    B b = new B();
+    println(b.method(b)); // passe
+    println(b.method(a)); // passe pas
+}

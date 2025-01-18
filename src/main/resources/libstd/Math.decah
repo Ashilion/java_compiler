@@ -1,0 +1,76 @@
+// Grenoble INP - Ensimag projet GL -*- mode: java -*-
+// Library for class Math of Deca, coded in Deca
+
+class Math {
+    float PI = 3.141592653589793;
+
+    float sin(float f) {
+        println("sin(f) not yet implemented");
+    }
+    float cos(float f) {
+
+    }
+    float asin(float f) {
+        if(f<-1 || f>1){
+            println("le paramètre doit etre compris entre -1 et 1");
+            1/0;
+        }
+        return f;
+    }
+    float atan(float f) {
+        println("atan(f) not yet implemented");
+    }
+    float ulp(float f) {
+        println("ulp(f) not yet implemented");
+    }
+
+    float power(int x, int n){
+        float pow = this.power(x,n/2);
+        if(n<0){
+            println("impossible de mettre à une puissance négative");
+            1/0;
+        }
+        if(n==0){
+            return 1;
+        }
+
+        if(n%2 == 1){
+            pow = this.power(x, (n-1) / 2);
+            return x * pow * pow;
+        }
+        return pow * pow;
+    }
+
+    // récuperé de : https://stackoverflow.com/questions/21665940/determining-square-root-using-newtons-method
+    float squareRoot(int number, float precision) {
+        float guess = number / 2.0; // Initial guess
+        if (number < 0) {
+            println("Le nombre doit être positif.");
+            1/0;
+        }
+
+        while (this.abs(guess * guess - number) > precision) {
+            guess = (guess + number / guess) / 2.0; // Update guess
+        }
+        return guess;
+    }
+
+    float abs(float number){
+        if(number<0){
+            return -1*number;
+        }
+        return number;
+    }
+}
+
+
+{
+    Math m = new Math();
+    println( m.abs( (float)(-3) ) );
+    println( m.abs( (float)(2) ) );
+    println(m.squareRoot(36,0.001));
+    println(m.squareRoot(42,0.00001));
+    println(m.asin(0.55));
+}
+
+// End of Deca Math library

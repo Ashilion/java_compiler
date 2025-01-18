@@ -1,0 +1,91 @@
+/* Exemple des possibilités offertes par decac */
+
+/**
+ * Représente un noeud d'une liste chainée
+ * val: la valeur du noeud
+ * next: le noeud suivant
+ */
+class Node {
+    int val;
+    Node next;
+
+    void setVal(int val) {
+        this.val = val;
+    }
+}
+
+/**
+ * Liste chainée d'entiers
+ * head: la tête de la liste
+ */
+class LinkedList {
+    Node head = null;
+
+    void append(int val) {
+        Node current;
+        Node toInsert = new Node();
+        toInsert.setVal(val);
+
+        /* Cas où la liste est vide */
+        if (this.head == null) {
+            this.head = toInsert;
+        } else {
+            current = this.head;
+            while (current.next != null) {
+                current = current.next;
+            }
+
+            current.next = toInsert;
+        }
+    }
+
+    void push(int val) {
+        Node tmp;
+        Node toInsert = new Node();
+        toInsert.setVal(val);
+
+        if (this.head == null) {
+            this.head = toInsert;
+        } else {
+            toInsert.next = this.head;
+            this.head = toInsert;
+        }
+    }
+
+    int get(int index){
+        int i = 0;
+        Node toReturn = this.head;
+        if(index < 0){
+            println("l'index est plus petit que 0");
+            1/0; // on ne peut pas throw une erreur
+        }
+        if(this.head == null){
+            println("la liste est vide, impossible de renvoyer la valeur à la position ",i);
+            1/0; // on ne peut pas throw une erreur
+        }
+        while(i!=index && toReturn != null){
+            toReturn = toReturn.next;
+            i = i+1;
+        }
+        if(toReturn == null){
+            println("la liste est plus petite que ",i," impossible de renvoyer la valeur");
+            1/0; // on ne peut pas throw une erreur
+        }
+        return toReturn.val;
+    }
+
+    void printList() {
+        Node current = this.head;
+        print("(");
+        while (current != null) {
+            print(current.val);
+            if (current.next != null) {
+                print(", ");
+            }
+
+            current = current.next;
+        }
+
+        print(")");
+    }
+}
