@@ -29,8 +29,8 @@ public class Minus extends AbstractOpArith {
         // partie de gauche ou le resultat sera stocké - reste utilisé
         GPRegister leftReg = compiler.getRegisterManager().peekRegister();
 
-        compiler.addInstruction(new SUB(rightReg,leftReg));
-        if(getType().isFloat()){
+        compiler.addInstruction(new SUB(rightReg, leftReg));
+        if (getType().isFloat()) {
             compiler.getErrorManager().addBOV(OverflowError.getInstance(), compiler);
         }
         compiler.getRegisterManager().switchPoppedRegisters();
@@ -57,9 +57,11 @@ public class Minus extends AbstractOpArith {
     @Override       // Optimisation spécifique au Minus, donc on override
     protected AbstractExpr tryConstantFolding(DecacCompiler compiler) {
 
-        if (getLeftOperand().equals(getRightOperand())){ // x-x=0
+        if (getLeftOperand().equals(getRightOperand())) { // x-x=0
             return new KnownValue<Number>(0);
         }
+
+        this.multMoinsX();
 
         AbstractExpr left = getLeftOperand().tryConstantFolding(compiler);
         AbstractExpr right = getRightOperand().tryConstantFolding(compiler);
@@ -80,7 +82,7 @@ public class Minus extends AbstractOpArith {
         /* Cas où seulement la valeur de la partie de droite est connue */
         if (rightVal != null) {
             /* Cas où la partie de droite est =0: la valeur sera donc celle de gauche */
-            if (rightVal.getValue().doubleValue()==0) {
+            if (rightVal.getValue().doubleValue() == 0) {
                 return getLeftOperand();
             }
 
@@ -116,4 +118,56 @@ public class Minus extends AbstractOpArith {
         }
         return false;
     }
+
+    public void multMoinsX() {
+
+        if (getLeftOperand() instanceof Multiply && ((Multiply) getLeftOperand()).Contained(getRightOperand()) != null) { // Si sous forme (n*x)+x
+            Multiply mult;
+            AbstractExpr X;
+            mult=(Multiply) getLeftOperand();
+            X= getRightOperand();
+            boolean isFloat;
+            if (((Multiply) mult.Contained(X)).getRightOperand().Contained(X) != null) {
+                isFloat = ((Multiply) mult.Contained(X)).getRightOperand().getType().isFloat();
+            } else {
+                isFloat = ((Multiply) mult.Contained(X)).getLeftOperand().getType().isFloat();
+            }
+            mult.replaceBy1(X);
+            Minus coeff;
+            if (isFloat) {
+                coeff = new Minus(mult, new KnownValue<>(1.0f));
+            } else {
+                coeff = new Minus(mult, new KnownValue<>(1));
+            }
+            Multiply nouv = new Multiply(coeff, (X));// (dd + g)*dg
+            this.replaceChildWith(mult, nouv);
+            this.replaceChildWith(X, new KnownValue<>(0));
+        }
+        if (getRightOperand() instanceof Multiply && ((Multiply) getRightOperand()).Contained(getLeftOperand()) != null) {//Si sous forme x+(n*x)
+            Multiply mult;
+            AbstractExpr X;
+            mult=(Multiply) getRightOperand();
+            X= getLeftOperand();
+            boolean isFloat;
+            if (((Multiply) mult.Contained(X)).getRightOperand().Contained(X) != null) {
+                isFloat = ((Multiply) mult.Contained(X)).getRightOperand().getType().isFloat();
+            } else {
+                isFloat = ((Multiply) mult.Contained(X)).getLeftOperand().getType().isFloat();
+            }
+            mult.replaceBy1(X);
+            Minus coeff;
+            if (isFloat) {
+                coeff = new Minus(new KnownValue<>(1.0f), mult);
+            } else {
+                coeff = new Minus(new KnownValue<>(1), mult);
+            }
+            Multiply nouv = new Multiply(coeff, (X));// (dd + g)*dg
+            this.replaceChildWith(X, nouv);
+            this.replaceChildWith(mult, new KnownValue<>(0));
+        }
+
+
+    }
+
+
 }
