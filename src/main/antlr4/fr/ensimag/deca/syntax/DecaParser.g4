@@ -449,6 +449,7 @@ literal returns[AbstractExpr tree]
             } catch (NumberFormatException e) {
                 // ToDo: lever exception
                 $tree = null;
+                throw new NumberRecognitionException(this, $ctx);
             }
         }
     | fd=FLOAT {
@@ -456,8 +457,8 @@ literal returns[AbstractExpr tree]
                 $tree = new FloatLiteral(Float.parseFloat($fd.text));
                 setLocation($tree, $fd);
             } catch (NumberFormatException e) {
-                // ToDo: lever exception
                 $tree = null;
+                throw new NumberRecognitionException(this, $ctx);
             }
         }
     | STRING {
