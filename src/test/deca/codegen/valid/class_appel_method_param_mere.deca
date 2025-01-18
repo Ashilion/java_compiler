@@ -1,3 +1,9 @@
+// description :
+// cast implicit pour un appel de méthode
+// Resultats:
+// 4
+// 4
+
 class A{
     int x = 2;
     int method(A a){
