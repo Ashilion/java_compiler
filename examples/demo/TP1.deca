@@ -1,0 +1,146 @@
+class Rational{
+    protected int num;
+    protected int denom;
+
+    int getNum(){
+        return this.num;
+    }
+    int getDenom(){
+        return this.denom;
+    }
+
+    void setNum(int n){
+        this.num = n;
+    }
+    void setDenom(int n){
+        if(n==0){
+            println("Impossible de mettre le dénominateur à 0");
+            1/0;
+        }
+        this.denom = n;
+    }
+
+    void afficheFraction(){
+        println(this.num," / ", this.denom);
+    }
+
+    void mult(Rational a){
+        this.num = this.num * a.getNum();
+        this.denom = this.denom * a.getDenom();
+    }
+
+    void add(Rational a){
+        this.num = this.num * a.getDenom() + a.getNum()*this.denom;
+        this.denom = this.denom * a.getDenom();
+    }
+}
+
+class ReducedRational extends Rational{
+    int pgcd(int a, int b){
+            if(a==0){
+                return b;
+            }
+            if(b==0){
+                return a;
+            }
+            while(a!=b){
+                if(a<b){
+                    b=b-a;
+                }
+                else{
+                    a = a-b;
+                }
+            }
+            return a;
+        }
+
+        void setNum(int n){
+            int pgc = this.pgcd(n,this.getDenom());
+            this.num = n/pgc;
+            this.denom = this.denom/pgc;
+        }
+        void setDenom(int n){
+            int pgc = this.pgcd(n,this.getDenom());
+            if(n==0){
+                println("Impossible de mettre le dénominateur à 0");
+                1/0;
+            }
+            this.denom = n/pgc;
+            this.num = this.num/pgc;
+        }
+
+        void mult(Rational a){
+            int pgc;
+            this.num = this.num * a.getNum();
+            this.denom = this.denom * a.getDenom();
+            pgc = this.pgcd(this.getNum(),this.getDenom());
+            this.num=this.num/pgc;
+            this.denom=this.denom/pgc;
+        }
+
+        void add(Rational a){
+            int pgc;
+            this.num = this.num * a.getDenom() + a.getNum()*this.denom;
+            this.denom = this.denom * a.getDenom();
+            pgc = this.pgcd(this.getNum(),this.getDenom());
+            this.num=this.num/pgc;
+            this.denom=this.denom/pgc;
+        }
+}
+
+
+{
+    Rational TroisDemi = new Rational();
+    Rational DivZero = new Rational();
+    Rational multiplication = new Rational();
+    Rational UnDemi = new Rational();
+
+    ReducedRational RTroisDemi = new ReducedRational();
+    ReducedRational RDivZero = new ReducedRational();
+    ReducedRational Rmultiplication = new ReducedRational();
+    ReducedRational RUnDemi = new ReducedRational();
+
+    println("avec la classe Rational :");
+
+    TroisDemi.setNum(3);
+    TroisDemi.setDenom(2);
+    print("La fraction Trois Demi s'écrit : ");
+    TroisDemi.afficheFraction();
+
+    println("Il est impossible d'avoir un dénominateur à 0");
+    DivZero.setNum(1);
+    //DivZero.setDenom(0);
+    //DivZero.afficheFraction();
+
+    print("3/2 * 1/3 = ");
+    multiplication.setNum(1);
+    multiplication.setDenom(3);
+    TroisDemi.mult(multiplication);
+    TroisDemi.afficheFraction();
+    // trois Demi vaut 1/2 maintenant
+
+    print("3/6 + 1/2 = ");
+    UnDemi.setNum(1);
+    UnDemi.setDenom(2);
+    TroisDemi.add(UnDemi);
+    TroisDemi.afficheFraction();
+
+    println("avec la classe ReducedRational :");
+
+    RTroisDemi.setNum(3);
+    RTroisDemi.setDenom(2);
+    print("La fraction Trois Demi s'écrit : ");
+    RTroisDemi.afficheFraction();
+
+    print("3/2 * 1/3 = ");
+    Rmultiplication.setNum(1);
+    Rmultiplication.setDenom(3);
+    RTroisDemi.mult(Rmultiplication);
+    RTroisDemi.afficheFraction();
+
+    print("3/6 + 1/2 = ");
+    RUnDemi.setNum(1);
+    RUnDemi.setDenom(2);
+    RTroisDemi.add(RUnDemi);
+    RTroisDemi.afficheFraction();
+}
