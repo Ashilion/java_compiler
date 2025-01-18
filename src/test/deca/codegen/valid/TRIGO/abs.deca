@@ -1,0 +1,7 @@
+#include "Math.decah"
+
+{
+    Math m = new Math();
+    println("|-3| = ", m.abs( (float)(-3) ) );
+    println("|2| = ", m.abs( (float)(2) ) );
+}

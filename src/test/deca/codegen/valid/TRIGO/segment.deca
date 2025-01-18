@@ -1,0 +1,8 @@
+#include "Math.decah"
+
+{
+    Math m = new Math();
+    println("332 % 2 PI = ",m.segment(332.0));
+    println("PI%PI = ", m.segment(m.PI));
+    println("0%PI = ", m.segment(0.0));
+}

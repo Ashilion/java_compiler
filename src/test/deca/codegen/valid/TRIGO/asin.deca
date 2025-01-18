@@ -1,0 +1,11 @@
+#include "Math.decah"
+
+{
+    Math m = new Math();
+    println("asin(sin(PI)) =", m.asin(m.sin(m.PI)));
+    println("asin(sin(PI/2)) =", m.asin(m.sin(m.PI/2)));
+    println("asin(sin(PI/3)) =", m.asin(m.sin(m.PI/3)));
+    println("asin(sin(PI/4)) =", m.asin(m.sin(m.PI/4)));
+    println("asin(sin(PI/5)) =", m.asin(m.sin(m.PI/5)));
+    println("asin(sin(PI/6)) =", m.asin(m.sin(m.PI/6)));
+}

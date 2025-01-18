@@ -1,0 +1,11 @@
+#include "Math.decah"
+
+{
+    Math m = new Math();
+    println("cos(PI) =", m.cos(m.PI));
+    println("cos(PI/2) =", m.cos(m.PI/2));
+    println("cos(PI/3) =", m.cos(m.PI/3));
+    println("cos(PI/4) =", m.cos(m.PI/4));
+    println("cos(PI/5) =", m.cos(m.PI/5));
+    println("cos(PI/6) =", m.cos(m.PI/6));
+ }

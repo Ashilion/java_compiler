@@ -1,0 +1,10 @@
+#include "Math.decah"
+
+{
+    Math m = new Math();
+    println("atan(1.0) =", m.atan(1.0));
+    println("atan(0.0) =", m.atan(0.0));
+    println("atan(+inf) = ",m.atan(999999999999.9));
+    println("atan(-inf) = ",m.atan(-999999999999.9));
+    //println("atan(sin(PI/4)/cos(PI/4)) =", m.atan(m.sin(m.PI/4)/m.cos(m.PI/4)));
+}
