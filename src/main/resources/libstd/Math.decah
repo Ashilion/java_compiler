@@ -5,21 +5,22 @@ class Math {
     float PI = 3.141592653589793;
 
     float segment(float x){
-        while(x<-PI){
+        while(x<=-PI){
             x = x+PI;
         }
-        while(x>PI){
+        while(x>=PI){
             x= x-PI;
         }
         return x;
     }
 
     float sin(float f) {
-        float res = 0;
-        float result = f;
-        float term =f;
+        float result;
+        float term;
         int n = 1;
         f = this.segment(f);
+        result = f;
+        term =f;
         if(f < 0){
             f = -f;
             if(f > this.PI/2){
@@ -81,6 +82,7 @@ class Math {
          }
          return result;
     }
+
     float atan(float f) {
         float result = f;
         float term = f;
@@ -101,6 +103,7 @@ class Math {
         }
         return result;
     }
+
     float ulp(float f) {
         println("ulp(f) not yet implemented");
     }
