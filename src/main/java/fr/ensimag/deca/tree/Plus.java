@@ -105,7 +105,7 @@ public class Plus extends AbstractOpArith {
 
         MultXMultTotal(compiler); // Resoud la sommes de multiplication
 
-        plusCommutation(compiler);
+        plusCommutation(compiler); // effectue la commutation pour la somme
 
 
            if(this.changement==1){
@@ -176,21 +176,7 @@ public class Plus extends AbstractOpArith {
         return nouv;
     }
 
-    public void replaceIfKnown(DecacCompiler compiler){
-        if (getLeftOperand().tryConstantFolding(compiler)!= null) { // si gauche connue
 
-            /* On remplace à gauche par la partie connue */
-            replaceChildWith(getLeftOperand(), getLeftOperand().tryConstantFolding(compiler));
-
-        }
-
-        if (getRightOperand().tryConstantFolding(compiler) != null) {
-            replaceChildWith(getRightOperand(), getRightOperand().tryConstantFolding(compiler));
-
-        }
-
-
-    }
 
     public void MultXMult(Multiply coe , AbstractExpr X , AbstractExpr CoteX ,DecacCompiler compiler){
         coe.replaceBy1( X);// On remplace dg a gauche par 1
