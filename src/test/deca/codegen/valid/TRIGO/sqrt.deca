@@ -3,3 +3,12 @@
 //Resultats:
 //sqrt(36) = 6.00000e+00
 //sqrt(42) = 6.48074e+00
+
+
+#include "Math.decah"
+
+{
+    Math m = new Math();
+    println("sqrt(36) = ",m.squareRoot(36,0.001));
+    println("sqrt(42) = ",m.squareRoot(42,0.00001));
+}
