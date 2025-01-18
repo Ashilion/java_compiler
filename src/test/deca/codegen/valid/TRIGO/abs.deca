@@ -1,3 +1,10 @@
+// Description :
+// test la valeur absolue du fichier Math
+// Resultats:
+// |-3| = 3.00000e+00
+// |2| = 2.00000e+00
+
+
 #include "Math.decah"
 
 {

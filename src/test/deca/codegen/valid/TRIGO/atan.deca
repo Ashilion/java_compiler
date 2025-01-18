@@ -1,3 +1,11 @@
+// Description :
+// test le atan du fichier Math
+// Resultats:
+//atan(1.0) =7.85449e-01
+//atan(0.0) =0.00000e+00
+//atan(+inf) = 1.57080e+00
+//atan(-inf) = -1.57080e+00
+
 #include "Math.decah"
 
 {

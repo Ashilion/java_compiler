@@ -1,3 +1,13 @@
+// Description :
+// test le sin du fichier Math
+// Resultats:
+//sin(PI) =0.00000e+00
+//sin(PI/2) =1.00000e+00
+//sin(PI/3) =8.66025e-01
+//sin(PI/4) =7.07106e-01
+//sin(PI/5) =5.87785e-01
+//sin(PI/6) =5.00000e-01
+
 #include "Math.decah"
 
 {

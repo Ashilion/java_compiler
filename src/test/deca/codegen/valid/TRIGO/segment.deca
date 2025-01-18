@@ -1,3 +1,9 @@
+// Description :
+// test le segment du fichier Math
+// Resultats:
+//332 % 2 PI = 2.13277e+00
+//PI%PI = 0.00000e+00
+//0%PI = 0.00000e+00
 #include "Math.decah"
 
 {

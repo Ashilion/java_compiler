@@ -1,3 +1,13 @@
+// Description :
+// test le asin du fichier Math
+// Resultats:
+//asin(sin(PI)) =0.00000e+00
+//asin(sin(PI/2)) =1.53099e+00
+//asin(sin(PI/3)) =1.04702e+00
+//asin(sin(PI/4)) =7.85342e-01
+//asin(sin(PI/5)) =6.28294e-01
+//asin(sin(PI/6)) =5.23585e-01
+
 #include "Math.decah"
 
 {

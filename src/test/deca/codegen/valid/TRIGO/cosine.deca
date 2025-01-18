@@ -1,3 +1,13 @@
+// Description :
+// test le cosinus du fichier Math
+// Resultats:
+//cos(PI) =1.00000e+00
+//cos(PI/2) =-0.00000e+00
+//cos(PI/3) =5.00000e-01
+//cos(PI/4) =7.07107e-01
+//cos(PI/5) =8.09016e-01
+//cos(PI/6) =8.66025e-01
+
 #include "Math.decah"
 
 {

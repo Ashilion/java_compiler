@@ -1,3 +1,33 @@
+// Description :
+// test du fichier Math
+// Resultats:
+//|-3| = 3.00000e+00
+//|2| = 2.00000e+00
+//sqrt(36) = 6.00000e+00
+//sqrt(42) = 6.48074e+00
+//cos(PI) =1.00000e+00
+//cos(PI/2) =-0.00000e+00
+//cos(PI/3) =5.00000e-01
+//cos(PI/4) =7.07107e-01
+//cos(PI/5) =8.09016e-01
+//cos(PI/6) =8.66025e-01
+//sin(PI) =0.00000e+00
+//sin(PI/2) =1.00000e+00
+//sin(PI/3) =8.66025e-01
+//sin(PI/4) =7.07106e-01
+//sin(PI/5) =5.87785e-01
+//sin(PI/6) =5.00000e-01
+//asin(sin(PI)) =0.00000e+00
+//asin(sin(PI/2)) =1.53099e+00
+//asin(sin(PI/3)) =1.04702e+00
+//asin(sin(PI/4)) =7.85342e-01
+//asin(sin(PI/5)) =6.28294e-01
+//asin(sin(PI/6)) =5.23585e-01
+//atan(1.0) =7.85449e-01
+//atan(0.0) =0.00000e+00
+//atan(+inf) = 1.57080e+00
+//atan(-inf) = -1.57080e+00
+
 #include "Math.decah"
 
 {
