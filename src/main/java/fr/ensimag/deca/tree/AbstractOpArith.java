@@ -81,4 +81,19 @@ public abstract class AbstractOpArith extends AbstractBinaryExpr {
             );
         }
     }
+    public void replaceIfKnown(DecacCompiler compiler){
+        if (getLeftOperand().tryConstantFolding(compiler)!= null) { // si gauche connue
+
+            /* On remplace à gauche par la partie connue */
+            replaceChildWith(getLeftOperand(), getLeftOperand().tryConstantFolding(compiler));
+
+        }
+
+        if (getRightOperand().tryConstantFolding(compiler) != null) {
+            replaceChildWith(getRightOperand(), getRightOperand().tryConstantFolding(compiler));
+
+        }
+
+
+    }
 }
