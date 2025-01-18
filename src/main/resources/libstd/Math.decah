@@ -4,21 +4,102 @@
 class Math {
     float PI = 3.141592653589793;
 
-    float sin(float f) {
-        println("sin(f) not yet implemented");
+    float segment(float x){
+        while(x<-PI){
+            x = x+PI;
+        }
+        while(x>PI){
+            x= x-PI;
+        }
+        return x;
     }
-    float cos(float f) {
 
+    float sin(float f) {
+        float res = 0;
+        float result = f;
+        float term =f;
+        int n = 1;
+        f = this.segment(f);
+        if(f < 0){
+            f = -f;
+            if(f > this.PI/2){
+                f = f - this.PI/2;
+                return -this.cos(f);
+            }
+            return -this.sin(f);
+        }
+        if(f >= this.PI/2){
+            f = f - this.PI/2;
+            return this.cos(f);
+        }
+        // série de Taylor
+        while (this.abs(term) > 0.0001) { // Tolérance
+            term =term*( -f * f / ((2 * n) * (2 * n + 1)));
+            result =result+ term;
+            n = n+1;
+        }
+        return result;
     }
+
+    float cos(float f) {
+        float term = 1; // Premier terme
+        float result = 1;
+        int n = 1; // Compteur pour les termes
+        f = this.segment(f);
+        if(f == 0.0){
+            return 1;
+        }
+        if(f < 0){
+            f = -f;
+        }
+        if(f >= this.PI/2){
+            f = f - this.PI/2;
+            return -this.sin(f);
+        }
+        // série de Taylor
+        while (this.abs(term) > 0.0001) { // Tolérance
+            term =term*( -f * f / ((2 * n - 1) * (2 * n)));
+            result = result + term;
+            n = n+1;
+        }
+        return result;
+    }
+
+
     float asin(float f) {
-        if(f<-1 || f>1){
+         float result = f;
+         int n = 1;
+         float term = f;
+         if(f<-1 || f>1){
             println("le paramètre doit etre compris entre -1 et 1");
             1/0;
-        }
-        return f;
+         }
+         while (this.abs(term) > 0.0001) { // Tolérance
+            term =term*( f * f * (2 * n - 1) * (2 * n - 1) / ((2 * n) * (2 * n + 1)));
+            result =result + term;
+            n=n+1;
+         }
+         return result;
     }
     float atan(float f) {
-        println("atan(f) not yet implemented");
+        float result = f;
+        float term = f;
+        int n = 1; // Compteur
+        float preCalc;
+        if (this.abs(f) > 1) {
+            preCalc = this.atan(1/f) ;
+            if(f>0){
+                return PI/2 - preCalc;
+            }
+            return -PI/2 - preCalc;
+        }
+
+        while (this.abs(term) > 0.0001) { // Tolérance
+            term = term*( -f * f * (2 * n - 1) / (2 * n + 1));
+            result =result + term;
+            n=n+1;
+        }
+        return result;
     }
     float ulp(float f) {
         println("ulp(f) not yet implemented");
@@ -61,16 +142,6 @@ class Math {
         }
         return number;
     }
-}
-
-
-{
-    Math m = new Math();
-    println( m.abs( (float)(-3) ) );
-    println( m.abs( (float)(2) ) );
-    println(m.squareRoot(36,0.001));
-    println(m.squareRoot(42,0.00001));
-    println(m.asin(0.55));
 }
 
 // End of Deca Math library
