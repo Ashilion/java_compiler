@@ -1,6 +1,7 @@
 package fr.ensimag.deca.tree;
 
 import fr.ensimag.deca.DecacCompiler;
+import fr.ensimag.deca.codegen.HeapOverflowError;
 import fr.ensimag.deca.context.*;
 import fr.ensimag.deca.tools.IndentPrintStream;
 import fr.ensimag.ima.pseudocode.GPRegister;
@@ -45,6 +46,11 @@ public class New extends AbstractExpr {
         GPRegister resReg = compiler.getRegisterManager().getAvailableRegister();
 
         compiler.addInstruction(new NEW(allocSize, resReg));
+
+        if (!compiler.getCompilerOptions().getNoCheck()) {
+            compiler.getErrorManager().addBOV(HeapOverflowError.getInstance(), compiler);
+        }
+
         RegisterOffset selfMethods = new RegisterOffset(classDef.getIndex(), Register.GB);
         compiler.addInstruction(new LEA(selfMethods, Register.R0), "R0 <- table des méthodes de " + className.getName());
 
