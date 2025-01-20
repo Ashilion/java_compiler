@@ -20,11 +20,11 @@ public class Return extends AbstractReturn{
     private Label jumpLabel;
     protected void verifyInst(DecacCompiler compiler, EnvironmentExp localEnv, ClassDefinition currentClass, Type returnType) throws ContextualError {
         if(currentClass == null) {
-            throw new ContextualError("Cant use return in main", getLocation());
+            throw new ContextualError("Can't use return in main", getLocation());
         }
         else if(returnType.isVoid()) {
             //todo verifier que c'est bien une erreur
-            throw new ContextualError("Cant use return in a void method", getLocation());
+            throw new ContextualError("Can't use return in a void method", getLocation());
         }
         else {
             jumpLabel = currentClass.getCurrentEndMethodLabel();
@@ -44,7 +44,7 @@ public class Return extends AbstractReturn{
             /* On vérifie que les types matchent */
             if (!returnType.canBeAssignedWith(expType)) {
                 throw new ContextualError(
-                        "Le type de l'expression ne correspond pas à celui de l'identifiant "
+                        "Returned expression's type doesn't match method"
                                 + " (" + returnType + " <- " + expType + ")",
                         getLocation()
                 );

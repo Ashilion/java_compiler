@@ -28,14 +28,14 @@ public abstract class AbstractOpBool extends AbstractBinaryExpr {
         /* On vérifie que les expressions sont des nombres */
         if (!leftType.isBoolean()) {
             throw new ContextualError(
-                    "L'expression " + getLeftOperand().decompile() + " n'est pas un boolean",
+                    "The expression " + getLeftOperand().decompile() + " is not a boolean",
                     getLeftOperand().getLocation()
             );
         }
 
         if (!rightType.isBoolean()) {
             throw new ContextualError(
-                    "L'expression " + getRightOperand().decompile() + " n'est pas un boolean",
+                    "The expression " + getRightOperand().decompile() + " is not a boolean",
                     getRightOperand().getLocation()
             );
         }

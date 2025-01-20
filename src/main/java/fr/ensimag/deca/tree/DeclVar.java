@@ -37,7 +37,10 @@ public class DeclVar extends AbstractDeclVar {
         /* On créé la définition de la variable */
         Type declaredType = type.verifyType(compiler);
         if(declaredType.isVoid()){
-            throw new ContextualError("Type of variable cannot be void",this.getLocation());
+            throw new ContextualError(
+                    "Type of variable" + varName.getName() + "cannot be void",
+                    this.getLocation()
+            );
         }
         VariableDefinition def = new VariableDefinition(declaredType, getLocation());
         varName.setDefinition(def);
@@ -53,7 +56,7 @@ public class DeclVar extends AbstractDeclVar {
             localEnv.declare(varName.getName(), def);
         } catch (EnvironmentExp.DoubleDefException e) {
             throw new ContextualError(
-                    "La variable " + varName.getName() + " est déjà déclarée !",
+                    "Variable " + varName.getName() + " is already declared.",
                     getLocation()
             );
         }

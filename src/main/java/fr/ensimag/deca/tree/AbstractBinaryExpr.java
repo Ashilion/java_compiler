@@ -90,14 +90,14 @@ public abstract class AbstractBinaryExpr extends AbstractExpr {
         /* On vérifie que les expressions sont des nombres */
         if (!(leftType.isFloat() || leftType.isInt())) {
             throw new ContextualError(
-                    "L'expression " + getLeftOperand().decompile() + " n'est pas un nombre",
+                    "The expression " + getLeftOperand().decompile() + " is not a number",
                     getLeftOperand().getLocation()
             );
         }
 
         if (!(rightType.isFloat() || rightType.isInt())) {
             throw new ContextualError(
-                    "L'expression " + getRightOperand().decompile() + " n'est pas un nombre",
+                    "The expression " + getRightOperand().decompile() + " is not a number",
                     getRightOperand().getLocation()
             );
         }

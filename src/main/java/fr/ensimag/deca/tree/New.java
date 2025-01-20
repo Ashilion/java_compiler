@@ -24,7 +24,7 @@ public class New extends AbstractExpr {
         TypeDefinition classDef = compiler.environmentType.getTypeDefinition(className.getName());
         if (classDef == null) {
             throw new ContextualError(
-                    "Le type " + className.getName() + " n'est pas déclaré",
+                    "Type " + className.getName() + " is not declared.",
                     getLocation()
             );
         }

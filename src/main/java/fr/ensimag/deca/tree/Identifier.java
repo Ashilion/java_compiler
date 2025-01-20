@@ -174,7 +174,7 @@ public class Identifier extends AbstractIdentifier {
         ExpDefinition def = localEnv.get(name);
         if (def == null) {
                 throw new ContextualError(
-                        "L'identifiant " + name + " n'est pas déclaré",
+                        "Identifier " + name + " is not declared.",
                         getLocation()
                 );
         }

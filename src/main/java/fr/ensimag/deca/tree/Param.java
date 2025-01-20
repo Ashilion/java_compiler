@@ -43,7 +43,7 @@ public class Param extends Tree{
             paramEnv.declare(identifier.getName(), identifier.getExpDefinition());
         } catch (EnvironmentExp.DoubleDefException e) {
             throw new ContextualError(
-                    "Le paramètre " + identifier.getName() + " est déjà déclaré !",
+                    "Parameter " + identifier.getName() + " is already declared.",
                     getLocation()
             );
         }

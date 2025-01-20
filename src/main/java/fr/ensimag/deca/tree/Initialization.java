@@ -40,7 +40,8 @@ public class Initialization extends AbstractInitialization {
 
         /* Si ça n'est pas le cas, on lève une erreur */
         throw new ContextualError(
-                "L'initialisation n'a pas le même type que la variable",
+                "Initialization's type doesn't match the declared type"
+                        + " (" + t.getName() + " receives " + expression.getType().getName() + ")",
                 getLocation()
         );
     }

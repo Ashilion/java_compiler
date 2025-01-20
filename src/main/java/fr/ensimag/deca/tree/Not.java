@@ -27,7 +27,7 @@ public class Not extends AbstractUnaryExpr {
         Type operandType = getOperand().verifyExpr(compiler, localEnv, currentClass);
         if (!operandType.isBoolean()) {
             throw new ContextualError(
-                    "L'expression " + getOperand().decompile() + " n'est pas un boolean",
+                    "The expression " + getOperand().decompile() + " is not a boolean",
                     getOperand().getLocation()
             );
         }

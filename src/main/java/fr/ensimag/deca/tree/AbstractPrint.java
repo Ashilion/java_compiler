@@ -46,7 +46,7 @@ public abstract class AbstractPrint extends AbstractInst {
             Type typeExpr = a.verifyExpr(compiler, localEnv, currentClass);
             if (!(typeExpr.isInt() || typeExpr.isFloat() || typeExpr.isString())) {
                 throw new ContextualError(
-                        "Le type n'est pas affichable",
+                        "Cannot print type: " + typeExpr.getName(),
                         a.getLocation()
                 );
             }
