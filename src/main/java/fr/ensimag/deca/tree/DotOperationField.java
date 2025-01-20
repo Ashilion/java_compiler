@@ -52,7 +52,11 @@ public class DotOperationField extends AbstractDotOperation {
             throw new ContextualError("Field " + field.getName().getName() + " is protected and cant be accessed in main", getLocation());
         }
         if(fieldDefinition.getVisibility().equals(Visibility.PROTECTED) && (!currentClass.getType().isSubClassOf(classDefinition.getType()))){
-            throw new ContextualError("Field " + field.getName().getName() + " is protected and cant be accessed here", getLocation());
+            throw new ContextualError(
+                    "Field " + field.getName().getName() + " is protected and cant be accessed in "
+                            + currentClass.getType().getName(),
+                    getLocation()
+            );
         }
 
         this.field.setDefinition(fieldDefinition);

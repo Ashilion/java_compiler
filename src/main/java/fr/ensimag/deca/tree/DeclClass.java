@@ -42,10 +42,16 @@ public class DeclClass extends AbstractDeclClass {
     protected void verifyClass(DecacCompiler compiler) throws ContextualError {
         TypeDefinition superClassTypeDef = compiler.environmentType.getTypeDefinition(superClass.getName());
         if(superClassTypeDef == null) {
-            throw new ContextualError("The extended class does not exist", getLocation());
+            throw new ContextualError(
+                    "The extended class (" + superClass.getName() + ") does not exist",
+                    getLocation()
+            );
         }
         if(!superClassTypeDef.isClass()){
-            throw new ContextualError("Cannot extend not object type", getLocation());
+            throw new ContextualError(
+                    "Cannot extend non-object type (" + superClass.getName() + ")",
+                    getLocation()
+            );
         }
         ClassDefinition superClassDef = (ClassDefinition)superClassTypeDef;
         superClass.setDefinition(superClassDef);

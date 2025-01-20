@@ -135,7 +135,7 @@ public class DeclField extends AbstractDeclField{
             currentClass.incNumberOfFields();
         } catch (EnvironmentExp.DoubleDefException e) {
             throw new ContextualError(
-                    "L'attribut " + varName.getName() + " est déjà déclaré !",
+                    "Field " + varName.getName() + " is already declared.",
                     getLocation()
             );
         }

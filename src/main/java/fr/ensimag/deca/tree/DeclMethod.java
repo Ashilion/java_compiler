@@ -144,7 +144,7 @@ public class DeclMethod extends AbstractDeclMethod{
             localEnv.declare(methodSymbol, methDef);
         } catch (EnvironmentExp.DoubleDefException e) {
             throw new ContextualError(
-                    "La variable " + methodSymbol.getName() + " est déjà déclarée !",
+                    "Variable " + methodSymbol.getName() + " is already declared.",
                     getLocation()
             );
         }
