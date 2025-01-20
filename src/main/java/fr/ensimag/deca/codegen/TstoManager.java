@@ -51,7 +51,7 @@ public class TstoManager {
      * @param compiler
      */
     public void genCodeTsto(DecacCompiler compiler){
-        if(maxCompteur == 0) return;
+        if(maxCompteur+tailleContextSwitch == 0) return;
         compiler.insertInstruction(new TSTO(maxCompteur+tailleContextSwitch), lineToInsertTsto);
         compiler.getErrorManager().addBOV(StackOverflowError.getInstance(), compiler ,lineToInsertTsto+1);
         resetCompteur();
