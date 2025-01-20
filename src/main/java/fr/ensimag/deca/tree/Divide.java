@@ -75,9 +75,9 @@ public class Divide extends AbstractOpArith {
             return new KnownValue<Number>(1);
         }
         if (getRightOperand().Contained(getLeftOperand())!=null){
+            Multiply rempl= (Multiply) getRightOperand().Contained(getLeftOperand());
             ((Multiply) getRightOperand()).replaceBy1(getLeftOperand());
 
-            Multiply rempl= (Multiply) getRightOperand().Contained(getLeftOperand());
             if (rempl.getLeftOperand().getType().isFloat()){
                 this.replaceChildWith(getLeftOperand(), new FloatLiteral(1.0f));
             }

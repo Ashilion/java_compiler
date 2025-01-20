@@ -166,6 +166,9 @@ public class Multiply extends AbstractOpArith {
     }
 
     public void replaceBy1( AbstractExpr x){ //supose que x est compris dans la mult
+
+
+
         Multiply rempl= (Multiply) this.Contained(x);
         if (rempl.getRightOperand().Contained(x)!=null){
             if (rempl.getLeftOperand().getType().isFloat()){
@@ -188,16 +191,9 @@ public class Multiply extends AbstractOpArith {
 
     }
     public void multCommutation(DecacCompiler compiler){
-        AbstractExpr left = getLeftOperand().tryConstantFolding(compiler);
-        AbstractExpr right = getRightOperand().tryConstantFolding(compiler);
 
-        KnownValue<Number> leftVal = null;
-        KnownValue<Number> rightVal = null;
-
-        if (left != null && left.isKnownValue()) leftVal = (KnownValue<Number>) left;
-        if (right != null && right.isKnownValue()) rightVal = (KnownValue<Number>) right;
-        if (rightVal!=null){
             if (getLeftOperand() instanceof Multiply){// si la partie inconnue est une multpilication
+                AbstractExpr right= getRightOperand();
                 if (((Multiply) getLeftOperand()).getRightOperand().tryConstantFolding(compiler)==null){//on test une commutation
                     this.replaceChildWith(getRightOperand(),((Multiply) getLeftOperand()).getRightOperand());
                     getLeftOperand().replaceChildWith(((Multiply) getLeftOperand()).getRightOperand(), right);
@@ -216,9 +212,9 @@ public class Multiply extends AbstractOpArith {
                     }
                 }
             }
-        }
-        if(leftVal!=null){
+
             if (getRightOperand() instanceof Multiply){ // si la partie inconnue est une multiplication
+                AbstractExpr left= getLeftOperand();
                 if (((Multiply) getRightOperand()).getRightOperand().tryConstantFolding(compiler)==null){ //on test une commutation
                     this.replaceChildWith(getLeftOperand(),((Multiply) getRightOperand()).getRightOperand());
                     getRightOperand().replaceChildWith(((Multiply) getRightOperand()).getRightOperand(), left);
@@ -237,6 +233,7 @@ public class Multiply extends AbstractOpArith {
                     }
                 }
             }
+
         }
-    }
+
 }
