@@ -29,7 +29,7 @@ public class DotOperationField extends AbstractDotOperation {
         Type type = object.verifyExpr(compiler, localEnv, currentClass);
         if(!type.isClass()){
             //todo meilleur message d'erreur
-            throw new ContextualError("Cannot use . for something else than a class", getLocation());
+            throw new ContextualError("Cannot use . for something else than an object", getLocation());
         }
 
 //        field.verifyExpr(compiler, localEnv, currentClass);
