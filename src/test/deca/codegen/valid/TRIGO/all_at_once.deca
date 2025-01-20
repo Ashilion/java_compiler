@@ -1,0 +1,62 @@
+// Description :
+// test du fichier Math
+// Resultats:
+//|-3| = 3.00000e+00
+//|2| = 2.00000e+00
+//sqrt(36) = 6.00000e+00
+//sqrt(42) = 6.48074e+00
+//cos(PI) =1.00000e+00
+//cos(PI/2) =-0.00000e+00
+//cos(PI/3) =5.00000e-01
+//cos(PI/4) =7.07107e-01
+//cos(PI/5) =8.09016e-01
+//cos(PI/6) =8.66025e-01
+//sin(PI) =0.00000e+00
+//sin(PI/2) =1.00000e+00
+//sin(PI/3) =8.66025e-01
+//sin(PI/4) =7.07106e-01
+//sin(PI/5) =5.87785e-01
+//sin(PI/6) =5.00000e-01
+//asin(sin(PI)) =0.00000e+00
+//asin(sin(PI/2)) =1.53099e+00
+//asin(sin(PI/3)) =1.04702e+00
+//asin(sin(PI/4)) =7.85342e-01
+//asin(sin(PI/5)) =6.28294e-01
+//asin(sin(PI/6)) =5.23585e-01
+//atan(1.0) =7.85449e-01
+//atan(0.0) =0.00000e+00
+//atan(+inf) = 1.57080e+00
+//atan(-inf) = -1.57080e+00
+
+#include "Math.decah"
+
+{
+    Math m = new Math();
+    println("|-3| = ", m.abs( (float)(-3) ) );
+    println("|2| = ", m.abs( (float)(2) ) );
+    println("sqrt(36) = ",m.squareRoot(36,0.001));
+    println("sqrt(42) = ",m.squareRoot(42,0.00001));
+    println("cos(PI) =", m.cos(m.PI));
+    println("cos(PI/2) =", m.cos(m.PI/2));
+    println("cos(PI/3) =", m.cos(m.PI/3));
+    println("cos(PI/4) =", m.cos(m.PI/4));
+    println("cos(PI/5) =", m.cos(m.PI/5));
+    println("cos(PI/6) =", m.cos(m.PI/6));
+    println("sin(PI) =", m.sin(m.PI));
+    println("sin(PI/2) =", m.sin(m.PI/2));
+    println("sin(PI/3) =", m.sin(m.PI/3));
+    println("sin(PI/4) =", m.sin(m.PI/4));
+    println("sin(PI/5) =", m.sin(m.PI/5));
+    println("sin(PI/6) =", m.sin(m.PI/6));
+    println("asin(sin(PI)) =", m.asin(m.sin(m.PI)));
+    println("asin(sin(PI/2)) =", m.asin(m.sin(m.PI/2)));
+    println("asin(sin(PI/3)) =", m.asin(m.sin(m.PI/3)));
+    println("asin(sin(PI/4)) =", m.asin(m.sin(m.PI/4)));
+    println("asin(sin(PI/5)) =", m.asin(m.sin(m.PI/5)));
+    println("asin(sin(PI/6)) =", m.asin(m.sin(m.PI/6)));
+    println("atan(1.0) =", m.atan(1.0));
+    println("atan(0.0) =", m.atan(0.0));
+    println("atan(+inf) = ",m.atan(999999999999.9));
+    println("atan(-inf) = ",m.atan(-999999999999.9));
+    //println("atan(sin(PI/4)/cos(PI/4)) =", m.atan(m.sin(m.PI/4)/m.cos(m.PI/4)));
+}
