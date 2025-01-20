@@ -1,0 +1,11 @@
+class Foo {
+    protected int x = 3;
+}
+
+class Bar extends Foo {
+    void logX() {
+        Foo foo = new Foo();
+        this.x = 4;
+        println("foo.x = ", foo.x, ", this.x = ", x);
+    }
+}

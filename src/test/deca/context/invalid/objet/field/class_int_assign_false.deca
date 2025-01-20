@@ -1,0 +1,7 @@
+class A{
+    int x=3;
+}
+{
+    A a = new A();
+    a.x = false;
+}

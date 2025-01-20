@@ -1,0 +1,18 @@
+// Affiche des quotes dans le string
+// Resultats:
+// 1
+
+class C {
+    int x = 3;
+    int y = 1;
+}
+
+class D extends C {
+    int x = 7;
+    int z = 2;
+}
+
+{
+    D d = new D();
+    println(d.y);
+}

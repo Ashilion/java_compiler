@@ -53,7 +53,7 @@ public class IfThenElse extends AbstractInst {
             throws ContextualError {
         Type type  = condition.verifyExpr(compiler, localEnv, currentClass);
         if(type != compiler.environmentType.BOOLEAN){
-            throw new ContextualError("L’expression évaluée dans la condition du if doit-être de type booléen", getLocation());
+            throw new ContextualError("Condition must be a boolean", getLocation());
         }
         thenBranch.verifyListInst(compiler, localEnv, currentClass, returnType);
         elseBranch.verifyListInst(compiler, localEnv, currentClass, returnType);

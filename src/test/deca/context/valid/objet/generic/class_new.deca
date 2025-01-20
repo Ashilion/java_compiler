@@ -1,0 +1,10 @@
+class A {
+    protected int x;
+
+    int getX() {
+    }
+}
+
+{
+    A a = new A();
+}

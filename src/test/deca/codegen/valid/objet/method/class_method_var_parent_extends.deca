@@ -1,0 +1,20 @@
+// Description:
+//    Return un field de la classe mère
+//
+// Resultats:
+//    2
+
+class B {
+    int x = 2;
+}
+
+class A extends B{
+    int returnParam(){
+        return x;
+    }
+}
+
+{
+    A a = new A();
+    println(a.returnParam());
+}

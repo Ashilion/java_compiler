@@ -1,0 +1,27 @@
+// Description:
+//    affecte tous les fields sur 1 ligne
+//
+// Resultats:
+//a.x = 3; a.y = 3; a.z = 3
+
+class A{
+    int x,y,z;
+    void setXYZ(int a){
+        this.x = this.y = this.z = a ;
+    }
+    int getX(){
+        return x;
+    }
+    int getY(){
+        return y;
+    }
+    int getZ(){
+        return z;
+    }
+}
+
+{
+    A a = new A();
+    a.setXYZ(3);
+    println("a.x = ",a.getX(),"; a.y = ",a.getY(),"; a.z = ",a.getZ());
+}

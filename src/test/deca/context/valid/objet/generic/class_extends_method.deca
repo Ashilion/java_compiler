@@ -1,0 +1,9 @@
+class A{
+    int methode(){
+    }
+}
+
+class B extends A{
+    int methode(){
+    }
+}

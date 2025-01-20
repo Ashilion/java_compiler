@@ -1,0 +1,22 @@
+package fr.ensimag.deca.tree;
+
+import fr.ensimag.deca.DecacCompiler;
+import fr.ensimag.deca.context.ClassDefinition;
+import fr.ensimag.deca.context.ContextualError;
+import fr.ensimag.deca.context.EnvironmentExp;
+
+
+public abstract class AbstractDeclMethod  extends Tree {
+
+    /**
+     * Implements non-terminal "decl_method"
+     * @param compiler contains "env_types" attribute
+     * @param currentClass
+     *          corresponds to the "class" attribute (null in the main bloc).
+     */
+    protected abstract void verifyDeclMethodBody(DecacCompiler compiler, ClassDefinition currentClass) throws ContextualError;
+    protected abstract void verifyDeclMethodMembers(DecacCompiler compiler, ClassDefinition currentClass) throws ContextualError;
+
+
+    public abstract void codeGenDeclMethod(DecacCompiler compiler);
+}

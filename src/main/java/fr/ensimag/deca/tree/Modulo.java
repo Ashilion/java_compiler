@@ -32,7 +32,7 @@ public class Modulo extends AbstractOpArith {
 
         if (!(leftType.sameType(rightType) && leftType.isInt())) {
             throw new ContextualError(
-                    "opérateur modulo appliqué sur un float",
+                    "Cannot use % operator between " + leftType.getName() + " and " + rightType.getName(),
                     getLocation()
             );
         }

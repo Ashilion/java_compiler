@@ -57,6 +57,11 @@ public class EnvironmentExp {
         return null;
     }
 
+    public ExpDefinition getCurrentLevel(Symbol key) {
+        ExpDefinition res = currentEnvironment.get(key);
+        return res;
+    }
+
 
     /**
      * Add the definition def associated to the symbol name in the environment.

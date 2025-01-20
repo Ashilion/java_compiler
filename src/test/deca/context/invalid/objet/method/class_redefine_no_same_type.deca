@@ -1,0 +1,10 @@
+class A{
+    int meth(){
+        return 1;
+    }
+}
+class B extends A{
+    float meth(){
+        return 1.0;
+    }
+}

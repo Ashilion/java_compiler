@@ -1,0 +1,22 @@
+// Description:
+//    appel de fonction avec 2 paramètres
+//
+// Resultats:
+// b.getTwo() = 3
+
+class A{
+    int getTwo(){
+        return 2;
+    }
+}
+
+class B extends A{
+    int getTwo(){
+        return 3;
+    }
+}
+
+{
+  A b = new B();
+  println("b.getTwo() = ", b.getTwo());
+}

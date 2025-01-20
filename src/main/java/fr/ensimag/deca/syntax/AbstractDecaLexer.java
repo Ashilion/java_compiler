@@ -174,7 +174,7 @@ public abstract class AbstractDecaLexer extends Lexer {
         }
 
         // ... and fall back to the standard library path if not found.
-        final URL url = ClassLoader.getSystemResource("include/" + name);
+        final URL url = ClassLoader.getSystemResource("libstd/" + name);
         if (url != null) {
             LOG.debug("Using library " + url);
             // Use fromReader(Reader, String) to catch the file name --- fromStream(InputStream) does not.

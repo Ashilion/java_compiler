@@ -53,7 +53,15 @@ public class ClassType extends Type {
 
     @Override
     public boolean sameType(Type otherType) {
-        return otherType.isClass();
+        return getName().equals(otherType.getName());
+    }
+
+    @Override
+    public boolean canBeAssignedWith(Type otherType) {
+        if (!otherType.isClassOrNull()) return false;
+        if (otherType.isNull()) return true;
+
+        return sameType(otherType) || ((ClassType) otherType).isSubClassOf(this);
     }
 
     /**
@@ -62,15 +70,17 @@ public class ClassType extends Type {
     public boolean isSubClassOf(ClassType potentialSuperClass) {
         ClassDefinition def=this.definition;
         ClassDefinition parent = def.getSuperClass();
+        if(def==potentialSuperClass.getDefinition()){
+            return true;
+        }
         while (parent!=null){
             if(parent==potentialSuperClass.getDefinition()){
                 return true;
             }
             parent=parent.getSuperClass();
         }
+
         return false;
-
-
     }
 
 

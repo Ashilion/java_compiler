@@ -37,6 +37,18 @@ public abstract class AbstractInst extends Tree {
 
 
     /**
+     * Utilisé pour déterminer si une instruction est une expression ou pas.
+     * Par exemple:
+     * if (...) {...} n'est pas une expression mais
+     * 2 + 3; l'est.
+     *
+     * @return true si l'instruction est aussi une expression, false sinon
+     */
+    public boolean isExpression() {
+        return false;
+    }
+
+    /**
      * Decompile the tree, considering it as an instruction.
      *
      * In most case, this simply calls decompile(), but it may add a semicolon if needed

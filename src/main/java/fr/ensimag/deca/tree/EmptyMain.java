@@ -20,6 +20,7 @@ public class EmptyMain extends AbstractMain {
     @Override
     protected void codeGenMain(DecacCompiler compiler) {
         //rien a faire
+        compiler.getTstoManager().genCodeTsto(compiler);
     }
 
     /**

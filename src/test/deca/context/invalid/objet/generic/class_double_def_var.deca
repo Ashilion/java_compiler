@@ -1,0 +1,6 @@
+class A{
+    int methode(){
+        int x;
+        int x=3;
+    }
+}

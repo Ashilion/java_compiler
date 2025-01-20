@@ -1,0 +1,16 @@
+// Description:
+//    Return directement à l'entrée de la fonction
+//
+// Resultats:
+//    4.00000e+00
+
+class A{
+    float return4(){
+        return 2.0+2.0;
+    }
+}
+
+{
+    A a = new A();
+    println(a.return4());
+}

@@ -1,0 +1,17 @@
+// Description:
+//    retourne le paramètre
+//
+// Resultats:
+// 8
+
+class A{
+    int returnParam(int x){
+        int a = x;
+        return a;
+    }
+}
+
+{
+    A a = new A();
+    println(a.returnParam(8));
+}

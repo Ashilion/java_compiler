@@ -2,6 +2,7 @@ package fr.ensimag.deca;
 
 import fr.ensimag.deca.codegen.ErrorManager;
 import fr.ensimag.deca.codegen.RegisterManager;
+import fr.ensimag.deca.codegen.TstoManager;
 import fr.ensimag.deca.codegen.labels.LabelManager;
 import fr.ensimag.deca.context.EnvironmentType;
 import fr.ensimag.deca.syntax.DecaLexer;
@@ -9,6 +10,7 @@ import fr.ensimag.deca.syntax.DecaParser;
 import fr.ensimag.deca.tools.DecacInternalError;
 import fr.ensimag.deca.tools.SymbolTable;
 import fr.ensimag.deca.tools.SymbolTable.Symbol;
+import fr.ensimag.deca.tree.AbstractDeclClass;
 import fr.ensimag.deca.tree.AbstractProgram;
 import fr.ensimag.deca.tree.LocationException;
 import fr.ensimag.ima.pseudocode.AbstractLine;
@@ -42,6 +44,7 @@ import org.apache.log4j.Logger;
 public class DecacCompiler {
     private static final Logger LOG = Logger.getLogger(DecacCompiler.class);
     private RegisterManager registerManager;
+    private final TstoManager tstoManager = new TstoManager();
     /**
      * Portable newline character.
      */
@@ -49,7 +52,11 @@ public class DecacCompiler {
     public final SymbolTable symbolTable= new SymbolTable();
     private final ErrorManager errorManager = new ErrorManager();
     private final LabelManager labelManager = new LabelManager();
-    public final EnvironmentType envType = new EnvironmentType(this);
+
+    /** The global environment for types (and the symbolTable) */
+    public final EnvironmentType environmentType = new EnvironmentType(this);
+
+    AbstractDeclClass objectClass = null;
 
     public DecacCompiler(CompilerOptions compilerOptions, File source) {
         super();
@@ -62,20 +69,22 @@ public class DecacCompiler {
         this.compilerOptions = compilerOptions;
 
         this.registerManager = new RegisterManager(compilerOptions.getRegisters(), this);
+        this.objectClass = AbstractDeclClass.createObject(this);
     }
 
     public RegisterManager getRegisterManager() {
         return registerManager;
     }
 
-    public EnvironmentType getEnvironmentType() {
-        return envType;
-    }
     /**
      * Error manager pour savoir quelle erreur placé a la fin
      */
     public ErrorManager getErrorManager() {
         return errorManager;
+    }
+
+    public TstoManager getTstoManager() {
+        return tstoManager;
     }
 
     /**
@@ -132,29 +141,34 @@ public class DecacCompiler {
     public void addInstruction(Instruction instruction, String comment) {
         program.addInstruction(instruction, comment);
     }
-    
+
+    public int getSizeProgram() {
+        return program.getSizeProgram();
+    }
+
+    public void insertInstruction(Instruction instruction, int index) {
+        program.insertInstruction(instruction, index);
+    }
+
     /**
-     * @see 
+     * @see
      * fr.ensimag.ima.pseudocode.IMAProgram#display()
      */
     public String displayIMAProgram() {
         return program.display();
     }
-    
+
     private final CompilerOptions compilerOptions;
     private final File source;
     /**
      * The main program. Every instruction generated will eventually end up here.
      */
     private final IMAProgram program = new IMAProgram();
- 
 
-    /** The global environment for types (and the symbolTable) */
-    public final EnvironmentType environmentType = new EnvironmentType(this);
 
 
     public Symbol createSymbol(String name) {
-         return this.symbolTable.create(name);
+        return this.symbolTable.create(name);
     }
 
     public LabelManager getLabelManager() {
@@ -179,7 +193,9 @@ public class DecacCompiler {
          *
          * Avec la regex ce fichier devient mon.super.deca.fichier.ass
          */
-        String destFile = sourceFile.replaceFirst("\\.deca$", ".ass");
+
+        String destFile = sourceFile.replaceFirst("\\.deca$", "");
+        destFile = destFile + ".ass";
         PrintStream err = System.err;
         PrintStream out = System.out;
         LOG.debug("Compiling file " + sourceFile + " to assembly file " + destFile);
@@ -220,7 +236,7 @@ public class DecacCompiler {
      * @return true on error
      */
     private boolean doCompile(String sourceName, String destName,
-            PrintStream out, PrintStream err)
+                              PrintStream out, PrintStream err)
             throws DecacFatalError, LocationException {
         AbstractProgram prog = doLexingAndParsing(sourceName, err);
         if(this.compilerOptions.getParse()){
@@ -241,9 +257,11 @@ public class DecacCompiler {
         }
         assert(prog.checkAllDecorations());
 
-        addComment("start main program");
+        addComment("start program");
         prog.codeGenProgram(this);
-        addComment("end main program");
+        addComment("end program");
+
+        registerManager.checkNoLeak();
         LOG.debug("Generated assembly code:" + nl + program.display());
         LOG.info("Output file assembly file is: " + destName);
 
@@ -289,4 +307,7 @@ public class DecacCompiler {
         return parser.parseProgramAndManageErrors(err);
     }
 
+    public AbstractDeclClass getObjectClass() {
+        return objectClass;
+    }
 }

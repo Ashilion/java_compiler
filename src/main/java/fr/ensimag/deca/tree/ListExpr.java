@@ -8,6 +8,8 @@ import fr.ensimag.deca.context.EnvironmentExp;
 import fr.ensimag.deca.syntax.DecaParser;
 import fr.ensimag.deca.tools.IndentPrintStream;
 
+import java.io.PrintStream;
+
 /**
  * List of expressions (eg list of parameters).
  *
@@ -25,6 +27,12 @@ public class ListExpr extends TreeList<AbstractExpr> {
             expr.decompile(s);
             if (i++ < size -1 ) s.print(", ");
         }
+    }
 
+    @Override
+    protected void prettyPrintChildren(PrintStream s, String prefix) {
+        for (AbstractExpr expr : getList()){
+            expr.prettyPrintChildren(s,prefix);
+        }
     }
 }

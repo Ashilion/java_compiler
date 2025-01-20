@@ -1,0 +1,12 @@
+// Resultats:
+// Pas d'erreur levée: ok
+
+class Foo {
+
+}
+
+
+{
+    Foo foo = (Foo) (null);
+    println("Pas d'erreur levée: ok");
+}

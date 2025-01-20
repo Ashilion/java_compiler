@@ -26,6 +26,7 @@ options {
 @header {
     import fr.ensimag.deca.tree.*;
     import java.io.PrintStream;
+    import fr.ensimag.ima.pseudocode.InlinePortion;
 }
 
 @members {
@@ -108,6 +109,7 @@ list_inst returns[ListInst tree]
     $tree = new ListInst();
 }
     : (inst {
+            assert($inst.tree!=null);
             $tree.add($inst.tree);
         }
       )*
@@ -154,6 +156,8 @@ inst returns[AbstractInst tree]
         }
     | RETURN expr SEMI {
             assert($expr.tree != null);
+            $tree = new Return($expr.tree);
+            setLocation($tree, $RETURN);
         }
     ;
 
@@ -203,7 +207,7 @@ expr returns[AbstractExpr tree]
 assign_expr returns[AbstractExpr tree]
     : e=or_expr (
         /* condition: expression e must be a "LVALUE" */ {
-            if (!($e.tree instanceof AbstractLValue)) {
+            if (!($e.tree instanceof AbstractIdentifier)) {
                 throw new InvalidLValue(this, $ctx);
             }
 
@@ -214,7 +218,7 @@ assign_expr returns[AbstractExpr tree]
             assert($e.tree != null);
             assert($e2.tree != null);
 
-            $tree = new Assign((AbstractLValue) $e.tree, $e2.tree);
+            $tree = new Assign((AbstractIdentifier) $e.tree, $e2.tree);
             setLocation($tree, $EQUALS);
         }
       | /* epsilon */ {
@@ -244,7 +248,7 @@ and_expr returns[AbstractExpr tree]
             $tree = $e.tree;
         }
     |  e1=and_expr AND e2=eq_neq_expr {
-            assert($e1.tree != null);                         
+            assert($e1.tree != null);
             assert($e2.tree != null);
 
             $tree = new And($e1.tree, $e2.tree);
@@ -309,6 +313,8 @@ inequality_expr returns[AbstractExpr tree]
     | e1=inequality_expr INSTANCEOF type {
             assert($e1.tree != null);
             assert($type.tree != null);
+            $tree = new InstanceOf($e1.tree, $type.tree);
+            setLocation($tree, $INSTANCEOF);
         }
     ;
 
@@ -340,21 +346,21 @@ mult_expr returns[AbstractExpr tree]
             $tree = $e.tree;
         }
     | e1=mult_expr TIMES e2=unary_expr {
-            assert($e1.tree != null);                                         
+            assert($e1.tree != null);
             assert($e2.tree != null);
 
             $tree = new Multiply($e1.tree, $e2.tree);
             setLocation($tree, $TIMES);
         }
     | e1=mult_expr SLASH e2=unary_expr {
-            assert($e1.tree != null);                                         
+            assert($e1.tree != null);
             assert($e2.tree != null);
 
             $tree = new Divide($e1.tree, $e2.tree);
             setLocation($tree, $SLASH);
         }
     | e1=mult_expr PERCENT e2=unary_expr {
-            assert($e1.tree != null);                                                                          
+            assert($e1.tree != null);
             assert($e2.tree != null);
 
             $tree = new Modulo($e1.tree, $e2.tree);
@@ -391,9 +397,14 @@ select_expr returns[AbstractExpr tree]
         (o=OPARENT args=list_expr CPARENT {
             // we matched "e1.i(args)"
             assert($args.tree != null);
+            $tree = new DotOperationMethod($e1.tree, $i.tree, $args.tree);
+            setLocation($tree,$e1.start);
+
         }
         | /* epsilon */ {
             // we matched "e.i"
+            $tree = new DotOperationField($e1.tree,$i.tree);
+            setLocation($tree,$e1.start);
         }
         )
     ;
@@ -421,11 +432,15 @@ primary_expr returns[AbstractExpr tree]
         }
     | NEW ident OPARENT CPARENT {
             assert($ident.tree != null);
-            //$tree = $ident.tree;
+            $tree = new New($ident.tree);
+            setLocation($tree, $NEW);
         }
     | cast=OPARENT type CPARENT OPARENT expr CPARENT {
             assert($type.tree != null);
             assert($expr.tree != null);
+
+            $tree = new Cast($type.tree, $expr.tree);
+            setLocation($tree, $cast);
         }
     | literal {
             assert($literal.tree != null);
@@ -474,8 +489,12 @@ literal returns[AbstractExpr tree]
             setLocation($tree, $FALSE);
         }
     | THIS {
+            $tree = new This();
+            setLocation($tree, $THIS);
         }
     | NULL {
+            $tree = new Null();
+            setLocation($tree, $NULL);
         }
     ;
 
@@ -494,74 +513,124 @@ list_classes returns[ListDeclClass tree]
 }
     :
       (c1=class_decl {
+        assert($c1.tree != null);
+        $tree.add($c1.tree);
         }
       )*
     ;
 
-class_decl
+class_decl returns [AbstractDeclClass tree]
+
     : CLASS name=ident superclass=class_extension OBRACE class_body CBRACE {
-        }
+        assert($name.tree != null);
+        assert($class_body.tree != null);
+        $tree=new DeclClass($name.tree,$superclass.tree, $class_body.tree);
+        setLocation($tree,$name.start);
+       }
     ;
 
 class_extension returns[AbstractIdentifier tree]
     : EXTENDS ident {
+            assert($ident.tree !=null);
+            $tree = $ident.tree;
         }
     | /* epsilon */ {
+            $tree = new Identifier(getDecacCompiler().createSymbol("Object"));
         }
     ;
 
-class_body
+class_body returns[ClassBody tree]
+@init{
+    ListDeclField fields = new ListDeclField();
+    ListDeclMethod methods = new ListDeclMethod();
+    $tree = new ClassBody(fields, methods);
+}
     : (m=decl_method {
+            methods.add($decl_method.tree);
         }
-      | decl_field_set
+      | decl_field_set[fields]
       )*
     ;
 
-decl_field_set
-    : v=visibility t=type list_decl_field
+decl_field_set[ListDeclField l] returns[ListDeclField tree]
+    : v=visibility t=type list_decl_field[$l, $v.v, $t.tree]
       SEMI
     ;
 
-visibility
+visibility returns [Visibility v]
     : /* epsilon */ {
+            $v = Visibility.PUBLIC;
         }
     | PROTECTED {
+            $v = Visibility.PROTECTED;
         }
     ;
 
-list_decl_field
-    : dv1=decl_field
-        (COMMA dv2=decl_field
+list_decl_field[ListDeclField l , Visibility v, AbstractIdentifier t]
+
+    : dv1=decl_field[$v, $t]{
+        assert($dv1.tree!=null);
+        $l.add($dv1.tree);
+    }
+        (COMMA dv2=decl_field[$v, $t]{
+            assert($dv2.tree!=null);
+            $l.add($dv2.tree);
+        }
       )*
     ;
 
-decl_field
+decl_field[Visibility v, AbstractIdentifier t] returns[AbstractDeclField tree]
+@init {
+        // Par défaut, pas d'initialisation
+        AbstractInitialization initVar = new NoInitialization();
+}
     : i=ident {
         }
       (EQUALS e=expr {
+            // Si il y a une initialisation, on met à jour
+              initVar = new Initialization($e.tree);
+              initVar.setLocation($e.tree.getLocation());
         }
       )? {
+            $tree = new DeclField($t, $i.tree, initVar, $v);
+            $tree.setLocation($i.tree.getLocation());
         }
     ;
 
-decl_method
+decl_method returns[AbstractDeclMethod tree]
 @init {
 }
     : type ident OPARENT params=list_params CPARENT (block {
+        $tree = new DeclMethod($type.tree, $ident.tree, $params.tree, $block.decls, $block.insts);
+        $tree.setLocation($type.tree.getLocation());
         }
       | ASM OPARENT code=multi_line_string CPARENT SEMI {
+            Asm asm = new Asm($multi_line_string.text);
+            ListInst insts = new ListInst();
+            insts.add(asm);
+            $tree = new DeclMethod($type.tree, $ident.tree, $params.tree, new ListDeclVar(), insts);
+            $tree.setLocation($type.tree.getLocation());
+            ((DeclMethod) $tree).setAsm();
         }
       ) {
+
         }
     ;
 
-list_params
+list_params returns[ListParam tree]
+    @init {
+        $tree = new ListParam();
+    }
     : (p1=param {
+            assert($p1.tree!=null);
+            $tree.add($p1.tree);
         } (COMMA p2=param {
+            assert($p2.tree!=null);
+            $tree.add($p2.tree);
         }
       )*)?
     ;
-    
+
 multi_line_string returns[String text, Location location]
     : s=STRING {
             $text = $s.text;
@@ -573,7 +642,9 @@ multi_line_string returns[String text, Location location]
         }
     ;
 
-param
+param returns[Param tree] //TO DO Param ou AbstractParam
     : type ident {
+            $tree = new Param($type.tree, $ident.tree);
+            $tree.setLocation($type.tree.getLocation());
         }
     ;

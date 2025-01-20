@@ -9,6 +9,18 @@ import fr.ensimag.deca.tree.Location;
  * @date 01/01/2025
  */
 public class ParamDefinition extends ExpDefinition {
+    //todo gerer l'offset
+
+    public int getOffset() {
+        return offset;
+    }
+
+    public void setOffset(int offset) {
+        this.offset = offset;
+    }
+
+    private int offset;
+
 
     public ParamDefinition(Type type, Location location) {
         super(type, location);
