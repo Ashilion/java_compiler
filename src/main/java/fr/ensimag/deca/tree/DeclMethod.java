@@ -156,6 +156,7 @@ public class DeclMethod extends AbstractDeclMethod{
         ExpDefinition parentDef = currentClass.getSuperClass().getMembers().get(this.methodName.getName());
         if(parentDef!=null && parentDef.isField()) throw new ContextualError("Cannot define method with the name of a field", getLocation());
         EnvironmentExp paramEnv = new EnvironmentExp(currentClass.getMembers());
+        currentClass.setCurrentEndMethodLabel(methodName.getMethodDefinition().getLabelFin());
         listParam.verifyParameters(compiler, paramEnv);
         declVariables.verifyListDeclVariable(compiler, paramEnv, currentClass);
         inst.verifyListInst(compiler, paramEnv, currentClass, returnType.getType());
