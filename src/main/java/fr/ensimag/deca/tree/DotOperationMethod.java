@@ -32,7 +32,6 @@ public class DotOperationMethod extends AbstractDotOperation {
 
         //on decore methode
 
-
         //verifier que la methode existe dans l'environnement de la classe
         ClassType classType = (ClassType) type;
         ClassDefinition classDefinition = classType.getDefinition();
@@ -48,13 +47,15 @@ public class DotOperationMethod extends AbstractDotOperation {
         MethodDefinition methodDefinition = (MethodDefinition) methodDef;
 
         //verifier la coherence de la signature et les types des paramètres passés
-        Signature signature = new Signature();
-        for (AbstractExpr e : methodArgs.getList()){
-            Type argType = e.verifyExpr(compiler, localEnv, currentClass);
-            signature.add(argType);
+        if(methodArgs.getList().size() != methodDefinition.getSignature().size()){
+            throw new ContextualError("Calling the function must have the same number of args", getLocation());
         }
-        if(!signature.equals(methodDefinition.getSignature())){
-            throw new ContextualError("Signature do not match for class " + classType.getName(), getLocation());
+        for (int i = 0; i < methodArgs.getList().size(); i++) {
+            Type argType = methodArgs.getList().get(i).verifyExpr(compiler, localEnv, currentClass);
+            Type otherType = methodDefinition.getSignature().getList().get(i);
+            if(!otherType.canBeAssignedWith(argType)){
+                throw new ContextualError(argType + " is not the same type (or subtype) as " + otherType, getLocation());
+            }
         }
         //Tout est bon on peut set le type
         setType(methodDefinition.getType());

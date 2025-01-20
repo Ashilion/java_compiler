@@ -24,5 +24,20 @@ public class Signature {
         }
         return false;
     }
+    public int size() {
+        return args.size();
+    }
 
+    public List<Type> getList() {
+        return args;
+    }
+
+    @Override
+    public String toString() {
+        StringBuilder ret = new StringBuilder();
+        for (Type t : args) {
+            ret.append(t.toString());
+        }
+        return ret.toString();
+    }
 }

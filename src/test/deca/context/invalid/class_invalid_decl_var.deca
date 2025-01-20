@@ -1,0 +1,11 @@
+class A {
+
+}
+
+class B {
+
+}
+
+{
+    B b = new A();
+}

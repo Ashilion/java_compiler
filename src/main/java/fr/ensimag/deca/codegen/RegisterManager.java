@@ -7,6 +7,7 @@ import fr.ensimag.ima.pseudocode.instructions.PUSH;
 import org.apache.log4j.Logger;
 
 import java.util.LinkedList;
+import java.util.Stack;
 
 public class RegisterManager {
     private static final Logger log = Logger.getLogger(RegisterManager.class);
@@ -41,6 +42,17 @@ public class RegisterManager {
     private int nbPushed; // nombre de registres mis dans la stack
     private final DecacCompiler compiler; // compiler pour l
     private LinkedList<GPRegister> poppedRegisters;
+
+    /*
+     * Le nombre de registre utilisé dans un contexte (pour nous simplement
+     * dans le corps d'une méthode).
+     * Utilisé pour faire le context-switch.
+     *
+     * Sera égal au nombre de registre maximum qui est dans la pile au cours
+     * de la méthode.
+     */
+    private int usedRegistersInScope = 0;
+    private Stack<Integer> startStack = new Stack<>();
 
     public RegisterManager(int nbRegisters, DecacCompiler compiler) {
         registers = new GPRegister[nbRegisters];
@@ -80,6 +92,8 @@ public class RegisterManager {
             nbPushed--;
         } else res.setIsUsed(false);
 
+        usedRegistersInScope = Math.max(usedRegistersInScope, usedRegisters.size());
+
         return res;
     }
 
@@ -90,9 +104,13 @@ public class RegisterManager {
             compiler.addInstruction(new POP(reg));
             compiler.getTstoManager().addPop();
         }
+
+        usedRegistersInScope = Math.max(usedRegistersInScope, usedRegisters.size());
     }
 
     public GPRegister peekRegister() {
+        usedRegistersInScope = Math.max(usedRegistersInScope, usedRegisters.size());
+
         return usedRegisters.isEmpty() ? getAvailableRegister() : usedRegisters.peek();
     }
 
@@ -106,7 +124,7 @@ public class RegisterManager {
             if (!reg.isUsed()) {
                 reg.setIsUsed(true);
                 usedRegisters.push(reg);
-
+                usedRegistersInScope = Math.max(usedRegistersInScope, usedRegisters.size());
                 return reg;
             }
         }
@@ -123,6 +141,8 @@ public class RegisterManager {
         usedRegisters.push(ancien);
         nbPushed++;
 
+        usedRegistersInScope = Math.max(usedRegistersInScope, usedRegisters.size());
+
         return ancien;
     }
 
@@ -131,7 +151,9 @@ public class RegisterManager {
             GPRegister reg = registers[i];
             reg.setIsUsed(false);
         }
+
         usedRegisters.clear();
+        usedRegistersInScope = 0;
     }
 
     public int countUsedRegisters() {
@@ -140,22 +162,21 @@ public class RegisterManager {
 
 
     public void contextSwitchStart() {
-        /*
-         * Pour l'instant on sauvegarde tous les registres afin de ne
-         * pas avoir à modifier notre code existant en distinguant le
-         * cas où nous sommes dans une fonction ou pas.
-         */
-        for (int i = 2; i < registers.length; i++) {
-            compiler.addInstruction(new PUSH(registers[i]));
-            compiler.getTstoManager().addPush();
-        }
-
-        /* Plus aucun registre n'est utilisé */
+        /* Le nouveau scope a 0 registres utilisés initialement. */
         setAllAvailable();
+
+        /* Pour savoir où insérer les PUSH */
+        startStack.push(compiler.getSizeProgram());
     }
 
     public void contextSwitchEnd() {
-        for (int i = registers.length - 1; i >= 2; i--) {
+        /* On a utilisé au + registers.length registres. */
+        int start = startStack.pop();
+        int lim = Math.min(registers.length - 2, usedRegistersInScope) + 2;
+
+        for (int i = lim - 1; i >= 2; i--) {
+            compiler.insertInstruction(new PUSH(registers[i]), start);
+            compiler.getTstoManager().addPush();
             compiler.addInstruction(new POP(registers[i]));
             compiler.getTstoManager().addPop();
         }
