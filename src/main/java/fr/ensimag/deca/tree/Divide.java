@@ -70,11 +70,19 @@ public class Divide extends AbstractOpArith {
     @SuppressWarnings("unchecked")
     @Override       // Optimisation spécifique au Plus, donc on override
     protected AbstractExpr tryConstantFolding(DecacCompiler compiler) {
+        // les optimisations suivantes ont lieux si et seulement si nous sommes en NoCheck.
+        // Cela s'explique par le cas ou l'on passe par une division par zero. En no check, on peut les effectuer
 
+       if (compiler.getCompilerOptions().getNoCheck()){
         if (getLeftOperand().equals(getRightOperand())){ // x/x=1
-            return new KnownValue<Number>(1);
+            if (this.getLeftOperand().getType().isFloat()){
+                return ( new KnownValue<Number>(1.0f));
+            }
+            else{
+                return ( new KnownValue<Number>(1));
+            }
         }
-        if (getRightOperand().Contained(getLeftOperand())!=null){
+        if (getRightOperand().Contained(getLeftOperand())!=null){ // x/(a*x)=1/a
             Multiply rempl= (Multiply) getRightOperand().Contained(getLeftOperand());
             ((Multiply) getRightOperand()).replaceBy1(getLeftOperand());
 
@@ -85,7 +93,7 @@ public class Divide extends AbstractOpArith {
                 this.replaceChildWith(getLeftOperand(), new IntLiteral(1));
             }
 
-        }
+        }}
 
 
 

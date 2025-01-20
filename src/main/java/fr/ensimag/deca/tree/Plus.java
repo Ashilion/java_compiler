@@ -92,6 +92,12 @@ public class Plus extends AbstractOpArith {
         if (right != null && right.isKnownValue()) rightVal = (KnownValue<Number>) right; //definit la valeur a droite si elle est connue
 
 
+
+        /* Si on connait les deux valeurs */
+        if (leftVal != null && rightVal != null) {
+            return applyOp(leftVal, rightVal);
+        }
+
         if (rightVal != null) {
             /* Cas où la partie de droite est = 0: la valeur sera donc celle de gauche */
             if (rightVal.getValue().doubleValue() == 0) {
@@ -102,14 +108,10 @@ public class Plus extends AbstractOpArith {
             if (leftVal.getValue().doubleValue() == 0) {
                 return getRightOperand();
             }}
-        /* Si on connait les deux valeurs */
-        if (leftVal != null && rightVal != null) {
-            return applyOp(leftVal, rightVal);
-        }
 
         replaceIfKnown(compiler); //remplace les branches droites ou gauches si elles sont connues
         plusCommutation(compiler); // effectue la commutation pour la somme
-
+        replaceIfKnown(compiler);
         MultXMultTotal(compiler); // Resoud la sommes de multiplication
 
         replaceIfKnown(compiler); //remplace les branches droites ou gauches si elles sont connues
@@ -158,14 +160,22 @@ public class Plus extends AbstractOpArith {
         }
         mult.replaceBy1(X);
         Plus coeff;
+        SymbolTable tmp = new SymbolTable();
+        IntType intType = new IntType(tmp.create("int"));
+        FloatType floatType = new FloatType(tmp.create("float"));
+        Type res;
         if (isFloat )
         {
             coeff = new Plus(new KnownValue<>(1.0f), mult);
+            res=floatType;
         }
         else{
             coeff = new Plus(new KnownValue<>(1), mult);
+            res=intType;
         }
+        coeff.setType(res);
         Multiply nouv = new Multiply(coeff, (X));// (dd + g)*dg
+        nouv.setType(res);
         this.replaceChildWith(mult, nouv);
         this.replaceChildWith(X, new KnownValue<>(0));
         this.changement=1;
@@ -206,6 +216,7 @@ public class Plus extends AbstractOpArith {
         if (coe.getType().isInt()) res = intType;
         else if (coe.getType().isFloat()) res = floatType;
         //
+        coeff.setType(res);
         Multiply nouv = new Multiply(coeff, X);// (dd + g)*dg
         nouv.setType(res);
         nouv.tryConstantFolding(compiler);

@@ -3,6 +3,10 @@ package fr.ensimag.deca.tree;
 
 import fr.ensimag.deca.DecacCompiler;
 import fr.ensimag.deca.codegen.OverflowError;
+import fr.ensimag.deca.context.FloatType;
+import fr.ensimag.deca.context.IntType;
+import fr.ensimag.deca.context.Type;
+import fr.ensimag.deca.tools.SymbolTable;
 import fr.ensimag.ima.pseudocode.BinaryInstructionDValToReg;
 import fr.ensimag.ima.pseudocode.GPRegister;
 import fr.ensimag.ima.pseudocode.instructions.SUB;
@@ -134,17 +138,25 @@ public class Minus extends AbstractOpArith {
             }
             mult.replaceBy1(X);
             Minus coeff;
+            SymbolTable tmp = new SymbolTable();
+            IntType intType = new IntType(tmp.create("int"));
+            FloatType floatType = new FloatType(tmp.create("float"));
+            Type res;
             if (isFloat) {
                 coeff = new Minus(mult, new KnownValue<>(1.0f));
+                res=floatType;
             } else {
                 coeff = new Minus(mult, new KnownValue<>(1));
+                res=intType;
             }
             Multiply nouv = new Multiply(coeff, (X));// (dd + g)*dg
+            nouv.setType(res);
             this.replaceChildWith(mult, nouv);
             this.replaceChildWith(X, new KnownValue<>(0));
         }
         if (getRightOperand() instanceof Multiply && ((Multiply) getRightOperand()).Contained(getLeftOperand()) != null) {//Si sous forme x+(n*x)
             Multiply mult;
+
             AbstractExpr X;
             mult=(Multiply) getRightOperand();
             X= getLeftOperand();
@@ -156,12 +168,20 @@ public class Minus extends AbstractOpArith {
             }
             mult.replaceBy1(X);
             Minus coeff;
+            SymbolTable tmp = new SymbolTable();
+            IntType intType = new IntType(tmp.create("int"));
+            FloatType floatType = new FloatType(tmp.create("float"));
+            Type res;
             if (isFloat) {
                 coeff = new Minus(new KnownValue<>(1.0f), mult);
+                res=floatType;
             } else {
                 coeff = new Minus(new KnownValue<>(1), mult);
+                res=intType;
             }
+
             Multiply nouv = new Multiply(coeff, (X));// (dd + g)*dg
+            nouv.setType(res);
             this.replaceChildWith(X, nouv);
             this.replaceChildWith(mult, new KnownValue<>(0));
         }
