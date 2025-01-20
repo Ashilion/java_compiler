@@ -165,11 +165,17 @@ public class DeclMethod extends AbstractDeclMethod{
     @Override
     public void codeGenDeclMethod(DecacCompiler compiler) {
         compiler.addLabel(this.methodName.getMethodDefinition().getLabel());
+
+        /* Si méthode asm on ne fait rien d'autre que mettre l'assembleur écrit */
+        if (this.isAsm) {
+            inst.codeGenListInst(compiler);
+            return;
+        }
+
         // Sauvegarde des registres
         compiler.getRegisterManager().contextSwitchStart();
         declVariables.codeGenDeclVar(compiler);
         inst.codeGenListInst(compiler);
-
 
         if(!this.methodName.getMethodDefinition().getType().isVoid()){
             compiler.getErrorManager().addBRA(NoReturnError.getInstance(), compiler);

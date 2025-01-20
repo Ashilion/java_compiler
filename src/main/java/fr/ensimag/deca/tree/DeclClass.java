@@ -3,6 +3,7 @@ package fr.ensimag.deca.tree;
 import fr.ensimag.deca.DecacCompiler;
 import fr.ensimag.deca.context.*;
 import fr.ensimag.deca.tools.IndentPrintStream;
+import fr.ensimag.deca.tools.SymbolTable;
 import fr.ensimag.ima.pseudocode.*;
 import fr.ensimag.ima.pseudocode.instructions.*;
 
@@ -17,6 +18,10 @@ import java.io.PrintStream;
 public class DeclClass extends AbstractDeclClass {
     public DeclClass(AbstractIdentifier className, AbstractIdentifier superClass, ClassBody body) {
         super(className, superClass, body);
+    }
+
+    public void addMember(SymbolTable.Symbol name, MethodDefinition method) throws EnvironmentExp.DoubleDefException {
+        className.getClassDefinition().addMember(name, method);
     }
 
 
@@ -129,14 +134,13 @@ public class DeclClass extends AbstractDeclClass {
             compiler.addInstruction(new LOAD(self, reg));
 
             /* Pour l'instant très couteux */
-            compiler.getRegisterManager().contextSwitchStart();
             compiler.addInstruction(new PUSH(reg));
             compiler.addInstruction(new BSR(this.superClass.getClassDefinition().getInitLabel()));
             compiler.addInstruction(new SUBSP(1));
-            compiler.getRegisterManager().contextSwitchEnd();
         }
-
+        compiler.getRegisterManager().contextSwitchStart();
         body.codeGenInit(compiler);
+        compiler.getRegisterManager().contextSwitchEnd();
         body.codeGenMethods(compiler);
     }
 
