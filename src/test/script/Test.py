@@ -3,20 +3,11 @@
 import sys
 import subprocess
 from pathlib import Path
-import re
-
-valid_dir = Path("src/test/deca/codegen/valid")
-output_dir = Path("src/test/deca/milestones/no-obj-lang/output")
-
-# Variables pour le resume
-passed_tests = 0
-failed_tests = 0
-skipped_tests = 0
+from concurrent.futures import ProcessPoolExecutor
 
 
-if not valid_dir.is_dir():
-    print(f"Error: {valid_dir} does not exist.")
-    exit(1)
+# output_dir = Path("src/test/deca/milestones/no-obj-lang/output")
+
 
 def extract_results(text):
     if "Resultats:" not in text:
@@ -43,8 +34,12 @@ def extract_results(text):
 
     return "" if not results else "\n".join(results)
 
-# parcourir tous les fichiers deca du dossier correspondant
-for deca_file in valid_dir.glob("*.deca"):
+
+def run_test(deca_file):
+    passed_tests = 0
+    failed_tests = 0
+    skipped_tests = 0
+
     try:
         # Fichier ass correspondant
         ass_file = valid_dir / deca_file.with_suffix(".ass").name
@@ -63,7 +58,7 @@ for deca_file in valid_dir.glob("*.deca"):
             print(f"{compile_process.stderr}")
             sys.stdout.flush()
             skipped_tests += 1
-            continue
+            return passed_tests, failed_tests, skipped_tests
 
         # Executer .ass avec `ima` commande
         ima_process = subprocess.run(
@@ -85,9 +80,7 @@ for deca_file in valid_dir.glob("*.deca"):
 
             # Supprimer le .ass généré
             ass_file.unlink()
-            continue
-
-
+            return passed_tests, failed_tests, skipped_tests
 
 #         # Lire le fichier output
 #         expected_file = output_dir / deca_file.with_suffix(".output").name
@@ -149,9 +142,29 @@ for deca_file in valid_dir.glob("*.deca"):
         print(f"Error during testing for {deca_file}: {e}")
         skipped_tests += 1
 
-# Display summary
-print("\n" + "="*80)
-print(f"Tests passed: {passed_tests}")
-print(f"Tests failed: {failed_tests}")
-print(f"Tests skipped: {skipped_tests}")
-print("="*80)
+    return passed_tests, failed_tests, skipped_tests
+
+
+
+if __name__ == '__main__':
+    valid_dir = Path("src/test/deca/codegen/valid")
+    if not valid_dir.is_dir():
+        print(f"Error: {valid_dir} does not exist.")
+        exit(1)
+
+    to_run = valid_dir.glob("*.deca")
+    with ProcessPoolExecutor() as executor:
+        results = list(executor.map(run_test, to_run))
+    
+    passed_tests = skipped_tests = failed_tests = 0
+    for res in results:
+        p, f, s = res
+        passed_tests += p
+        failed_tests += f
+        skipped_tests += s
+    
+    print("\n" + "="*80)
+    print(f"Tests passed: {passed_tests}")
+    print(f"Tests failed: {failed_tests}")
+    print(f"Tests skipped: {skipped_tests}")
+    print("="*80)
