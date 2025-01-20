@@ -2,6 +2,7 @@ package fr.ensimag.deca.tree;
 
 import fr.ensimag.deca.DecacCompiler;
 import fr.ensimag.deca.context.*;
+import fr.ensimag.deca.tools.DecacInternalError;
 import fr.ensimag.deca.tools.SymbolTable;
 import fr.ensimag.ima.pseudocode.Label;
 
@@ -85,6 +86,33 @@ public abstract class AbstractDeclClass extends Tree {
         Param other = new Param(objectId, otherId);
         ListParam parametres = new ListParam();
         parametres.add(other);
+
+        ListInst insts = new ListInst();
+        Asm asmCode = new Asm(
+                "\"; This ima code is part of the gl52 decac's source code\n" +
+                        "\n" +
+                        "; Context switch: on utilise que R2 et R3\n" +
+                        "    PUSH R2\n" +
+                        "    PUSH R3\n" +
+                        "\n" +
+                        "; R2 <- other \n" +
+                        "    LOAD -3(LB), R2\n" +
+                        "\n" +
+                        "; R3 <- self\n" +
+                        "    LOAD -2(LB), R3\n" +
+                        "\n" +
+                        "; On compare les deux et on met le résultat dans R0\n" +
+                        "    CMP R2, R3\n" +
+                        "    SEQ R0\n" +
+                        "\n" +
+                        "; On remet les registres dans leur état initial\n" +
+                        "    POP R3\n" +
+                        "    POP R2\n" +
+                        "\n" +
+                        "    RTS \""
+        );
+        insts.add(asmCode);
+
         DeclMethod equalsMethod = new DeclMethod(
                 boolId,
                 equalsId,
@@ -92,12 +120,23 @@ public abstract class AbstractDeclClass extends Tree {
 
                 // ToDo: le vrai code de equals
                 new ListDeclVar(),
-                new ListInst()
+                insts
         );
+        equalsMethod.setAsm();
+
         ListDeclMethod objectMethods = new ListDeclMethod();
         objectMethods.add(equalsMethod);
         ClassBody objectBody = new ClassBody(new ListDeclField(),objectMethods);
-        return new DeclClass(objectId, null, objectBody);
+
+        DeclClass res = new DeclClass(objectId, null, objectBody);
+        try {
+            res.addMember(equalsId.getName(), equalsDef);
+        } catch (EnvironmentExp.DoubleDefException e) {
+            /* Impossible de lancer cette erreur ici */
+            throw new DecacInternalError(e.getMessage());
+        }
+
+        return res;
     }
 
     protected abstract void codeGenInitMethode(DecacCompiler compiler);
