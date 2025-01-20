@@ -417,6 +417,9 @@ primary_expr returns[AbstractExpr tree]
     | m=ident OPARENT args=list_expr CPARENT {
             assert($args.tree != null);
             assert($m.tree != null);
+            AbstractExpr thisExpr = new This();
+            $tree = new DotOperationMethod(thisExpr , $m.tree, $args.tree);
+            setLocation($tree,$m.start);
         }
     | OPARENT expr CPARENT {
             assert($expr.tree != null);
@@ -462,8 +465,8 @@ literal returns[AbstractExpr tree]
                 $tree = new IntLiteral(Integer.parseInt($INT.text));
                 setLocation($tree, $INT);
             } catch (NumberFormatException e) {
-                // ToDo: lever exception
                 $tree = null;
+                throw new NumberRecognitionException(this, $ctx);
             }
         }
     | fd=FLOAT {
@@ -471,8 +474,8 @@ literal returns[AbstractExpr tree]
                 $tree = new FloatLiteral(Float.parseFloat($fd.text));
                 setLocation($tree, $fd);
             } catch (NumberFormatException e) {
-                // ToDo: lever exception
                 $tree = null;
+                throw new NumberRecognitionException(this, $ctx);
             }
         }
     | STRING {
