@@ -1,0 +1,25 @@
+// Test du equals par défaut (hérité de Object)
+// Resultats:
+// ok
+
+class Foo {
+    int x = 2;
+}
+
+class Bar extends Foo {
+    int y = 3;
+}
+
+{
+    Foo foo = new Bar();
+    Bar bar = (Bar) (foo);
+
+    if (bar.equals(foo)) {
+        /* équivalent au == de base */
+        if (bar == foo) {
+            println("ok");
+        }
+    } else {
+        println("erreur");
+    }
+}

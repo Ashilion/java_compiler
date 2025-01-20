@@ -1,0 +1,19 @@
+class A {
+    int x;
+    int y,z;
+    int a = 3;
+
+    int getA(){
+        return a;
+    }
+
+    void printSomme(int nombre1, int nombre2){
+        println(nombre1+nombre2);
+    }
+}
+class B extends A{
+    int getX(){
+        x=1;
+        return x;
+    }
+}

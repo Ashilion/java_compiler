@@ -1,0 +1,21 @@
+// Description :
+// test le asin du fichier Math
+// Resultats:
+//asin(sin(PI)) =0.00000e+00
+//asin(sin(PI/2)) =1.53099e+00
+//asin(sin(PI/3)) =1.04702e+00
+//asin(sin(PI/4)) =7.85342e-01
+//asin(sin(PI/5)) =6.28294e-01
+//asin(sin(PI/6)) =5.23585e-01
+
+#include "Math.decah"
+
+{
+    Math m = new Math();
+    println("asin(sin(PI)) =", m.asin(m.sin(m.PI)));
+    println("asin(sin(PI/2)) =", m.asin(m.sin(m.PI/2)));
+    println("asin(sin(PI/3)) =", m.asin(m.sin(m.PI/3)));
+    println("asin(sin(PI/4)) =", m.asin(m.sin(m.PI/4)));
+    println("asin(sin(PI/5)) =", m.asin(m.sin(m.PI/5)));
+    println("asin(sin(PI/6)) =", m.asin(m.sin(m.PI/6)));
+}

@@ -1,0 +1,18 @@
+// Description:
+// Return un field en utilisant this.
+//
+// Resultats:
+//    2
+
+class A{
+    int x = 2;
+
+    int returnParam(){
+        return this.x;
+    }
+}
+
+{
+    A a = new A();
+    println(a.returnParam());
+}

@@ -24,7 +24,12 @@ public abstract class TreeList<TreeType extends Tree> extends Tree {
 
     public void add(TreeType i) {
         Validate.notNull(i);
-        list.add(i);
+        this.list.add(i);
+    }
+
+    public void addFirst(TreeType i) {
+        Validate.notNull(i);
+        this.list.add(0,i);
     }
 
     /**

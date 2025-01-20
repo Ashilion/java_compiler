@@ -1,0 +1,5 @@
+class A{
+    int getX(int x, int y){
+        return x+y;
+    }
+}

@@ -26,7 +26,7 @@ public class UnaryMinus extends AbstractUnaryExpr {
 
         if (!(operandType.isFloat() || operandType.isInt())) {
             throw new ContextualError(
-                    "le moins unaire ne s'applique qu'à des entiers ou des réels",
+                    "Unary minus can only be applied to a numeric type (int or float)",
                     getLocation()
             );
         }

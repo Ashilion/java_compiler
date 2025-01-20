@@ -14,17 +14,7 @@ import org.apache.commons.lang.Validate;
  * @date 01/01/2025
  */
 public class Initialization extends AbstractInitialization {
-
-    public AbstractExpr getExpression() {
-        return expression;
-    }
-
     private AbstractExpr expression;
-
-    public void setExpression(AbstractExpr expression) {
-        Validate.notNull(expression);
-        this.expression = expression;
-    }
 
     public Initialization(AbstractExpr expression) {
         Validate.notNull(expression);
@@ -40,17 +30,18 @@ public class Initialization extends AbstractInitialization {
         Type.implicitCastIfNeeded(this, expression, t, compiler, localEnv, currentClass);
 
         /* Si on a un int qui reçoit un float on fait un cast implicit */
-        if ((expType.isFloat() && t.isInt())){
-            ConvInt newChild = new ConvInt(expression);
-            newChild.verifyExpr(compiler, localEnv, currentClass);
-            this.replaceChildWith(expression, newChild);
-        }
+//        if ((expType.isFloat() && t.isInt())){
+//            ConvInt newChild = new ConvInt(expression);
+//            newChild.verifyExpr(compiler, localEnv, currentClass);
+//            this.replaceChildWith(expression, newChild);
+//        }
 
-        if ((t.sameType(expression.getType()))) return;
+        if ((t.canBeAssignedWith(expression.getType()))) return;
 
         /* Si ça n'est pas le cas, on lève une erreur */
         throw new ContextualError(
-                "L'initialisation n'a pas le même type que la variable",
+                "Initialization's type doesn't match the declared type"
+                        + " (" + t.getName() + " receives " + expression.getType().getName() + ")",
                 getLocation()
         );
     }

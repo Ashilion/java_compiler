@@ -4,6 +4,7 @@ import fr.ensimag.deca.DecacCompiler;
 import fr.ensimag.deca.codegen.ErrorManager;
 import fr.ensimag.deca.context.ContextualError;
 import fr.ensimag.deca.tools.IndentPrintStream;
+import fr.ensimag.ima.pseudocode.Label;
 import fr.ensimag.ima.pseudocode.instructions.*;
 import java.io.PrintStream;
 import org.apache.commons.lang.Validate;
@@ -37,19 +38,28 @@ public class Program extends AbstractProgram {
     public void verifyProgram(DecacCompiler compiler) throws ContextualError {
         LOG.debug("verify program: start");
 
+        if(classes!=null){
+            classes.verifyListClass(compiler);
+            classes.verifyListClassMembers(compiler);
+            classes.verifyListClassBody(compiler);
+        }
         main.verifyMain(compiler);
-
         LOG.debug("verify program: end");
     }
 
     @Override
     public void codeGenProgram(DecacCompiler compiler) {
-        // A FAIRE: compléter ce squelette très rudimentaire de code
+        if (classes != null && !classes.isEmpty()) classes.codeGenMethodTable(compiler);
         compiler.addComment("Main program");
         main.codeGenMain(compiler);
         compiler.addInstruction(new HALT());
 
         //ajouter les erreurs après le code d'erreur / créer une classe erreur pour pouvoir quelles erreurs ont été utilisé et donc lesquels placer ?
+        // Qui génère:
+        //  - le init
+        //  - puis le corps des méthodes
+        classes.codeGenInitMethode(compiler);
+
         compiler.getErrorManager().generateAllErrors(compiler);
     }
 

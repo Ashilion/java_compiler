@@ -1,0 +1,13 @@
+class A{
+    int x;
+    int y = 3;
+    int Z,a,b;
+
+    int getX(){
+        return y;
+    }
+}
+
+class B extends A {
+    int k;
+}

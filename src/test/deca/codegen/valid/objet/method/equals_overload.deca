@@ -1,0 +1,37 @@
+// Test du equals surchargé
+// Resultats:
+// ok
+
+class Foo {
+    int x = 2;
+
+    void setX(int x) {
+        this.x = x;
+    }
+
+    boolean equals(Object other) {
+        Foo o;
+        if (other instanceof Foo) {
+            o = (Foo) (other);
+            return o.x == this.x;
+        }
+
+        return false;
+    }
+}
+
+class Bar extends Foo {
+    int y = 3;
+}
+
+{
+    Foo foo = new Foo();
+    Bar bar = new Bar();
+    bar.x = 4;
+
+    if (bar.equals(foo)) {
+        println("erreur");
+    } else {
+        println("ok");
+    }
+}

@@ -5,10 +5,10 @@ import fr.ensimag.deca.context.Type;
 import fr.ensimag.deca.DecacCompiler;
 import fr.ensimag.deca.context.ClassDefinition;
 import fr.ensimag.deca.context.ContextualError;
-import fr.ensimag.deca.context.Definition;
 import fr.ensimag.deca.context.EnvironmentExp;
+import fr.ensimag.deca.tools.DecacInternalError;
 import fr.ensimag.ima.pseudocode.GPRegister;
-import fr.ensimag.ima.pseudocode.Register;
+import fr.ensimag.ima.pseudocode.RegisterOffset;
 import fr.ensimag.ima.pseudocode.instructions.STORE;
 
 /**
@@ -34,13 +34,13 @@ public class Assign extends AbstractBinaryExpr {
     private boolean isExpr = true;
 
     @Override
-    public AbstractLValue getLeftOperand() {
+    public AbstractIdentifier getLeftOperand() {
         // The cast succeeds by construction, as the leftOperand has been set
         // as an AbstractLValue by the constructor.
-        return (AbstractLValue)super.getLeftOperand();
+        return (AbstractIdentifier)super.getLeftOperand();
     }
 
-    public Assign(AbstractLValue leftOperand, AbstractExpr rightOperand) {
+    public Assign(AbstractIdentifier leftOperand, AbstractExpr rightOperand) {
         super(leftOperand, rightOperand);
     }
 
@@ -54,21 +54,14 @@ public class Assign extends AbstractBinaryExpr {
         Type expType = getRightOperand().verifyExpr(compiler, localEnv, currentClass);
         Type.implicitCastIfNeeded(this, getRightOperand(), idType, compiler, localEnv, currentClass);
 
-        /* Cast si c'est un int float */
-        if ((getRightOperand().getType().isFloat() && idType.isInt())){
-            ConvInt newChild = new ConvInt(getRightOperand());
-            newChild.verifyExpr(compiler, localEnv, currentClass);
-            this.replaceChildWith(getRightOperand(), newChild);
-        }
-
         /* Car il a potentiellement changé à cause du cast implicite */
         expType = getRightOperand().getType();
 
         /* On vérifie que les types matchent */
-        if (!idType.sameType(expType)) {
+        if (!idType.canBeAssignedWith(expType)) {
             throw new ContextualError(
-                    "Le type de l'expression ne correspond pas à celui de l'identifiant "
-                    + " (" + idType + " <- " + expType + ")",
+                    "Expression's type doesn't match the identifier's type "
+                    + " (" + idType + " receives " + expType + ")",
                     getLocation()
             );
         }
@@ -86,17 +79,77 @@ public class Assign extends AbstractBinaryExpr {
 
     @Override
     protected void codeGenInst(DecacCompiler compiler) {
-        /* On génère la partie droite */
-        getRightOperand().codeGenInst(compiler);
-
         /* On stocke à l'adresse de la l-value */
         RegisterManager regManager = compiler.getRegisterManager();
-        GPRegister reg = isExpr ? regManager.peekRegister() : regManager.popRegister();
-        compiler.addInstruction(new STORE(
-                reg,
-                getLeftOperand().getAdress()
-        ));
-        compiler.getRegisterManager().switchPoppedRegisters();
+        AbstractIdentifier leftOperand = getLeftOperand();
+
+        /* Cas des variables et paramètres */
+        if (leftOperand.getDefinition().isParam() || leftOperand.getDefinition().isVariable()) {
+            /* On génère la partie droite */
+            getRightOperand().codeGenInst(compiler);
+            GPRegister reg = isExpr ? regManager.peekRegister() : regManager.popRegister();
+
+            compiler.addInstruction(new STORE(reg, leftOperand.getAdress()));
+            regManager.switchPoppedRegisters();
+            return;
+        }
+
+        /* Cas des DotOperation et des fields */
+        int fieldIdx;
+        GPRegister reg;
+        GPRegister adrReg;
+
+        if (leftOperand.isDotOperation()) {
+            DotOperationField dotOp = (DotOperationField) getLeftOperand();
+            fieldIdx = dotOp.getField().getFieldDefinition().getIndex();
+        } else if (leftOperand.getDefinition().isField()) {
+            fieldIdx = leftOperand.getFieldDefinition().getIndex();
+        } else {
+            throw new DecacInternalError("Assign avec lvalue -> " + leftOperand.getName() +
+                    " de type: " + leftOperand.getType().getName());
+        }
+
+        AbstractIdentifier id = (AbstractIdentifier) leftOperand;
+
+        /*
+         * On change l'ordre des opérations en fonction de si l'affectation est:
+         * c.x = 3
+         * vs
+         * c.x = autre_var = ... = 3
+         */
+        if (isExpr) {
+            /* On génère la partie droite */
+            getRightOperand().codeGenInst(compiler);
+            reg = regManager.peekRegister();
+
+            /* Puis l'adresse de l'objet */
+            id.gencodeAdress(compiler);
+            adrReg = regManager.popRegister();
+        } else {
+            /*
+             * On commence par l'adresse de l'objet.
+             * On ne pop pas car sinon le pop d'après va
+             * écraser la valeur (puisque le registre sera marqué comme dispo).
+             *
+             * On fait le pop en dessous si nécessaire
+             */
+            id.gencodeAdress(compiler);
+            adrReg = regManager.peekRegister();
+
+            /* Puis on génère la partie droite */
+            getRightOperand().codeGenInst(compiler);
+            reg = regManager.popRegister();
+        }
+
+        RegisterOffset fieldAdr = new RegisterOffset(fieldIdx, adrReg);
+        compiler.addInstruction(new STORE(reg, fieldAdr));
+        regManager.switchPoppedRegisters();
+
+        /* Pop du else qui n'avais pas pu être fait + tôt */
+        if (!isExpr) {
+            regManager.popRegister();
+            regManager.switchPoppedRegisters();
+        }
     }
 
 

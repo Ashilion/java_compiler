@@ -1,0 +1,20 @@
+// Programme de test d'une méthode récursive
+// Resultats:
+//  5! = 120
+
+class Fact {
+    int compute(int x) {
+        if (x < 2) {
+            return 1;
+        }
+
+        return x * this.compute(x - 1);
+    }
+}
+
+{
+    int n = 5;
+    Fact fact = new Fact();
+
+    println(n, "! = ", fact.compute(n));
+}

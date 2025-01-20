@@ -15,13 +15,29 @@ public class Signature {
     public void add(Type t) {
         args.add(t);
     }
-    
-    public Type paramNumber(int n) {
-        return args.get(n);
+
+    @Override
+    public boolean equals(Object obj) {
+        if (obj instanceof Signature) {
+            Signature s = (Signature)obj;
+            return args.equals(s.args);
+        }
+        return false;
     }
-    
     public int size() {
         return args.size();
     }
 
+    public List<Type> getList() {
+        return args;
+    }
+
+    @Override
+    public String toString() {
+        StringBuilder ret = new StringBuilder();
+        for (Type t : args) {
+            ret.append(t.toString());
+        }
+        return ret.toString();
+    }
 }

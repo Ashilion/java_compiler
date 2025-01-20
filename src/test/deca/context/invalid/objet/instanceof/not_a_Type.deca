@@ -1,0 +1,7 @@
+class A(){}
+{
+A a = new A();
+if(a instanceof B){
+    print("ko");
+}
+}

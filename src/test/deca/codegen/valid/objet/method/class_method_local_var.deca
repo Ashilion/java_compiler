@@ -1,0 +1,17 @@
+// Description:
+//    retourne 2, défini dans la méthode
+//
+// Resultats:
+// 2
+
+class A{
+    int returnParam(){
+        int x = 2;
+        return x;
+    }
+}
+
+{
+    A a = new A();
+    println(a.returnParam());
+}

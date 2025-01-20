@@ -1,0 +1,19 @@
+class A{
+
+}
+
+class B extends A{
+    void m(B b){
+        println("Easy");
+    }
+}
+
+class C extends B{
+
+}
+
+{
+    A test = new C();
+    B b = new B();
+    b.m(test);
+}

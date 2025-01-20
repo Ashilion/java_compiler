@@ -1,0 +1,20 @@
+// Resultats:
+// ok
+
+class B {
+
+}
+
+class A{
+
+}
+
+{
+    A a = new A();
+    if(a instanceof B){
+        println("not ok");
+    }
+    else{
+        println("ok");
+    }
+}

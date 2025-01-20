@@ -1,0 +1,6 @@
+// Accolade manquante
+{
+    while (condition){
+        System.out.println("test")
+
+}

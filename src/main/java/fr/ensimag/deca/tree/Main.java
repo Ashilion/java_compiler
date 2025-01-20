@@ -43,6 +43,7 @@ public class Main extends AbstractMain {
         declVariables.codeGenDeclVar(compiler);
         compiler.addComment("Beginning of main instructions:");
         insts.codeGenListInst(compiler);
+        compiler.getTstoManager().genCodeTsto(compiler);
     }
     
     @Override

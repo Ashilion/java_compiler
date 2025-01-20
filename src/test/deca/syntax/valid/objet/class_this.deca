@@ -1,0 +1,6 @@
+class B{
+    int x = 3;
+    int getX(){
+        return this.x;
+    }
+}

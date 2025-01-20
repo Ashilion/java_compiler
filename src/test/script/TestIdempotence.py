@@ -49,7 +49,7 @@ def run_test(deca_file):
     )
 
 
-    generated_ass_file = valid_dir / f"{deca_file.stem}.ass"
+    generated_ass_file = Path(deca_file.as_posix()).parent / f"{deca_file.stem}.ass"
     if not generated_ass_file.exists():
         print(f"Compilation failed for {deca_file.name} (no .ass file created).")
         failed_tests_ima += 1
@@ -103,7 +103,7 @@ if __name__ == '__main__':
         print(f"Error: {valid_dir} does not exist.")
         exit(1)
 
-    to_run = valid_dir.glob("*.deca")
+    to_run = valid_dir.rglob("*.deca")
     with ProcessPoolExecutor() as executor:
         results = list(executor.map(run_test, to_run))
     

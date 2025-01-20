@@ -4,10 +4,13 @@ import fr.ensimag.deca.DecacCompiler;
 import fr.ensimag.ima.pseudocode.GPRegister;
 import fr.ensimag.ima.pseudocode.instructions.POP;
 import fr.ensimag.ima.pseudocode.instructions.PUSH;
+import org.apache.log4j.Logger;
 
 import java.util.LinkedList;
+import java.util.Stack;
 
 public class RegisterManager {
+    private static final Logger log = Logger.getLogger(RegisterManager.class);
     private GPRegister[] registers; // tous les registres existant
 
     /*
@@ -39,6 +42,17 @@ public class RegisterManager {
     private int nbPushed; // nombre de registres mis dans la stack
     private final DecacCompiler compiler; // compiler pour l
     private LinkedList<GPRegister> poppedRegisters;
+
+    /*
+     * Le nombre de registre utilisé dans un contexte (pour nous simplement
+     * dans le corps d'une méthode).
+     * Utilisé pour faire le context-switch.
+     *
+     * Sera égal au nombre de registre maximum qui est dans la pile au cours
+     * de la méthode.
+     */
+    private int usedRegistersInScope = 0;
+    private Stack<Integer> startStack = new Stack<>();
 
     public RegisterManager(int nbRegisters, DecacCompiler compiler) {
         registers = new GPRegister[nbRegisters];
@@ -78,23 +92,27 @@ public class RegisterManager {
             nbPushed--;
         } else res.setIsUsed(false);
 
+        usedRegistersInScope = Math.max(usedRegistersInScope, usedRegisters.size());
+
         return res;
     }
 
 
     public void switchPoppedRegisters() {
-        while (!poppedRegisters.isEmpty()) {
+        if (!poppedRegisters.isEmpty()) {
             GPRegister reg = poppedRegisters.pop();
             compiler.addInstruction(new POP(reg));
+            compiler.getTstoManager().addPop();
         }
+
+        usedRegistersInScope = Math.max(usedRegistersInScope, usedRegisters.size());
     }
 
     public GPRegister peekRegister() {
+        usedRegistersInScope = Math.max(usedRegistersInScope, usedRegisters.size());
+
         return usedRegisters.isEmpty() ? getAvailableRegister() : usedRegisters.peek();
     }
-
-
-
 
     public GPRegister getAvailableRegister() {
         /*
@@ -102,12 +120,11 @@ public class RegisterManager {
          * Si on en trouve un libre, on le marque comme utilisé et on le retourne.
          */
         for (int i = 2; i < registers.length; i++) {
-
             GPRegister reg = registers[i];
             if (!reg.isUsed()) {
                 reg.setIsUsed(true);
                 usedRegisters.push(reg);
-
+                usedRegistersInScope = Math.max(usedRegistersInScope, usedRegisters.size());
                 return reg;
             }
         }
@@ -119,10 +136,70 @@ public class RegisterManager {
          */
         GPRegister ancien = usedRegisters.removeLast();
         compiler.addInstruction(new PUSH(ancien));
+        compiler.getTstoManager().addPush();
         ancien.setIsUsed(true);
         usedRegisters.push(ancien);
         nbPushed++;
 
+        usedRegistersInScope = Math.max(usedRegistersInScope, usedRegisters.size());
+
         return ancien;
+    }
+
+    private void setAllAvailable() {
+        for (int i = 2; i < registers.length; i++) {
+            GPRegister reg = registers[i];
+            reg.setIsUsed(false);
+        }
+
+        usedRegisters.clear();
+        usedRegistersInScope = 0;
+    }
+
+    public int countUsedRegisters() {
+        return usedRegisters.size();
+    }
+
+
+    public void contextSwitchStart() {
+        /* Le nouveau scope a 0 registres utilisés initialement. */
+        setAllAvailable();
+
+        /* Pour savoir où insérer les PUSH */
+        startStack.push(compiler.getSizeProgram());
+    }
+
+    public void contextSwitchEnd() {
+        /* On a utilisé au + registers.length registres. */
+        int start = startStack.pop();
+        int lim = Math.min(registers.length - 2, usedRegistersInScope) + 2;
+
+        compiler.getTstoManager().setTailleContextSwitch(lim-2);
+        for (int i = lim - 1; i >= 2; i--) {
+            compiler.insertInstruction(new PUSH(registers[i]), start);
+            compiler.addInstruction(new POP(registers[i]));
+        }
+    }
+
+    public boolean checkNoLeak(String scopeName) {
+        Logger logger = Logger.getLogger(RegisterManager.class);
+        if (usedRegisters.isEmpty()) {
+            logger.info("All registers are freed for scope " + scopeName);
+            return true;
+        }
+
+        logger.info(usedRegisters.size() + " registers aren't freed in scope " + scopeName + " -> " + usedRegisters);
+        return false;
+    }
+
+    public boolean checkNoLeak() {
+        Logger logger = Logger.getLogger(RegisterManager.class);
+        if (usedRegisters.isEmpty()) {
+            logger.info("All registers are freed");
+            return true;
+        }
+
+        logger.info(usedRegisters.size() + " registers aren't freed -> " + usedRegisters);
+        return false;
     }
 }

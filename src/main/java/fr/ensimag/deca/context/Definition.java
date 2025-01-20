@@ -9,6 +9,16 @@ import fr.ensimag.deca.tree.Location;
  * @date 01/01/2025
  */
 public abstract class Definition {
+    int index=1;
+
+    public void setIndex(int index) {
+        this.index = index;
+    }
+
+    public int getIndex() {
+        return index;
+    }
+
     @Override
     public String toString() {
         String res;

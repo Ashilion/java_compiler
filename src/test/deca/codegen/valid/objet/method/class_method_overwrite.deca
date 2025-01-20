@@ -1,0 +1,25 @@
+// Description:
+//  overwrite la fonction
+// Resultats:
+// a.getTwo() = 2
+// b.getTwo() = 3
+
+
+class A{
+    int getTwo(){
+        return 2;
+    }
+}
+
+class B extends A{
+    int getTwo(){
+        return 3;
+    }
+}
+
+{
+  A a = new A();
+  B b = new B();
+  println("a.getTwo() = ",a.getTwo());
+  println("b.getTwo() = ", b.getTwo());
+}

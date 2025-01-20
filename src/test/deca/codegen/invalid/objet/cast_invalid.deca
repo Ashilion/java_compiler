@@ -1,0 +1,26 @@
+// Resultats:
+// erreur de cast
+
+class Foo {
+
+}
+
+class Bar extends Foo {
+
+}
+
+class Baz extends Bar {
+
+}
+
+{
+    // Cas trivial (Bar extends Foo)
+    Foo foo = (Foo) (new Bar());
+
+    // Cas non-trivial:
+    // type statique de foo est Foo (Foo extends pas Baz)
+    // MAIS type dynamique de foo est Bar -> lève erreur
+    Baz baz = (Baz) (foo);
+
+    println("Pas d'erreur levée: ko");
+}

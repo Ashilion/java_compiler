@@ -1,5 +1,6 @@
 package fr.ensimag.deca.tree;
 
+import fr.ensimag.deca.codegen.RegisterManager;
 import fr.ensimag.deca.context.Type;
 import fr.ensimag.deca.DecacCompiler;
 import fr.ensimag.deca.context.ClassDefinition;
@@ -34,6 +35,21 @@ public class ListInst extends TreeList<AbstractInst> {
     public void codeGenListInst(DecacCompiler compiler) {
         for (AbstractInst i : getList()) {
             i.codeGenInst(compiler);
+
+            /*
+             * Pour éviter les "fuites" de registres.
+             * Par exemple pour l'instruction suivante:
+             * 2 + 3;
+             *
+             * Si on ne détecte pas que le résultat de 2 + 3; n'est pas utilisé on
+             * va indéfiniment considérer le registre qui contient le résultat comme utilisé.
+             * -> Donc "fuite mémoire" de registres.
+             */
+            RegisterManager regManager = compiler.getRegisterManager();
+            if (i.isExpression() && regManager.countUsedRegisters() > 0) {
+                regManager.popRegister();
+                regManager.switchPoppedRegisters();
+            }
         }
     }
 
@@ -44,4 +60,11 @@ public class ListInst extends TreeList<AbstractInst> {
             s.println();
         }
     }
+
+//    @Override
+//    protected void prettyPrintChildren(PrintStream s, String prefix) {
+//        for (AbstractInst i : getList()) {
+//            i.prettyPrintChildren(s,prefix);
+//        }
+//    }
 }

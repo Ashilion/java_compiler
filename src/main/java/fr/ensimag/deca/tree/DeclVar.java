@@ -6,8 +6,6 @@ import fr.ensimag.deca.tools.IndentPrintStream;
 import java.io.PrintStream;
 
 import fr.ensimag.ima.pseudocode.GPRegister;
-import fr.ensimag.ima.pseudocode.Register;
-import fr.ensimag.ima.pseudocode.RegisterOffset;
 import fr.ensimag.ima.pseudocode.instructions.ADDSP;
 import fr.ensimag.ima.pseudocode.instructions.STORE;
 import org.apache.commons.lang.Validate;
@@ -39,16 +37,16 @@ public class DeclVar extends AbstractDeclVar {
         /* On créé la définition de la variable */
         Type declaredType = type.verifyType(compiler);
         if(declaredType.isVoid()){
-            throw new ContextualError("Type of variable cannot be void",this.getLocation());
+            throw new ContextualError(
+                    "Type of variable" + varName.getName() + "cannot be void",
+                    this.getLocation()
+            );
         }
         VariableDefinition def = new VariableDefinition(declaredType, getLocation());
         varName.setDefinition(def);
 
         /* On vérifie l'initialisation */
         initialization.verifyInitialization(compiler, declaredType, localEnv, currentClass);
-
-        /* Pour les warnings */
-        if (initialization.exists()) varName.setInitialized();
 
         /*
          * On essaie d'ajouter la variable au contexte courant en vérifiant qu'une variable du même nom
@@ -58,7 +56,7 @@ public class DeclVar extends AbstractDeclVar {
             localEnv.declare(varName.getName(), def);
         } catch (EnvironmentExp.DoubleDefException e) {
             throw new ContextualError(
-                    "La variable " + varName.getName() + " est déjà déclarée !",
+                    "Variable " + varName.getName() + " is already declared.",
                     getLocation()
             );
         }
@@ -78,6 +76,7 @@ public class DeclVar extends AbstractDeclVar {
          * Si la déclaration contient une initialisation, on la stocke à la bonne adresse.
          */
         compiler.addInstruction(new ADDSP(1));
+        compiler.getTstoManager().addPush();
 
         if (initialization.codeGenInitialization(compiler)) {
             GPRegister reg = compiler.getRegisterManager().popRegister();

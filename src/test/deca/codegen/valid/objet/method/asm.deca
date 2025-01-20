@@ -1,0 +1,16 @@
+// Test des méthodes écrites en assembleur
+//
+// Resultats:
+// Hello, world!
+class Foo {
+    void sayHello() asm("
+        WSTR \"Hello, world!\"
+        WNL
+        RTS
+    ");
+}
+
+{
+    Foo foo = new Foo();
+    foo.sayHello();
+}

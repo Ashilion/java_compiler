@@ -6,6 +6,8 @@ import fr.ensimag.deca.context.ContextualError;
 import fr.ensimag.deca.context.EnvironmentExp;
 import fr.ensimag.deca.tools.IndentPrintStream;
 
+import java.io.PrintStream;
+
 /**
  * List of declarations (e.g. int x; float y,z).
  * 
@@ -18,6 +20,13 @@ public class ListDeclVar extends TreeList<AbstractDeclVar> {
     public void decompile(IndentPrintStream s) {
         for (AbstractDeclVar c : getList()) {
             c.decompile(s);
+        }
+    }
+
+    @Override
+    protected void prettyPrintChildren(PrintStream s, String prefix) {
+        for (AbstractDeclVar c : getList()) {
+            c.prettyPrintChildren(s,prefix);
         }
     }
 

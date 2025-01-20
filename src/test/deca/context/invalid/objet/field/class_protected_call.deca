@@ -1,0 +1,9 @@
+class A{
+    protected int x;
+}
+class B{
+    void method(){
+    A a =new A();
+    a.x=1;
+    }
+}

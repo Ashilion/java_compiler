@@ -1,0 +1,16 @@
+class A{
+    int getTwo(){
+        return 2;
+    }
+}
+
+class B extends A{
+    int getTwo(){
+        return 3;
+    }
+}
+
+{
+  B b = (B) (new A());
+  println("b.getTwo() = ", b.getTwo());
+}

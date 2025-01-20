@@ -1,0 +1,150 @@
+// Grenoble INP - Ensimag projet GL -*- mode: java -*-
+// Library for class Math of Deca, coded in Deca
+
+class Math {
+    float PI = 3.141592653589793;
+
+    float segment(float x){
+        while(x<=-PI){
+            x = x+PI;
+        }
+        while(x>=PI){
+            x= x-PI;
+        }
+        return x;
+    }
+
+    float sin(float f) {
+        float result;
+        float term;
+        int n = 1;
+        f = this.segment(f);
+        result = f;
+        term =f;
+        if(f < 0){
+            f = -f;
+            if(f > this.PI/2){
+                f = f - this.PI/2;
+                return -this.cos(f);
+            }
+            return -this.sin(f);
+        }
+        if(f >= this.PI/2){
+            f = f - this.PI/2;
+            return this.cos(f);
+        }
+        // série de Taylor
+        while (this.abs(term) > 0.0001) { // Tolérance
+            term =term*( -f * f / ((2 * n) * (2 * n + 1)));
+            result =result+ term;
+            n = n+1;
+        }
+        return result;
+    }
+
+    float cos(float f) {
+        float term = 1; // Premier terme
+        float result = 1;
+        int n = 1; // Compteur pour les termes
+        f = this.segment(f);
+        if(f == 0.0){
+            return 1;
+        }
+        if(f < 0){
+            f = -f;
+        }
+        if(f >= this.PI/2){
+            f = f - this.PI/2;
+            return -this.sin(f);
+        }
+        // série de Taylor
+        while (this.abs(term) > 0.0001) { // Tolérance
+            term =term*( -f * f / ((2 * n - 1) * (2 * n)));
+            result = result + term;
+            n = n+1;
+        }
+        return result;
+    }
+
+
+    float asin(float f) {
+         float result = f;
+         int n = 1;
+         float term = f;
+         if(f<-1 || f>1){
+            println("le paramètre doit etre compris entre -1 et 1");
+            1/0;
+         }
+         while (this.abs(term) > 0.0001) { // Tolérance
+            term =term*( f * f * (2 * n - 1) * (2 * n - 1) / ((2 * n) * (2 * n + 1)));
+            result =result + term;
+            n=n+1;
+         }
+         return result;
+    }
+
+    float atan(float f) {
+        float result = f;
+        float term = f;
+        int n = 1; // Compteur
+        float preCalc;
+        if (this.abs(f) > 1) {
+            preCalc = this.atan(1/f) ;
+            if(f>0){
+                return PI/2 - preCalc;
+            }
+            return -PI/2 - preCalc;
+        }
+
+        while (this.abs(term) > 0.0001) { // Tolérance
+            term = term*( -f * f * (2 * n - 1) / (2 * n + 1));
+            result =result + term;
+            n=n+1;
+        }
+        return result;
+    }
+
+    float ulp(float f) {
+        println("ulp(f) not yet implemented");
+    }
+
+    float power(int x, int n){
+        float pow = this.power(x,n/2);
+        if(n<0){
+            println("impossible de mettre à une puissance négative");
+            1/0;
+        }
+        if(n==0){
+            return 1;
+        }
+
+        if(n%2 == 1){
+            pow = this.power(x, (n-1) / 2);
+            return x * pow * pow;
+        }
+        return pow * pow;
+    }
+
+    // récuperé de : https://stackoverflow.com/questions/21665940/determining-square-root-using-newtons-method
+    float squareRoot(int number, float precision) {
+        float guess = number / 2.0; // Initial guess
+        if (number < 0) {
+            println("Le nombre doit être positif.");
+            1/0;
+        }
+
+        while (this.abs(guess * guess - number) > precision) {
+            guess = (guess + number / guess) / 2.0; // Update guess
+        }
+        return guess;
+    }
+
+    float abs(float number){
+        if(number<0){
+            return -1*number;
+        }
+        return number;
+    }
+}
+
+// End of Deca Math library

@@ -1,26 +1,18 @@
 package fr.ensimag.deca.tree;
 
-import fr.ensimag.deca.context.Type;
+import fr.ensimag.deca.codegen.NullDerefError;
+import fr.ensimag.deca.context.*;
 import fr.ensimag.deca.DecacCompiler;
-import fr.ensimag.deca.context.ClassDefinition;
-import fr.ensimag.deca.context.ContextualError;
-import fr.ensimag.deca.context.Definition;
-import fr.ensimag.deca.context.EnvironmentExp;
-import fr.ensimag.deca.context.FieldDefinition;
-import fr.ensimag.deca.context.MethodDefinition;
-import fr.ensimag.deca.context.ExpDefinition;
-import fr.ensimag.deca.context.VariableDefinition;
 import fr.ensimag.deca.tools.DecacInternalError;
 import fr.ensimag.deca.tools.IndentPrintStream;
 import fr.ensimag.deca.tools.SymbolTable.Symbol;
 import java.io.PrintStream;
 
-import fr.ensimag.ima.pseudocode.DAddr;
-import fr.ensimag.ima.pseudocode.GPRegister;
-import fr.ensimag.ima.pseudocode.Register;
-import fr.ensimag.ima.pseudocode.RegisterOffset;
+import fr.ensimag.ima.pseudocode.*;
+import fr.ensimag.ima.pseudocode.instructions.CMP;
 import fr.ensimag.ima.pseudocode.instructions.LOAD;
 import org.apache.commons.lang.Validate;
+import org.apache.log4j.Logger;
 
 /**
  * Deca Identifier
@@ -35,6 +27,11 @@ public class Identifier extends AbstractIdentifier {
         if (getDefinition() == null) {
             throw new DecacInternalError("Identifier " + this.getName() + " has no attached Definition");
         }
+    }
+
+    @Override
+    boolean isAffectable() {
+        return true;
     }
 
     @Override
@@ -176,12 +173,11 @@ public class Identifier extends AbstractIdentifier {
         /* On vérifie qu'il existe */
         ExpDefinition def = localEnv.get(name);
         if (def == null) {
-            throw new ContextualError(
-                    "L'identifiant " + name + " n'est pas déclaré",
-                    getLocation()
-            );
+                throw new ContextualError(
+                        "Identifier " + name + " is not declared.",
+                        getLocation()
+                );
         }
-
         setDefinition(def);
         setType(def.getType());
 
@@ -199,26 +195,52 @@ public class Identifier extends AbstractIdentifier {
     public Type verifyType(DecacCompiler compiler) throws ContextualError {
         Definition d = getDefinition();
         if (d == null) {
-            throw new ContextualError("Type not declared",this.getLocation());
-        }
-        compiler.getEnvironmentType().verifyType(d.getType().getName(), getLocation());
+            d=compiler.environmentType.getTypeDefinition(name);
+            if (d == null) {
+                throw new ContextualError("Type not declared",this.getLocation());
+            }
 
+            setDefinition(d);
+        }
         setType(d.getType());
         return getType();
-        //throw new UnsupportedOperationException("not yet implemented");
     }
 
     @Override
     protected void codeGenInst(DecacCompiler compiler) {
+
         /* On charge la variable à partir de son adresse calculée */
         if (!definition.isExpression()) {
             throw new DecacInternalError("Identifier " + getName() + " is not an expression");
         }
 
-        if (definition.isVariable()) {
+        else if (definition.isVariable()) {
+            Logger.getLogger(DecacCompiler.class).info("Identifier " + getName() + " is a var");
             int offset = getVariableDefinition().getOffset();
             GPRegister reg = compiler.getRegisterManager().getAvailableRegister();
             compiler.addInstruction(new LOAD(new RegisterOffset(offset, Register.LB), reg));
+        }
+        else if(definition.isParam()){
+            Logger.getLogger(DecacCompiler.class).info("Identifier " + getName() + " is a param");
+            ParamDefinition pd = (ParamDefinition) definition;
+            int offset = pd.getOffset();
+            GPRegister reg = compiler.getRegisterManager().getAvailableRegister();
+            compiler.addInstruction(new LOAD(new RegisterOffset(offset, Register.LB), reg));
+        }
+        else if(definition.isField()){
+            Logger.getLogger(DecacCompiler.class).info("Identifier " + getName() + " is a field");
+
+            int offset = getFieldDefinition().getIndex();
+            RegisterOffset self = new RegisterOffset(-2, Register.LB);
+            GPRegister reg = compiler.getRegisterManager().getAvailableRegister();
+
+            compiler.addInstruction(new LOAD(self, reg));
+            RegisterOffset fieldAdr = new RegisterOffset(offset, reg);
+            compiler.addInstruction(new LOAD(fieldAdr, reg));
+        }
+        else{
+            throw new DecacInternalError("Identifier " + getName() + " is a ?? (not field, nor var, nor param)");
+
         }
     }
 
@@ -226,17 +248,34 @@ public class Identifier extends AbstractIdentifier {
     public DAddr getAdress() {
         if (definition.isVariable()) {
             /*
-             * Pour connaître la bonne adresse :
+             * Pour connaître la bonne adresse :
              * On utilise l'offset que l'on a calculé lors de l'étape B.
              * Il représente le décalage par rapport à la local-base du bloc courant.
              */
             VariableDefinition varDef = getVariableDefinition();
             return new RegisterOffset(varDef.getOffset(), Register.LB);
+        } else if (definition.isParam()) {
+            ParamDefinition paramDef = (ParamDefinition) definition;
+            return new RegisterOffset(paramDef.getOffset(), Register.LB);
+        } else if (definition.isField()) {
+            return new RegisterOffset(-2, Register.LB);
         }
         throw new DecacInternalError("getAdress() pour " + definition.getNature() + " pas implémenté");
     }
-    
-    
+
+    @Override
+    public void gencodeAdress(DecacCompiler compiler) {
+        DAddr objAdr = getAdress();
+
+        GPRegister tempReg = compiler.getRegisterManager().getAvailableRegister();
+        compiler.addInstruction(new LOAD(objAdr, tempReg));
+        if (!compiler.getCompilerOptions().getNoCheck()) {
+            compiler.addInstruction(new CMP(new NullOperand(), tempReg));
+            compiler.getErrorManager().addBEQ(NullDerefError.getInstance(), compiler);
+        }
+    }
+
+
     private Definition definition;
 
 

@@ -1,0 +1,17 @@
+// Description:
+//    appel de fonction avec 2 paramètres
+//
+// Resultats:
+// 5
+
+class A{
+    int minus(int x, int y){
+        int a = x-y;
+        return a;
+    }
+}
+
+{
+    A a = new A();
+    println(a.minus(8, 3));
+}

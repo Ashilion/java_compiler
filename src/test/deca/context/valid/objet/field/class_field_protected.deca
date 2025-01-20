@@ -1,0 +1,6 @@
+class A{
+	protected int a;
+	protected int b,c;
+	protected int d=3;
+	protected int e,f=4;
+}
