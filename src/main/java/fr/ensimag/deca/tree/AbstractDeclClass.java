@@ -1,6 +1,7 @@
 package fr.ensimag.deca.tree;
 
 import fr.ensimag.deca.DecacCompiler;
+import fr.ensimag.deca.codegen.StackOverflowError;
 import fr.ensimag.deca.context.*;
 import fr.ensimag.deca.tools.DecacInternalError;
 import fr.ensimag.deca.tools.SymbolTable;
@@ -90,7 +91,7 @@ public abstract class AbstractDeclClass extends Tree {
         ListInst insts = new ListInst();
         Asm asmCode = new Asm(
                 "\"; This ima code is part of the gl52 decac's source code\n" +
-                        "\n    TSTO #2\n" + (compiler.getCompilerOptions().getNoCheck() ? "\n" : "BOV stack_overflow_error\n" ) +
+                        "\n    TSTO #2\n    " + (compiler.getCompilerOptions().getNoCheck() ? "\n" : "BOV stack_overflow_error\n" ) +
                         "; Context switch: on utilise que R2 et R3\n" +
                         "    PUSH R2\n" +
                         "    PUSH R3\n" +
@@ -112,6 +113,11 @@ public abstract class AbstractDeclClass extends Tree {
                         "    RTS \""
         );
         insts.add(asmCode);
+
+        if (!compiler.getCompilerOptions().getNoCheck()) {
+            // Pour ajouter l'erreur à la fin
+            StackOverflowError.getInstance();
+        }
 
         DeclMethod equalsMethod = new DeclMethod(
                 boolId,
