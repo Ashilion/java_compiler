@@ -462,7 +462,6 @@ literal returns[AbstractExpr tree]
                 $tree = new IntLiteral(Integer.parseInt($INT.text));
                 setLocation($tree, $INT);
             } catch (NumberFormatException e) {
-                // ToDo: lever exception
                 $tree = null;
                 throw new NumberRecognitionException(this, $ctx);
             }
