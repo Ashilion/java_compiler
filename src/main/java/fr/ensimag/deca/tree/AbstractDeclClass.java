@@ -90,7 +90,7 @@ public abstract class AbstractDeclClass extends Tree {
         ListInst insts = new ListInst();
         Asm asmCode = new Asm(
                 "\"; This ima code is part of the gl52 decac's source code\n" +
-                        "\n" +
+                        "\n    TSTO #2\n" +
                         "; Context switch: on utilise que R2 et R3\n" +
                         "    PUSH R2\n" +
                         "    PUSH R3\n" +
