@@ -59,8 +59,10 @@ public class New extends AbstractExpr {
 
         // On sauvegarde l'adresse
         compiler.addInstruction(new PUSH(resReg));
+        compiler.getTstoManager().addPush(3);
         compiler.addInstruction(new BSR(classDef.getInitLabel()));
         compiler.addInstruction(new POP(resReg));
+        compiler.getTstoManager().addPop(3);
     }
 
     @Override

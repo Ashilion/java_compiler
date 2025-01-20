@@ -9,6 +9,12 @@ public class TstoManager {
 
     private int lineToInsertTsto ;
 
+    private int tailleContextSwitch;
+
+    public void setTailleContextSwitch(int tailleContextSwitch) {
+        this.tailleContextSwitch = tailleContextSwitch;
+    }
+
     public void start(DecacCompiler compiler) {
         lineToInsertTsto = compiler.getSizeProgram();
     }
@@ -46,7 +52,7 @@ public class TstoManager {
      */
     public void genCodeTsto(DecacCompiler compiler){
         if(maxCompteur == 0) return;
-        compiler.insertInstruction(new TSTO(maxCompteur), lineToInsertTsto);
+        compiler.insertInstruction(new TSTO(maxCompteur+tailleContextSwitch), lineToInsertTsto);
         compiler.getErrorManager().addBOV(StackOverflowError.getInstance(), compiler ,lineToInsertTsto+1);
         resetCompteur();
     }

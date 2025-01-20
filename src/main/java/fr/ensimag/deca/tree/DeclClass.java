@@ -135,8 +135,10 @@ public class DeclClass extends AbstractDeclClass {
 
             /* Pour l'instant très couteux */
             compiler.addInstruction(new PUSH(reg));
+            compiler.getTstoManager().addPush(3);
             compiler.addInstruction(new BSR(this.superClass.getClassDefinition().getInitLabel()));
             compiler.addInstruction(new SUBSP(1));
+            compiler.getTstoManager().addPop(3);
         }
         compiler.getRegisterManager().contextSwitchStart();
         body.codeGenInit(compiler);

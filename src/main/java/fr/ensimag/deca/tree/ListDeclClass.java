@@ -92,6 +92,7 @@ public class ListDeclClass extends TreeList<AbstractDeclClass> {
          * Fix pour que la LB soit au bon endroit quand on arrive dans le main.
          * Impossible de modifier LB directement
          */
+        compiler.getTstoManager().addPush(2);
         compiler.addInstruction(new BSR(new Label("main")));
         compiler.addLabel(new Label("main"));
     }

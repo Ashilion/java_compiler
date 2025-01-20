@@ -174,11 +174,10 @@ public class RegisterManager {
         int start = startStack.pop();
         int lim = Math.min(registers.length - 2, usedRegistersInScope) + 2;
 
+        compiler.getTstoManager().setTailleContextSwitch(lim-2);
         for (int i = lim - 1; i >= 2; i--) {
             compiler.insertInstruction(new PUSH(registers[i]), start);
-            compiler.getTstoManager().addPush();
             compiler.addInstruction(new POP(registers[i]));
-            compiler.getTstoManager().addPop();
         }
     }
 

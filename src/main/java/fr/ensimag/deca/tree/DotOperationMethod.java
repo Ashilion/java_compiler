@@ -96,7 +96,9 @@ public class DotOperationMethod extends AbstractDotOperation {
         //registreSelf contient maintenant la table de méthode
 
         int offset = method.getMethodDefinition().getOffsetTable();
+        compiler.getTstoManager().addPush(2);
         compiler.addInstruction(new BSR(new RegisterOffset(offset,registreSelf)));
+        compiler.getTstoManager().addPop(2);
         compiler.addInstruction(new SUBSP(nombreParam));
         compiler.getTstoManager().addPop(nombreParam);
         compiler.addInstruction(new LOAD(Register.R0,registreSelf ));
