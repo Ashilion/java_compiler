@@ -1,0 +1,69 @@
+#include "LinkedListLL.decah"
+
+class Tableau2D extends LinkedListLL{
+    protected int nbLigne=1;
+    protected int nbCol=1;
+    protected LinkedListLL tableau;
+
+    void init(int nbLig, int nbColonne){
+        LinkedList LL = new LinkedList();
+        int tempnbCol=0;
+        int tempnbLigne=0;
+        while (tempnbCol < nbColonne){
+            println("dans while1");
+            LL.append(0);
+            tempnbCol= tempnbCol+1;
+        }
+        this.tableau = new LinkedListLL();
+        while (tempnbLigne < nbLig){
+            println("dans while2");
+            this.tableau.append(LL);
+            tempnbLigne= tempnbLigne+1;
+        }
+        this.nbLigne=nbLigne;
+        this.nbCol=nbCol;
+    }
+
+//    void setNbLigne(int x){
+//        if(x<=0){
+//            println("Impossible de mettre moins de 1 ligne dans le tableau");
+//            1/0;
+//        }
+//        if(this.tableau!=null){
+//            println("Vous devez d'abord appeler `init(nbLigne,nbCol)` avant de set");
+//            1/0;
+//        }
+//        this.nbLigne = x;
+//    }
+
+//    void setNbCol(int x){
+//        if(x<=0){
+//            println("Impossible de mettre moins de 1 colonne dans le tableau");
+//            1/0;
+//        }
+//        if(this.tableau!=null){
+//            println("Vous devez d'abord appeler `init(nbLigne,nbCol)` avant de set");
+//            1/0;
+//        }
+//        this.nbCol = x;
+//    }
+
+    int getNum(int l, int c){
+        LinkedList LL = this.tableau.get(l);
+        LL.printList();
+       return LL.get(c);
+    }
+
+    void printTableau(){
+        this.tableau.printList();
+    }
+
+}
+
+
+
+{
+    Tableau2D tableau2D = new Tableau2D();
+    tableau2D.init(3,4);
+    //tableau2D.printTableau();
+}
