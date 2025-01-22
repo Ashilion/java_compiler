@@ -1,0 +1,195 @@
+#include "Sudoku.deca"
+
+
+{
+    Sudoku sud = new Sudoku();
+    Sudoku solution = new Sudoku();
+    int lig,col,val;
+    boolean ended = false;
+    sud.tab.init(9,9);
+    solution.tab.init(9,9);
+
+    solution.tab.setNum(0,0,2);
+    solution.tab.setNum(0,1,1);
+    solution.tab.setNum(0,2,8);
+    solution.tab.setNum(1,0,4);
+    solution.tab.setNum(1,1,9);
+    solution.tab.setNum(1,2,6);
+    solution.tab.setNum(2,0,7);
+    solution.tab.setNum(2,1,5);
+    solution.tab.setNum(2,2,3);
+
+    solution.tab.setNum(0,3,3);
+    solution.tab.setNum(0,4,9);
+    solution.tab.setNum(0,5,6);
+    solution.tab.setNum(1,3,1);
+    solution.tab.setNum(1,4,5);
+    solution.tab.setNum(1,5,7);
+    solution.tab.setNum(2,3,2);
+    solution.tab.setNum(2,4,8);
+    solution.tab.setNum(2,5,4);
+
+    solution.tab.setNum(0,6,7);
+    solution.tab.setNum(0,7,4);
+    solution.tab.setNum(0,8,5);
+    solution.tab.setNum(1,6,8);
+    solution.tab.setNum(1,7,3);
+    solution.tab.setNum(1,8,2);
+    solution.tab.setNum(2,6,1);
+    solution.tab.setNum(2,7,9);
+    solution.tab.setNum(2,8,6);
+
+    //ligne 1
+    solution.tab.setNum(3,0,9);
+    solution.tab.setNum(3,1,6);
+    solution.tab.setNum(3,2,2);
+    solution.tab.setNum(4,0,1);
+    solution.tab.setNum(4,1,8);
+    solution.tab.setNum(4,2,5);
+    solution.tab.setNum(5,0,3);
+    solution.tab.setNum(5,1,7);
+    solution.tab.setNum(5,2,4);
+
+    solution.tab.setNum(3,3,4);
+    solution.tab.setNum(3,4,1);
+    solution.tab.setNum(3,5,5);
+    solution.tab.setNum(4,3,7);
+    solution.tab.setNum(4,4,6);
+    solution.tab.setNum(4,5,3);
+    solution.tab.setNum(5,3,9);
+    solution.tab.setNum(5,4,2);
+    solution.tab.setNum(5,5,8);
+
+    solution.tab.setNum(3,6,3);
+    solution.tab.setNum(3,7,7);
+    solution.tab.setNum(3,8,8);
+    solution.tab.setNum(4,6,4);
+    solution.tab.setNum(4,7,2);
+    solution.tab.setNum(4,8,9);
+    solution.tab.setNum(5,6,5);
+    solution.tab.setNum(5,7,6);
+    solution.tab.setNum(5,8,1);
+
+    //ligne 2
+    solution.tab.setNum(6,0,5);
+    solution.tab.setNum(6,1,3);
+    solution.tab.setNum(6,2,1);
+    solution.tab.setNum(7,0,6);
+    solution.tab.setNum(7,1,4);
+    solution.tab.setNum(7,2,9);
+    solution.tab.setNum(8,0,8);
+    solution.tab.setNum(8,1,2);
+    solution.tab.setNum(8,2,7);
+
+    solution.tab.setNum(6,3,6);
+    solution.tab.setNum(6,4,7);
+    solution.tab.setNum(6,5,2);
+    solution.tab.setNum(7,3,8);
+    solution.tab.setNum(7,4,3);
+    solution.tab.setNum(7,5,1);
+    solution.tab.setNum(8,3,5);
+    solution.tab.setNum(8,4,4);
+    solution.tab.setNum(8,5,9);
+
+    solution.tab.setNum(6,6,9);
+    solution.tab.setNum(6,7,8);
+    solution.tab.setNum(6,8,4);
+    solution.tab.setNum(7,6,2);
+    solution.tab.setNum(7,7,5);
+    solution.tab.setNum(7,8,7);
+    solution.tab.setNum(8,6,6);
+    solution.tab.setNum(8,7,1);
+    solution.tab.setNum(8,8,3);
+
+    //base du sudoku
+    sud.tab.setNum(0,1,1);
+    sud.tab.setNum(0,2,8);
+    sud.tab.setNum(1,0,4);
+    sud.tab.setNum(1,1,9);
+    sud.tab.setNum(2,2,3);
+
+    sud.tab.setNum(0,3,3);
+    sud.tab.setNum(1,3,1);
+    sud.tab.setNum(1,5,7);
+    sud.tab.setNum(2,3,2);
+    sud.tab.setNum(2,4,8);
+    sud.tab.setNum(2,5,4);
+
+    sud.tab.setNum(1,7,3);
+    sud.tab.setNum(1,8,2);
+    sud.tab.setNum(2,8,6);
+
+//ligne 1
+    sud.tab.setNum(3,1,6);
+    sud.tab.setNum(4,1,8);
+    sud.tab.setNum(5,0,3);
+    sud.tab.setNum(5,2,4);
+
+    sud.tab.setNum(3,4,1);
+    sud.tab.setNum(3,5,5);
+    sud.tab.setNum(4,3,7);
+    sud.tab.setNum(4,4,6);
+    sud.tab.setNum(4,5,3);
+
+    sud.tab.setNum(3,8,8);
+    sud.tab.setNum(4,7,2);
+    sud.tab.setNum(4,8,9);
+
+//ligne 2
+    sud.tab.setNum(6,2,1);
+    sud.tab.setNum(7,0,6);
+    sud.tab.setNum(7,1,4);
+    sud.tab.setNum(8,1,2);
+
+    sud.tab.setNum(6,4,7);
+    sud.tab.setNum(8,3,5);
+
+    sud.tab.setNum(6,7,8);
+    sud.tab.setNum(6,8,4);
+    sud.tab.setNum(7,6,2);
+    sud.tab.setNum(7,8,7);
+    sud.tab.setNum(8,6,6);
+    sud.tab.setNum(8,8,3);
+
+
+    solution.tab.printTableau();
+    sud.tab.printTableau();
+    while(!ended){
+        print("ligne :");
+        lig = readInt();
+        if(lig<0 || lig >9){
+            println("Vous devez choisir une ligne dans le sudoku (0<lig<9)");
+        }
+        else{
+            print("colonne :");
+            col = readInt();
+            if(col<0 || col > 9){
+                println("Vous devez choisir une colonne dans le sudoku (0<col<9)");
+            }
+            else{
+                print("valeur de la case :");
+                val = readInt();
+                if(val<0 || val > 9){
+                    println("Vous devez choisir une valeur dans le sudoku (0<val<9)");
+                }
+                else{
+                    if(sud.tab.isFull()){
+                        ended = true;
+                    }
+                    else{
+                        sud.tab.setNum(lig,col,val);
+                        sud.tab.printTableau();
+                    }
+                }
+            }
+        }
+    }
+    if(sud.equals(solution)){
+        println("Bien joué vous avez gagné");
+    }
+    else{
+        println("dommage bien tenté, la solution était");
+        solution.tab.printTableau();
+    }
+
+}
