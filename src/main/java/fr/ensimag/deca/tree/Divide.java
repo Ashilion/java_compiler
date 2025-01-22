@@ -82,8 +82,8 @@ public class Divide extends AbstractOpArith {
                 return ( new KnownValue<Number>(1));
             }
         }
-        if (getRightOperand().Contained(getLeftOperand())!=null){ // x/(a*x)=1/a
-            Multiply rempl= (Multiply) getRightOperand().Contained(getLeftOperand());
+        if (getRightOperand().contained(getLeftOperand())!=null){ // x/(a*x)=1/a
+            Multiply rempl= (Multiply) getRightOperand().contained(getLeftOperand());
             ((Multiply) getRightOperand()).replaceBy1(getLeftOperand());
 
             if (rempl.getLeftOperand().getType().isFloat()){

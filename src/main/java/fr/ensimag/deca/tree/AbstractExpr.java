@@ -179,7 +179,7 @@ public abstract class AbstractExpr extends AbstractInst {
         }
     }
 
-    protected AbstractExpr Contained(AbstractExpr x){
+    protected AbstractExpr contained(AbstractExpr x){
         if (this.equals(x)){
             return this;
         }

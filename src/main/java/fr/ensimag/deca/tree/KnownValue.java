@@ -86,6 +86,15 @@ public class KnownValue<T> extends AbstractExpr {
         return true;
     }
 
+    @Override
+    public boolean equals(Object obj) {
+        if (obj instanceof KnownValue) {
+            KnownValue<?> other = (KnownValue<?>) obj;
+            return value.equals(other.value);
+        }
+        return false;
+    }
+
 
     @Override
     public void decompile(IndentPrintStream s) {

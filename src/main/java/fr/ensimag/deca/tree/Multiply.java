@@ -94,6 +94,7 @@ public class Multiply extends AbstractOpArith {
 
 
         }
+
         /* Cas où seulement la valeur de la partie de droite est connue */
         if (rightVal != null) {
             /* Cas où la partie de droite est =0: la valeur sera donc 0 */
@@ -104,11 +105,9 @@ public class Multiply extends AbstractOpArith {
             if (rightVal.getValue().doubleValue()==1) {
                 return getLeftOperand();
             }
-
-
-
-
         }
+
+        multCommutation(compiler);
 
         if (getLeftOperand().tryConstantFolding(compiler) != null) {
             /* On remplace à gauche par la partie connue */
@@ -145,32 +144,30 @@ public class Multiply extends AbstractOpArith {
         return false;
     }
     @Override
-    protected AbstractExpr Contained(AbstractExpr x){
+    protected AbstractExpr contained(AbstractExpr x){
         if (this.equals(x)){
             return this;
         }
-        if (this.getRightOperand().Contained(x)!=null){
-            if (getRightOperand().Contained(x).equals(x)){
+        if (this.getRightOperand().contained(x)!=null){
+            if (getRightOperand().contained(x).equals(x)){
                 return this;
             }
-            return this.getRightOperand().Contained(x);
+            return this.getRightOperand().contained(x);
         }
-        if (this.getLeftOperand().Contained(x)!=null){
-            if (getLeftOperand().Contained(x).equals(x)){
+        if (this.getLeftOperand().contained(x)!=null){
+            if (getLeftOperand().contained(x).equals(x)){
                 return this;
             }
-            return this.getLeftOperand().Contained(x);
+            return this.getLeftOperand().contained(x);
         }
 
         return null;
     }
 
-    public void replaceBy1( AbstractExpr x){ //supose que x est compris dans la mult
+    public void replaceBy1(AbstractExpr x){ //supose que x est compris dans la mult
 
-
-
-        Multiply rempl= (Multiply) this.Contained(x);
-        if (rempl.getRightOperand().Contained(x)!=null){
+        Multiply rempl= (Multiply) this.contained(x);
+        if (rempl.getRightOperand().contained(x)!=null){
             if (rempl.getLeftOperand().getType().isFloat()){
                 rempl.replaceChildWith(rempl.getRightOperand(), new FloatLiteral(1.0f));
             }

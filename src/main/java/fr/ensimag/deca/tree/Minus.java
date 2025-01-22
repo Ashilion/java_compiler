@@ -125,16 +125,16 @@ public class Minus extends AbstractOpArith {
 
     public void multMoinsX() {
 
-        if (getLeftOperand() instanceof Multiply && ((Multiply) getLeftOperand()).Contained(getRightOperand()) != null) { // Si sous forme (n*x)+x
+        if (getLeftOperand() instanceof Multiply && ((Multiply) getLeftOperand()).contained(getRightOperand()) != null) { // Si sous forme (n*x)+x
             Multiply mult;
             AbstractExpr X;
             mult=(Multiply) getLeftOperand();
             X= getRightOperand();
             boolean isFloat;
-            if (((Multiply) mult.Contained(X)).getRightOperand().Contained(X) != null) {
-                isFloat = ((Multiply) mult.Contained(X)).getRightOperand().getType().isFloat();
+            if (((Multiply) mult.contained(X)).getRightOperand().contained(X) != null) {
+                isFloat = ((Multiply) mult.contained(X)).getRightOperand().getType().isFloat();
             } else {
-                isFloat = ((Multiply) mult.Contained(X)).getLeftOperand().getType().isFloat();
+                isFloat = ((Multiply) mult.contained(X)).getLeftOperand().getType().isFloat();
             }
             mult.replaceBy1(X);
             Minus coeff;
@@ -154,17 +154,17 @@ public class Minus extends AbstractOpArith {
             this.replaceChildWith(mult, nouv);
             this.replaceChildWith(X, new KnownValue<>(0));
         }
-        if (getRightOperand() instanceof Multiply && ((Multiply) getRightOperand()).Contained(getLeftOperand()) != null) {//Si sous forme x+(n*x)
+        if (getRightOperand() instanceof Multiply && ((Multiply) getRightOperand()).contained(getLeftOperand()) != null) {//Si sous forme x+(n*x)
             Multiply mult;
 
             AbstractExpr X;
             mult=(Multiply) getRightOperand();
             X= getLeftOperand();
             boolean isFloat;
-            if (((Multiply) mult.Contained(X)).getRightOperand().Contained(X) != null) {
-                isFloat = ((Multiply) mult.Contained(X)).getRightOperand().getType().isFloat();
+            if (((Multiply) mult.contained(X)).getRightOperand().contained(X) != null) {
+                isFloat = ((Multiply) mult.contained(X)).getRightOperand().getType().isFloat();
             } else {
-                isFloat = ((Multiply) mult.Contained(X)).getLeftOperand().getType().isFloat();
+                isFloat = ((Multiply) mult.contained(X)).getLeftOperand().getType().isFloat();
             }
             mult.replaceBy1(X);
             Minus coeff;
