@@ -28,8 +28,8 @@ class Tableau2D extends LinkedListLL{
             this.tableau.append(LL);
             tempnbLigne= tempnbLigne+1;
         }
-        this.nbLigne=nbLigne;
-        this.nbCol=nbCol;
+        this.nbLigne=nbLig;
+        this.nbCol=nbColonne;
     }
 
     int getNum(int l, int c){
@@ -46,9 +46,9 @@ class Tableau2D extends LinkedListLL{
     boolean isFull(){
         int tempnbCol = 0;
         int tempnbLigne = 0;
-        while (tempnbLigne < nbLigne){
+        while (tempnbLigne < this.nbLigne){
             tempnbCol = 0;
-            while (tempnbLigne < nbCol){
+            while (tempnbCol < this.nbCol){
                 if(getNum(tempnbCol,tempnbLigne) == 0){
                     return false;
                 }
