@@ -2,13 +2,9 @@ package fr.ensimag.deca.tree;
 
 
 import fr.ensimag.deca.DecacCompiler;
-import fr.ensimag.ima.pseudocode.GPRegister;
-import fr.ensimag.ima.pseudocode.Register;
-import fr.ensimag.ima.pseudocode.RegisterOffset;
-import fr.ensimag.ima.pseudocode.instructions.BGT;
-import fr.ensimag.ima.pseudocode.instructions.CMP;
 import fr.ensimag.ima.pseudocode.instructions.SGT;
-import fr.ensimag.ima.pseudocode.instructions.SUBSP;
+
+import java.util.function.BiFunction;
 
 /**
  *
@@ -32,6 +28,24 @@ public class Greater extends AbstractOpIneq {
         super.codeGenInst(compiler);
 
         compiler.addInstruction(new SGT(compiler.getRegisterManager().peekRegister()));
+    }
+
+    @Override
+    public BiFunction<Number, Number, KnownValue<Boolean>> getOperationCmp(){
+        return (a, b) -> new KnownValue<Boolean>(a.doubleValue() > b.doubleValue());
+    }
+
+    @Override
+    public boolean equals(Object obj) {
+
+        if (this == obj) return true;
+        if (obj == null || getClass() != obj.getClass()) return false;
+        Greater comp = (Greater) obj;
+        if (getOperatorName().equals(comp.getOperatorName())) {
+            return ((this.getLeftOperand().equals(comp.getLeftOperand()) && //d=d et g=g
+                    this.getRightOperand().equals(comp.getRightOperand())));
+        }
+        return false;
     }
 
 }

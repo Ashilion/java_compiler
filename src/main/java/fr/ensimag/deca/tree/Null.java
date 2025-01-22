@@ -29,6 +29,11 @@ public class Null extends AbstractExpr{
     }
 
     @Override
+    protected AbstractExpr tryConstantFolding(DecacCompiler compiler) {
+        return new KnownValue<>(null);
+    }
+
+    @Override
     protected void iterChildren(TreeFunction f) {
         // leaf node => nothing to do
     }

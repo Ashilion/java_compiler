@@ -5,6 +5,10 @@ import fr.ensimag.deca.DecacCompiler;
 import fr.ensimag.deca.context.ClassDefinition;
 import fr.ensimag.deca.context.ContextualError;
 import fr.ensimag.deca.context.EnvironmentExp;
+import fr.ensimag.deca.tools.DecacInternalError;
+import fr.ensimag.ima.pseudocode.BinaryInstructionDValToReg;
+
+import java.util.function.BiFunction;
 
 /**
  * Arithmetic binary operations (+, -, /, ...)
@@ -27,6 +31,19 @@ public abstract class AbstractOpArith extends AbstractBinaryExpr {
         return getType();
     }
 
+    /**
+     * Utilisé pour les optimisations, car la visibilité de codeGenInst est en
+     * protected (donc pas accessible depuis le package optim).
+     * ToDo: changer la signature des codegen en public
+     * @param child Le fils pour lequel il faut générer le code
+     * @param compiler
+     */
+    public void codeGenChild(AbstractExpr child, DecacCompiler compiler) {
+        child.codeGenInst(compiler);
+    }
+
+    public abstract Class<? extends BinaryInstructionDValToReg> getImaInstructionClass();
+
     @Override
     protected void codeGenInst(DecacCompiler compiler) {
         /*
@@ -41,6 +58,42 @@ public abstract class AbstractOpArith extends AbstractBinaryExpr {
         getRightOperand().codeGenInst(compiler);
 
         // Chaque classe fille implémentera sa partie spécifique
+
+    }
+
+    public abstract BiFunction<Integer, Integer, KnownValue<Integer>> getOperationInt();
+    public abstract BiFunction<Float, Float, KnownValue<Float>> getOperationFloat();
+
+
+    @Override
+    public KnownValue<?> applyOp(AbstractExpr leftVal, AbstractExpr rightVal) {
+        KnownValue<?> left = (KnownValue<?>) leftVal;
+        KnownValue<?> right = (KnownValue<?>) rightVal;
+
+        if (left.isInt() && right.isInt()) {
+            return getOperationInt().apply((Integer) left.getValue(), (Integer) right.getValue());
+        } else if (left.isFloat() || right.isFloat()) {
+            return getOperationFloat().apply((Float) left.getValue(), (Float) right.getValue());
+        } else {
+            throw new DecacInternalError(
+                    "[constant-folding] Types incompatibles pour l'addition: "
+                            + left.getType() + " + " + right.getType()
+            );
+        }
+    }
+    public void replaceIfKnown(DecacCompiler compiler){
+        if (getLeftOperand().tryConstantFolding(compiler)!= null) { // si gauche connue
+
+            /* On remplace à gauche par la partie connue */
+            replaceChildWith(getLeftOperand(), getLeftOperand().tryConstantFolding(compiler));
+
+        }
+
+        if (getRightOperand().tryConstantFolding(compiler) != null) {
+            replaceChildWith(getRightOperand(), getRightOperand().tryConstantFolding(compiler));
+
+        }
+
 
     }
 }

@@ -8,7 +8,7 @@ import fr.ensimag.ima.pseudocode.UnaryInstructionToReg;
  * @date 01/01/2025
  */
 public class DEL extends UnaryInstructionToReg {
-
+    public static final int BASE_COST = 16;
     public DEL(GPRegister op) {
         super(op);
     }

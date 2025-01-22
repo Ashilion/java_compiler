@@ -45,6 +45,18 @@ public class Not extends AbstractUnaryExpr {
         compiler.addInstruction(new SNE(reg));
     }
 
+    /*
+     * On peut suppress les warning car on utilse isKnownValue() dans le
+     * tryConstantFolding pour être certain que val est un KnownValue.
+     */
+    @SuppressWarnings("unchecked")
+    @Override
+    public KnownValue<?> applyOp(AbstractExpr val) {
+        KnownValue<Boolean> value = (KnownValue<Boolean>) val;
+
+        return new KnownValue<Boolean>(!value.getValue());
+    }
+
 
     @Override
     protected String getOperatorName() {

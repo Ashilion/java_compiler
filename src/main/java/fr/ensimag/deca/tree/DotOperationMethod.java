@@ -130,6 +130,11 @@ public class DotOperationMethod extends AbstractDotOperation {
     }
 
     @Override
+    protected AbstractExpr tryConstantFolding(DecacCompiler compiler) {
+        return null;
+    }
+
+    @Override
     public DAddr getAdress() {
         throw new UnsupportedOperationException("Not supported yet.");
     }

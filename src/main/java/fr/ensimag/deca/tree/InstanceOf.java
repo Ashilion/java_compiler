@@ -43,6 +43,16 @@ public class InstanceOf extends AbstractBinaryExpr {
     }
 
     @Override
+    public KnownValue<?> applyOp(AbstractExpr leftVal, AbstractExpr rightVal) {
+        return null;
+    }
+
+    @Override
+    protected AbstractExpr tryConstantFolding(DecacCompiler compiler) {
+        return null;
+    }
+
+    @Override
     protected String getOperatorName() {
         return "instanceof";
     }

@@ -52,6 +52,11 @@ public class This extends AbstractLValue {
     }
 
     @Override
+    protected AbstractExpr tryConstantFolding(DecacCompiler compiler) {
+        return null;
+    }
+
+    @Override
     public DAddr getAdress() {
         return new RegisterOffset(-2, Register.LB);
     }

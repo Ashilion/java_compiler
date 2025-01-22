@@ -9,7 +9,6 @@ import fr.ensimag.deca.context.EnvironmentExp;
 import fr.ensimag.deca.tools.IndentPrintStream;
 import java.io.PrintStream;
 
-import fr.ensimag.ima.pseudocode.GPRegister;
 import fr.ensimag.ima.pseudocode.Label;
 import fr.ensimag.ima.pseudocode.instructions.BEQ;
 import fr.ensimag.ima.pseudocode.instructions.BRA;
@@ -24,7 +23,7 @@ import org.apache.commons.lang.Validate;
  */
 public class IfThenElse extends AbstractInst {
     
-    private final AbstractExpr condition; 
+    private AbstractExpr condition;
     private final ListInst thenBranch;
     private ListInst elseBranch;
 
@@ -79,6 +78,31 @@ public class IfThenElse extends AbstractInst {
     }
 
     @Override
+    public void optimizeBasic(DecacCompiler compiler) {
+        /* Constant folding */
+        AbstractExpr cond = condition.tryConstantFolding(compiler);
+        compiler.getBasicOptimManager().setInBranch();
+
+        if (cond != null) this.condition = cond;
+        thenBranch.optimizeBasic(compiler);
+        elseBranch.optimizeBasic(compiler);
+        compiler.getBasicOptimManager().outOfBranch();
+    }
+
+
+    @Override
+    public ListInst deadCodeRemoval(DecacCompiler compiler) {
+        /* Si la condition n'est pas connue à la compilation, on ne peut rien faire */
+        if (!condition.isKnownValue()) return null;
+
+        /* Le check est fait au dessus */
+        @SuppressWarnings("unchecked")
+        KnownValue<Boolean> condVal = (KnownValue<Boolean>) condition;
+
+        return condVal.getValue() ? thenBranch : elseBranch;
+    }
+
+    @Override
     public void decompile(IndentPrintStream s) {
         s.print("if (");
         condition.decompile(s);
@@ -91,7 +115,8 @@ public class IfThenElse extends AbstractInst {
         s.indent();
         elseBranch.decompile(s);
         s.unindent();
-        s.println("}");
+        if (s.isLastLine()) s.print("}");
+        else s.println("}");
     }
 
     @Override

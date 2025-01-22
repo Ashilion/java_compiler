@@ -53,6 +53,14 @@ public class Initialization extends AbstractInitialization {
     }
 
     @Override
+    public void optimizeBasic(DecacCompiler compiler) {
+        AbstractExpr expr = expression.tryConstantFolding(compiler);
+        if (expr == null) return;
+
+        replaceChildWith(expression, expr);
+    }
+
+    @Override
     public boolean exists() {
         return true;
     }
@@ -62,6 +70,10 @@ public class Initialization extends AbstractInitialization {
         if (child == expression) {
             expression = (AbstractExpr) replacement;
         }
+    }
+
+    public AbstractExpr getExpression() {
+        return expression;
     }
 
 

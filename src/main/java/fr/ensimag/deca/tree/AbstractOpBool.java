@@ -5,8 +5,8 @@ import fr.ensimag.deca.DecacCompiler;
 import fr.ensimag.deca.context.ClassDefinition;
 import fr.ensimag.deca.context.ContextualError;
 import fr.ensimag.deca.context.EnvironmentExp;
-import fr.ensimag.ima.pseudocode.GPRegister;
-import fr.ensimag.ima.pseudocode.instructions.PUSH;
+
+import java.util.function.BiFunction;
 
 /**
  *
@@ -42,5 +42,20 @@ public abstract class AbstractOpBool extends AbstractBinaryExpr {
 
         setType(compiler.environmentType.BOOLEAN);
         return compiler.environmentType.BOOLEAN;
+    }
+
+    public abstract BiFunction<Boolean, Boolean, KnownValue<Boolean>> getOperationBool();
+
+    /*
+     * On peut suppress les warning car on utilse isKnownValue() avant de cast.
+     * Donc on est sûr qu'ils sont des KnownValue.
+     */
+    @SuppressWarnings("unchecked")
+    @Override
+    public KnownValue<?> applyOp(AbstractExpr leftVal, AbstractExpr rightVal) {
+        KnownValue<Boolean> left = (KnownValue<Boolean>) leftVal;
+        KnownValue<Boolean> right = (KnownValue<Boolean>) rightVal;
+
+        return getOperationBool().apply(left.getValue(), right.getValue());
     }
 }

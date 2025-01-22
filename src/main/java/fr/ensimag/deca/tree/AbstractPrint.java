@@ -8,10 +8,8 @@ import fr.ensimag.deca.context.EnvironmentExp;
 import fr.ensimag.deca.tools.IndentPrintStream;
 
 import java.io.PrintStream;
+import java.util.ListIterator;
 
-import fr.ensimag.ima.pseudocode.instructions.WFLOAT;
-import fr.ensimag.ima.pseudocode.instructions.WFLOATX;
-import fr.ensimag.ima.pseudocode.instructions.WINT;
 import org.apache.commons.lang.Validate;
 
 /**
@@ -57,6 +55,18 @@ public abstract class AbstractPrint extends AbstractInst {
     protected void codeGenInst(DecacCompiler compiler) {
         for (AbstractExpr a : getArguments().getList()) {
             a.codeGenPrint(compiler, printHex);
+        }
+    }
+
+    @Override
+    public void optimizeBasic(DecacCompiler compiler) {
+        ListIterator<AbstractExpr> it = arguments.listIterator();
+        while (it.hasNext()) {
+            AbstractExpr a = it.next();
+            AbstractExpr tmp = a.tryConstantFolding(compiler);
+            if (tmp != null) {
+                it.set(tmp);
+            }
         }
     }
 

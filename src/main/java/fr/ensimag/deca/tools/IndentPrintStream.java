@@ -14,6 +14,15 @@ public class IndentPrintStream {
     }
     private int indent = 0;
     private boolean indented = false;
+    private boolean lastLine = false;
+
+    public boolean isLastLine() {
+        return lastLine;
+    }
+
+    public void setLastLine(boolean lastLine) {
+        this.lastLine = lastLine;
+    }
 
     private void printIndent() {
         if (indented) {
