@@ -64,8 +64,6 @@ public class Plus extends AbstractOpArith {
     @SuppressWarnings("unchecked")
     @Override       // Optimisation spécifique au Plus, donc on override
     protected AbstractExpr tryConstantFolding(DecacCompiler compiler) {
-
-
         if (getLeftOperand().equals(getRightOperand())){ // x+x=2*x
             return twoX(compiler);
         }

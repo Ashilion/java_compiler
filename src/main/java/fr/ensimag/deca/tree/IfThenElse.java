@@ -76,13 +76,11 @@ public class IfThenElse extends AbstractInst {
 
     @Override
     public void optimizeBasic(DecacCompiler compiler) {
-        compiler.getBasicOptimManager().setInBranch();
         /* Constant folding */
         AbstractExpr cond = condition.tryConstantFolding(compiler);
         compiler.getBasicOptimManager().setInBranch();
-        if (cond == null) return;
 
-        this.condition = cond;
+        if (cond != null) this.condition = cond;
         thenBranch.optimizeBasic(compiler);
         elseBranch.optimizeBasic(compiler);
         compiler.getBasicOptimManager().outOfBranch();

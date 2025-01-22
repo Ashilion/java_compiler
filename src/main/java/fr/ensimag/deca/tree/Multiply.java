@@ -91,8 +91,6 @@ public class Multiply extends AbstractOpArith {
                 return getRightOperand();
             }
 
-
-
         }
 
         /* Cas où seulement la valeur de la partie de droite est connue */
