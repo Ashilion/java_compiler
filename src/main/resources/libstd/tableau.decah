@@ -62,15 +62,3 @@ class Tableau2D extends LinkedListLL{
 }
 
 
-
-//{
-//    Tableau2D tableau2D = new Tableau2D();
-//    int trois3 ;
-//    tableau2D.init(3,4);
-//    //tableau2D.printTableau();
-//    trois3 =tableau2D.getNum(2,3);
-//    println(trois3);
-//    tableau2D.setNum(2,3,5);
-//    tableau2D.setNum(0,1,9);
-//    tableau2D.printTableau();
-//}
