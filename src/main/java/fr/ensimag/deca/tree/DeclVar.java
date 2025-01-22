@@ -6,6 +6,7 @@ import fr.ensimag.deca.tools.IndentPrintStream;
 import java.io.PrintStream;
 
 import fr.ensimag.ima.pseudocode.GPRegister;
+import fr.ensimag.ima.pseudocode.RegisterOffset;
 import fr.ensimag.ima.pseudocode.instructions.ADDSP;
 import fr.ensimag.ima.pseudocode.instructions.STORE;
 import org.apache.commons.lang.Validate;
@@ -77,7 +78,10 @@ public class DeclVar extends AbstractDeclVar {
          * on peut supprimer sa déclaration.
          * ToDo:
          */
-        if (compiler.getCompilerOptions().getOptimLevel() > 0 && !varName.getExpDefinition().isUsed()) return;
+        if (compiler.getCompilerOptions().getOptimLevel() > 0 && !varName.getExpDefinition().isUsed()) {
+            compiler.getBasicOptimManager().removeDeclVar();
+            return;
+        }
 
         /*
          * Il faut quoi qu'il arrive incrémenter le pointeur de pile.
@@ -87,8 +91,12 @@ public class DeclVar extends AbstractDeclVar {
         compiler.getTstoManager().addPush();
 
         if (initialization.codeGenInitialization(compiler)) {
+            int offset = compiler.getBasicOptimManager().getNbDeclVarRemoved();
             GPRegister reg = compiler.getRegisterManager().popRegister();
-            compiler.addInstruction(new STORE(reg, varName.getAdress()));
+
+            RegisterOffset varAdr = (RegisterOffset) varName.getAdress();
+            varAdr.decreaseOffset(offset);
+            compiler.addInstruction(new STORE(reg, varAdr));
             compiler.getRegisterManager().switchPoppedRegisters();
         }
     }

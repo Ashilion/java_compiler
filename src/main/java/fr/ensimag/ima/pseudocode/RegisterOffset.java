@@ -10,10 +10,15 @@ public class RegisterOffset extends DAddr {
     public int getOffset() {
         return offset;
     }
+
+    public void decreaseOffset(int value) {
+        offset -= value;
+    }
+
     public Register getRegister() {
         return register;
     }
-    private final int offset;
+    private int offset;
     private final Register register;
     public RegisterOffset(int offset, Register register) {
         super();
