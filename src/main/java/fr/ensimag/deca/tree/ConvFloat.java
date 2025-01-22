@@ -21,7 +21,6 @@ public class ConvFloat extends AbstractUnaryExpr {
     public ConvFloat(AbstractExpr operand) {
         super(operand);
     }
-
     @Override
     public Type verifyExpr(DecacCompiler compiler, EnvironmentExp localEnv,
             ClassDefinition currentClass) {
@@ -50,10 +49,34 @@ public class ConvFloat extends AbstractUnaryExpr {
         compiler.getErrorManager().addBOV(CastError.getInstance(), compiler);
     }
 
+    /*
+     * On peut suppress les warning car on utilse isKnownValue() dans le
+     * tryConstantFolding pour être certain que val est un KnownValue.
+     */
+    @SuppressWarnings("unchecked")
+    @Override
+    public KnownValue<?> applyOp(AbstractExpr val) {
+        /* Le type de la valeur ne peut que être entier */
+        KnownValue<Integer> value = (KnownValue<Integer>) val;
+
+        return new KnownValue<Float>((float) value.getValue());
+    }
+
 
     @Override
     protected String getOperatorName() {
         return "/* conv float */";
+    }
+
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj) return true;
+        if (obj == null || getClass() != obj.getClass()) return false;
+        ConvFloat comp = (ConvFloat) obj;
+        if (getOperatorName().equals(comp.getOperatorName())) {
+            return this.getOperand().equals((comp.getOperand()));
+        }
+        return false;
     }
 
 }

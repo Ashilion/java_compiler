@@ -30,6 +30,11 @@ public class NoInitialization extends AbstractInitialization {
         return false;
     }
 
+    @Override
+    public void optimizeBasic(DecacCompiler compiler) {
+        /* Rien à faire */
+    }
+
 
     /**
      * Node contains no real information, nothing to check.

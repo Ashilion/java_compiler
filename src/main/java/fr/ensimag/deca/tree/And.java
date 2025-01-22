@@ -9,6 +9,8 @@ import fr.ensimag.ima.pseudocode.instructions.BRA;
 import fr.ensimag.ima.pseudocode.instructions.CMP;
 import fr.ensimag.ima.pseudocode.instructions.LOAD;
 
+import java.util.function.BiFunction;
+
 /**
  *
  * @author gl52
@@ -53,5 +55,84 @@ public class And extends AbstractOpBool {
         compiler.addLabel(finAND);
     }
 
+    @Override
+    public BiFunction<Boolean, Boolean, KnownValue<Boolean>> getOperationBool() {
+        return (a, b) -> new KnownValue<>(a && b);
+    }
+
+
+    /*
+     * On peut suppress les warning car on utilse isKnownValue() avant de cast.
+     * Donc on est sûr qu'ils sont des KnownValue.
+     */
+    @SuppressWarnings("unchecked")
+    @Override       // Optimisation spécifique au AND, donc on override
+    protected AbstractExpr tryConstantFolding(DecacCompiler compiler) {
+        //ToDo: Cas général, a overide le equals surement
+
+        if (getLeftOperand().equals(getRightOperand())){ // x&&x=x
+            return getRightOperand();
+        }
+        AbstractExpr left = getLeftOperand().tryConstantFolding(compiler);
+        AbstractExpr right = getRightOperand().tryConstantFolding(compiler);
+
+        KnownValue<Boolean> leftVal = null;
+        KnownValue<Boolean> rightVal = null;
+
+        if (left != null && left.isKnownValue()) leftVal = (KnownValue<Boolean>) left;
+        if (right != null && right.isKnownValue()) rightVal = (KnownValue<Boolean>) right;
+
+        /* Si on connait les deux valeurs */
+        if (leftVal != null && rightVal != null) {
+            return applyOp(leftVal, rightVal);
+        }
+
+        /* Cas où seulement la valeur de la partie de gauche est connue */
+        if (leftVal != null) {
+            /* Cas où la partie de gauche est fausse: le and en entier est faux */
+            if (!leftVal.getValue()) {
+                return new KnownValue<>(false);
+            }
+
+            /* Dans le cas où left vaut true, on replace le noeud AND par le noeud de droite */
+            return getRightOperand();
+        }
+
+        /* Cas où seulement la valeur de la partie de droite est connue */
+        if (rightVal != null) {
+            /* Cas où la partie de droite est fausse: le and sera faux */
+            if (!rightVal.getValue()) {
+                return new KnownValue<>(false);
+            }
+
+            /* Dans le cas où right vaut true, on replace le noeud AND par le noeud de gauche */
+            return getLeftOperand();
+        }
+
+        if (left != null) {
+            /* On remplace à gauche par la partie connue */
+            replaceChildWith(getLeftOperand(), left);
+        }
+
+        if (right != null) {
+            replaceChildWith(getRightOperand(), right);
+        }
+
+        /* On ne peut remplacer tout le noeud */
+        return null;
+    }
+
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj) return true;
+        if (obj == null || getClass() != obj.getClass()) return false;
+        And comp = (And) obj;
+        if (getOperatorName().equals(comp.getOperatorName())) {
+            return ((this.getLeftOperand().equals(comp.getLeftOperand()) && //d=d et g=g ou d=g et g=d
+                    this.getRightOperand().equals(comp.getRightOperand()) || (this.getRightOperand().equals(comp.getLeftOperand()) &&
+                    this.getLeftOperand().equals(comp.getRightOperand()))));
+        }
+        return false;
+    }
 
 }

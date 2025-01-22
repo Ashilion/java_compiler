@@ -34,6 +34,8 @@ public abstract class AbstractInitialization extends Tree {
      */
     public abstract boolean codeGenInitialization(DecacCompiler compiler);
 
+    public abstract void optimizeBasic(DecacCompiler compiler);
+
     /**
      * Pour savoir si il y a ou non une initialisation
      * @return true si l'initialisation existe, faux sinon

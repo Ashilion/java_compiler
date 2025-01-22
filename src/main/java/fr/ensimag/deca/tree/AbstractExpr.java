@@ -110,6 +110,21 @@ public abstract class AbstractExpr extends AbstractInst {
         else if (t.isInt()) compiler.addInstruction(new WINT());
     }
 
+    public boolean isKnownValue() {
+        return false;
+    }
+
+    /* Partie spécifique aux optimisations basiques */
+
+    /**
+     * Essaye d'appliquer le constant-folding sur le noeud.
+     * @return L'expression résultant du constant-folding, null s'il n'y
+     * a pas eu de constant-folding.
+     */
+    protected AbstractExpr tryConstantFolding(DecacCompiler compiler) {
+        throw new UnsupportedOperationException("not yet implemented");
+    }
+
     @Override
     protected void codeGenInst(DecacCompiler compiler) {
         throw new UnsupportedOperationException("not yet implemented");
@@ -119,7 +134,7 @@ public abstract class AbstractExpr extends AbstractInst {
     public boolean isExpression() {
         return true;
     }
-    
+
 
     @Override
     protected void decompileInst(IndentPrintStream s) {
@@ -136,5 +151,12 @@ public abstract class AbstractExpr extends AbstractInst {
             s.print(t);
             s.println();
         }
+    }
+
+    protected AbstractExpr contained(AbstractExpr x){
+        if (this.equals(x)){
+            return this;
+        }
+        return null;
     }
 }

@@ -6,7 +6,6 @@ import fr.ensimag.deca.context.ClassDefinition;
 import fr.ensimag.deca.context.ContextualError;
 import fr.ensimag.deca.context.EnvironmentExp;
 import fr.ensimag.deca.tools.IndentPrintStream;
-import fr.ensimag.ima.pseudocode.GPRegister;
 import fr.ensimag.ima.pseudocode.ImmediateInteger;
 import fr.ensimag.ima.pseudocode.instructions.LOAD;
 
@@ -44,6 +43,11 @@ public class BooleanLiteral extends AbstractExpr {
     }
 
     @Override
+    protected AbstractExpr tryConstantFolding(DecacCompiler compiler) {
+        return new KnownValue<Boolean>(value);
+    }
+
+    @Override
     public void decompile(IndentPrintStream s) {
         s.print(Boolean.toString(value));
     }
@@ -51,6 +55,15 @@ public class BooleanLiteral extends AbstractExpr {
     @Override
     protected void iterChildren(TreeFunction f) {
         // leaf node => nothing to do
+    }
+
+    @Override
+    public boolean equals(Object obj) {
+        if (obj instanceof BooleanLiteral) {
+            BooleanLiteral o = (BooleanLiteral) obj;
+            return o.value == this.value;
+        }
+        return false;
     }
 
     @Override

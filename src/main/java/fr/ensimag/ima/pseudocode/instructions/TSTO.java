@@ -8,6 +8,8 @@ import fr.ensimag.ima.pseudocode.UnaryInstructionImmInt;
  * @date 01/01/2025
  */
 public class TSTO extends UnaryInstructionImmInt {
+    public static final int BASE_COST = 4;
+
     public TSTO(ImmediateInteger i) {
         super(i);
     }

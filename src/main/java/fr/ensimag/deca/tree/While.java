@@ -7,7 +7,6 @@ import fr.ensimag.deca.context.ClassDefinition;
 import fr.ensimag.deca.context.ContextualError;
 import fr.ensimag.deca.context.EnvironmentExp;
 import fr.ensimag.deca.tools.IndentPrintStream;
-import fr.ensimag.ima.pseudocode.GPRegister;
 import fr.ensimag.ima.pseudocode.Label;
 import java.io.PrintStream;
 
@@ -67,6 +66,36 @@ public class While extends AbstractInst {
         compiler.addLabel(finWhileLabel);
     }
 
+    @Override
+    public void optimizeBasic(DecacCompiler compiler) {
+        /* Constant folding */
+        compiler.getBasicOptimManager().setInBranch();
+        AbstractExpr cond = condition.tryConstantFolding(compiler);
+        body.optimizeBasic(compiler);
+        compiler.getBasicOptimManager().outOfBranch();
+
+        if (cond == null) return;
+        this.condition = cond;
+    }
+
+    @Override
+    public ListInst deadCodeRemoval(DecacCompiler compiler) {
+        /* Si la condition n'est pas connue à la compilation, on ne peut rien faire */
+        if (!condition.isKnownValue()) return null;
+
+        /* Le check est fait au dessus */
+        @SuppressWarnings("unchecked")
+        KnownValue<Boolean> condVal = (KnownValue<Boolean>) condition;
+
+        if (condVal.getValue()) {
+            /* ToDo: lever warning, boucle infinie */
+            return null;
+        }
+
+        /* On supprime tout le while, donc liste vide */
+        return new ListInst();
+    }
+
 
     @Override
     public void decompile(IndentPrintStream s) {
@@ -76,7 +105,8 @@ public class While extends AbstractInst {
         s.indent();
         getBody().decompile(s);
         s.unindent();
-        s.println("}");
+        if (s.isLastLine()) s.print("}");
+        else s.println("}");
     }
 
     @Override

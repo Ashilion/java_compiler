@@ -1,7 +1,6 @@
 package fr.ensimag.deca.tree;
 
 import fr.ensimag.deca.DecacCompiler;
-import fr.ensimag.deca.codegen.ErrorManager;
 import fr.ensimag.deca.context.ContextualError;
 import fr.ensimag.deca.tools.IndentPrintStream;
 import fr.ensimag.ima.pseudocode.Label;
@@ -61,6 +60,12 @@ public class Program extends AbstractProgram {
         classes.codeGenInitMethode(compiler);
 
         compiler.getErrorManager().generateAllErrors(compiler);
+    }
+
+    @Override
+    public void optimizeBasic(DecacCompiler compiler) {
+        // ToDo: optim class
+        main.optimizeBasic(compiler);
     }
 
     @Override

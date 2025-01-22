@@ -6,7 +6,6 @@ import fr.ensimag.deca.context.ClassDefinition;
 import fr.ensimag.deca.context.ContextualError;
 import fr.ensimag.deca.context.EnvironmentExp;
 import fr.ensimag.deca.tools.IndentPrintStream;
-import fr.ensimag.ima.pseudocode.Label;
 
 /**
  * Instruction
@@ -34,6 +33,16 @@ public abstract class AbstractInst extends Tree {
      * @param compiler
      */
     protected abstract void codeGenInst(DecacCompiler compiler);
+
+    public void optimizeBasic(DecacCompiler compiler) {
+        /* Les classes filles possédant des optimisations feront un Override. */
+    }
+
+    @Override
+    public ListInst deadCodeRemoval(DecacCompiler compiler) {
+        /* Sera override par les classes filles qui en ont besoin */
+        return null;
+    }
 
 
     /**

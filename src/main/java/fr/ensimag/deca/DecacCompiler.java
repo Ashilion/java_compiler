@@ -5,6 +5,7 @@ import fr.ensimag.deca.codegen.RegisterManager;
 import fr.ensimag.deca.codegen.TstoManager;
 import fr.ensimag.deca.codegen.labels.LabelManager;
 import fr.ensimag.deca.context.EnvironmentType;
+import fr.ensimag.deca.optim.BasicOptimManager;
 import fr.ensimag.deca.syntax.DecaLexer;
 import fr.ensimag.deca.syntax.DecaParser;
 import fr.ensimag.deca.tools.DecacInternalError;
@@ -45,6 +46,8 @@ public class DecacCompiler {
     private static final Logger LOG = Logger.getLogger(DecacCompiler.class);
     private RegisterManager registerManager;
     private final TstoManager tstoManager = new TstoManager();
+    private BasicOptimManager basicOptimManager;
+
     /**
      * Portable newline character.
      */
@@ -69,11 +72,16 @@ public class DecacCompiler {
         this.compilerOptions = compilerOptions;
 
         this.registerManager = new RegisterManager(compilerOptions.getRegisters(), this);
+        this.basicOptimManager = new BasicOptimManager(this);
         this.objectClass = AbstractDeclClass.createObject(this);
     }
 
     public RegisterManager getRegisterManager() {
         return registerManager;
+    }
+
+    public BasicOptimManager getBasicOptimManager() {
+        return basicOptimManager;
     }
 
     /**
@@ -257,6 +265,26 @@ public class DecacCompiler {
         }
         assert(prog.checkAllDecorations());
 
+        LOG.info("Optimizing with -O" + getCompilerOptions().getOptimLevel());
+
+        switch (getCompilerOptions().getOptimLevel()) {
+            case 3:
+                // ToDo: optimizeAdvanced
+            case 2:
+                // ToDo: optimizeIntermediate
+            case 1:
+                prog.optimizeBasic(this);
+
+            default:
+                break;
+        }
+
+        if (compilerOptions.getODecompile()) {
+            prog.decompile(System.out);
+            return false;
+        }
+
+        addComment("start main program");
         addComment("start program");
         prog.codeGenProgram(this);
         addComment("end program");

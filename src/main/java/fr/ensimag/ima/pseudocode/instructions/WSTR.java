@@ -8,6 +8,7 @@ import fr.ensimag.ima.pseudocode.UnaryInstruction;
  * @date 01/01/2025
  */
 public class WSTR extends UnaryInstruction {
+    public static final int BASE_COST = 16;
     public WSTR(ImmediateString op) {
         super(op);
     }

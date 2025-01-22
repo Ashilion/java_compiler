@@ -8,5 +8,5 @@ import fr.ensimag.ima.pseudocode.NullaryInstruction;
  * @date 01/01/2025
  */
 public class SETROUND_TOWARDZERO extends NullaryInstruction {
-
+    public static final int BASE_COST = 20;
 }
