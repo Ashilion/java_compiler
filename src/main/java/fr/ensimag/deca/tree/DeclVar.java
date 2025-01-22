@@ -75,8 +75,9 @@ public class DeclVar extends AbstractDeclVar {
         /*
          * Si les optimisations sont activées et que le variable n'est jamais utilisée,
          * on peut supprimer sa déclaration.
+         * ToDo:
          */
-        if (!varName.getExpDefinition().isUsed()) return;
+        if (compiler.getCompilerOptions().getOptimLevel() > 0 && !varName.getExpDefinition().isUsed()) return;
 
         /*
          * Il faut quoi qu'il arrive incrémenter le pointeur de pile.
