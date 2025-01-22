@@ -1,0 +1,9 @@
+
+{
+    float a, b;
+
+    a = readFloat();
+    b = 8 * a + 5 * a + a + (a + a);
+
+    println(b);
+}
