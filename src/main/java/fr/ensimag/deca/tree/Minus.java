@@ -7,6 +7,7 @@ import fr.ensimag.deca.context.FloatType;
 import fr.ensimag.deca.context.IntType;
 import fr.ensimag.deca.context.Type;
 import fr.ensimag.deca.tools.SymbolTable;
+import fr.ensimag.deca.optim.MinusCodeOptimManager;
 import fr.ensimag.ima.pseudocode.BinaryInstructionDValToReg;
 import fr.ensimag.ima.pseudocode.GPRegister;
 import fr.ensimag.ima.pseudocode.instructions.SUB;
@@ -25,6 +26,10 @@ public class Minus extends AbstractOpArith {
 
     @Override
     protected void codeGenInst(DecacCompiler compiler) {
+        /* On essaie d'optimiser la génération de code */
+        MinusCodeOptimManager codeOptim = new MinusCodeOptimManager(this, compiler);
+        if (codeOptim.canOptimize() && codeOptim.perform(compiler)) return;
+
         /* On génère le code pour les opérandes droites et gauches */
         super.codeGenInst(compiler);
 
@@ -61,7 +66,8 @@ public class Minus extends AbstractOpArith {
     @Override       // Optimisation spécifique au Minus, donc on override
     protected AbstractExpr tryConstantFolding(DecacCompiler compiler) {
 
-        if (getLeftOperand().equals(getRightOperand())) { // x-x=0
+        //ToDo: Cas général, a overide le equals surement
+        if (getLeftOperand().equals(getRightOperand())){ // x-x=0
             return new KnownValue<Number>(0);
         }
 

@@ -26,6 +26,10 @@ public abstract class CodegenOptim {
         return cycleCost;
     }
 
+    public Tree getNode() {
+        return node;
+    }
+
     public abstract boolean canOptimize();
     public abstract boolean perform(DecacCompiler compiler);
 }
