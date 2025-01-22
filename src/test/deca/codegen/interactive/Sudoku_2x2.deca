@@ -43,6 +43,9 @@ boolean ended = false;
                     else{
                         sud.tab.setNum(lig,col,val);
                         sud.tab.printTableau();
+                        if(sud.tab.isFull()){
+                            ended = true;
+                        }
                     }
                 }
             }
