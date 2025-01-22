@@ -84,6 +84,16 @@ public class Cast extends AbstractBinaryExpr {
     }
 
     @Override
+    protected AbstractExpr tryConstantFolding(DecacCompiler compiler) {
+        return null;
+    }
+
+    @Override
+    public KnownValue<?> applyOp(AbstractExpr leftVal, AbstractExpr rightVal) {
+        return null;
+    }
+
+    @Override
     protected void codeGenInst(DecacCompiler compiler) {
         /* On génère l'expression */
         getRightOperand().codeGenInst(compiler);

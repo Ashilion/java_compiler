@@ -72,6 +72,10 @@ public class Initialization extends AbstractInitialization {
         }
     }
 
+    public AbstractExpr getExpression() {
+        return expression;
+    }
+
 
     @Override
     public void decompile(IndentPrintStream s) {

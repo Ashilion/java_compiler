@@ -122,7 +122,7 @@ public abstract class AbstractExpr extends AbstractInst {
      * a pas eu de constant-folding.
      */
     protected AbstractExpr tryConstantFolding(DecacCompiler compiler) {
-        throw new UnsupportedOperationException("not yet implemented");
+        throw new UnsupportedOperationException("not yet implemented for " + getClass().getSimpleName());
     }
 
     @Override

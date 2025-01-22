@@ -5,6 +5,9 @@ import fr.ensimag.deca.context.*;
 import fr.ensimag.deca.tools.DecacInternalError;
 import fr.ensimag.deca.tools.IndentPrintStream;
 import fr.ensimag.deca.tools.SymbolTable;
+import fr.ensimag.ima.pseudocode.GPRegister;
+import fr.ensimag.ima.pseudocode.NullOperand;
+import fr.ensimag.ima.pseudocode.instructions.LOAD;
 
 import java.io.PrintStream;
 
@@ -57,6 +60,10 @@ public class KnownValue<T> extends AbstractExpr {
         return value instanceof Boolean;
     }
 
+    public boolean isNull() {
+        return value == null;
+    }
+
     @Override
     public Type verifyExpr(DecacCompiler compiler, EnvironmentExp localEnv,
                            ClassDefinition currentClass) {
@@ -77,6 +84,9 @@ public class KnownValue<T> extends AbstractExpr {
             new FloatLiteral((Float) value).codeGenInst(compiler);
         } else if (isInt()) {
             new IntLiteral((Integer) value).codeGenInst(compiler);
+        } else if (isNull()) {
+            GPRegister reg = compiler.getRegisterManager().getAvailableRegister();
+            compiler.addInstruction(new LOAD(new NullOperand(), reg));
         }
     }
 

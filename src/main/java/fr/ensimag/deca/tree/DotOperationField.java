@@ -88,6 +88,11 @@ public class DotOperationField extends AbstractDotOperation {
         compiler.addInstruction(new LOAD(fieldAdr, reg));
     }
 
+    @Override
+    protected AbstractExpr tryConstantFolding(DecacCompiler compiler) {
+        return null;
+    }
+
 
     /**
      * Génère l'adresse de l'objet et la place dans un registre.
@@ -172,7 +177,7 @@ public class DotOperationField extends AbstractDotOperation {
 
     @Override
     public ExpDefinition getExpDefinition() {
-        throw new UnsupportedOperationException("Not supported yet.");
+        return field.getExpDefinition();
     }
 
     @Override

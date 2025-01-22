@@ -79,4 +79,9 @@ public class New extends AbstractExpr {
     protected void iterChildren(TreeFunction f) {
         className.iterChildren(f);
     }
+
+    @Override
+    protected AbstractExpr tryConstantFolding(DecacCompiler compiler) {
+        return null;
+    }
 }
