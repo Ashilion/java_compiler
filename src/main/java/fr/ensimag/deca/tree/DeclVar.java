@@ -63,12 +63,7 @@ public class DeclVar extends AbstractDeclVar {
             );
         }
 
-        /*
-         * Toutes les variables seront forcément locales : deca n'autorise pas de variable globale.
-         * Ainsi, elles seront toutes stockées sur la pile. On stockera simplement le décalage par rapport
-         * à la local-base du bloc contenant la variable.
-         */
-        def.setOffset(localEnv.getVarOffset());
+        currentEnv = localEnv;
     }
 
     @Override
@@ -79,9 +74,15 @@ public class DeclVar extends AbstractDeclVar {
          * ToDo:
          */
         if (compiler.getCompilerOptions().getOptimLevel() > 0 && !varName.getExpDefinition().isUsed()) {
-            compiler.getBasicOptimManager().removeDeclVar();
             return;
         }
+
+        /*
+         * Toutes les variables seront forcément locales : deca n'autorise pas de variable globale.
+         * Ainsi, elles seront toutes stockées sur la pile. On stockera simplement le décalage par rapport
+         * à la local-base du bloc contenant la variable.
+         */
+        varName.getVariableDefinition().setOffset(currentEnv.getVarOffset());
 
         /*
          * Il faut quoi qu'il arrive incrémenter le pointeur de pile.
@@ -91,15 +92,15 @@ public class DeclVar extends AbstractDeclVar {
         compiler.getTstoManager().addPush();
 
         if (initialization.codeGenInitialization(compiler)) {
-            int offset = compiler.getBasicOptimManager().getNbDeclVarRemoved();
             GPRegister reg = compiler.getRegisterManager().popRegister();
 
             RegisterOffset varAdr = (RegisterOffset) varName.getAdress();
-            varAdr.decreaseOffset(offset);
             compiler.addInstruction(new STORE(reg, varAdr));
             compiler.getRegisterManager().switchPoppedRegisters();
         }
     }
+
+    EnvironmentExp currentEnv;
 
 
     protected void optimizeBasic(DecacCompiler compiler) {
