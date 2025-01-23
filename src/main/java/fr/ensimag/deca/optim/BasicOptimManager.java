@@ -14,18 +14,8 @@ public class BasicOptimManager {
      */
     private int branchDepth = 0;
 
-    private int nbDeclVarRemoved = 0;
-
     public BasicOptimManager(DecacCompiler compiler) {
         this.compiler = compiler;
-    }
-
-    public void removeDeclVar() {
-        nbDeclVarRemoved++;
-    }
-
-    public int getNbDeclVarRemoved() {
-        return nbDeclVarRemoved;
     }
 
     public boolean isInBranch() {
