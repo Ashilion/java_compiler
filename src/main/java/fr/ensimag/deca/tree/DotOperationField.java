@@ -39,6 +39,9 @@ public class DotOperationField extends AbstractDotOperation {
         ClassDefinition classDefinition = classType.getDefinition();
         ExpDefinition fieldDef = classDefinition.getMembers().get(field.getName());
 
+        /* Pas de dead-code removal sur les dotOperation */
+        fieldDef.addUsage();
+
         if(fieldDef == null){
             throw new ContextualError("Cannot find field " + field.getName().getName() + " in class " + classDefinition.getType().getName().getName(), getLocation());
         }
