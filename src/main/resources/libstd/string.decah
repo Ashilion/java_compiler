@@ -1,0 +1,42 @@
+#include "LinkedList.decah"
+
+
+class String {
+    protected LinkedList data = new LinkedList();
+    protected Random random = new Random();
+
+    void appendChar(int char) {
+        this.data.append(char);
+    }
+
+    void shuffle() {
+        this.data.shuffle(random);
+    }
+
+    void clear() {
+        this.data = new LinkedList();
+    }
+    
+    void printString(boolean nl) {
+        Node current = this.data.head;
+        while (current != null) {
+            printChar(current.val);
+            current = current.next;
+        }
+
+        if (nl) {
+            println();
+        }
+    }
+
+    void printChar(int char) asm("
+    ; pas de context-switch
+        LOAD -3(LB), R1
+        WUTF8
+        RTS
+    ");
+
+    int getRandomChar() {
+        return this.data.get(random.randint(0, this.data.getSize() - 1));
+    }
+}
