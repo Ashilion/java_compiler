@@ -1,0 +1,48 @@
+/*
+ * Implémentation d'un LCG (Linear Congruential Generator).
+ * Sources:
+ * The Art of Computer Programming, vol. 2 - Knuth
+ */
+
+class Random {
+    /*
+     * Source pour les paramètres (ceux de la glibc, utilisés par GCC):
+     * https://en.wikipedia.org/wiki/Linear_congruential_generator#Parameters_in_common_use
+     */
+    protected int a = 1103515245;
+    protected int c = 12345;
+    protected int m = 2147483647;
+    protected int seed = getSeed();
+
+    /*
+     * On utilise le nombre de secondes depuis le 01/01/01 comme seed pour
+     * générer le pseudo-aléatoire.
+     */
+    int getSeed() asm("
+        ; Pas de context-switch à faire
+        SCLK
+        LOAD R1, R0
+        RTS
+    ");
+
+    /**
+     * Génère un nombre pseudo-aléatoire entre 0 et 1
+     */
+    float rand() {
+        seed = (a * seed + c) % m;
+        
+        /* à cause des int overflow */
+        if (seed < 0) {
+            seed = -seed;
+        }
+
+        return seed / (float) (m);
+    }
+
+    /**
+     * Génère un nombre pseudo-aléatoire entre start et end (inclus)
+     */
+    int randint(int start, int end) {
+        return start + (int) (rand() * (end - start + 1));
+    }
+}
