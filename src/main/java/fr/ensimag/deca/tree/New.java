@@ -22,6 +22,10 @@ public class New extends AbstractExpr {
             throws ContextualError {
         /* On vérifie que la classe est déclarée */
         TypeDefinition classDef = compiler.environmentType.getTypeDefinition(className.getName());
+        if(!classDef.getType().isClass())
+        {
+            throw new ContextualError("Ce type n'est pas une classe", getLocation());
+        }
         if (classDef == null) {
             throw new ContextualError(
                     "Type " + className.getName() + " is not declared.",
@@ -38,7 +42,8 @@ public class New extends AbstractExpr {
     }
 
     @Override
-    protected void codeGenInst(DecacCompiler compiler) {
+    protected void codeGenInst(DecacCompiler compiler){
+
         ClassDefinition classDef = className.getClassDefinition();
 
         /* +1 pour la self reference */
