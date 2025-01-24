@@ -74,6 +74,20 @@ class LinkedList {
         tmp.setVal(val);
     }
 
+    void set(int index, int val) {
+        Node tmp = this.head;
+        int tempIndex = 0;
+        while (tmp != null && tempIndex < index) {
+            tmp = tmp.next;
+            tempIndex = tempIndex + 1;
+        }
+        if (tmp == null && tempIndex<index) {
+            println("Impossible d'ajouter à l'index car la liste est plus petite que ", index, " actuellement arrêté à ",tempIndex);
+            1/0;
+        }
+        tmp.setVal(val);
+    }
+
     int get(int index){
         int i = 0;
         Node toReturn = this.head;

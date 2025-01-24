@@ -1,0 +1,64 @@
+#include "LinkedListLL.decah"
+
+class Tableau2D extends LinkedListLL{
+    protected int nbLigne=1;
+    protected int nbCol=1;
+    protected LinkedListLL tableau = new LinkedListLL();
+
+    int getNbLigne() {
+        return nbLigne;
+    }
+    int getNbCol() {
+        return nbCol;
+    }
+
+    void init(int nbLig, int nbColonne){
+        LinkedList LL;
+        int tempnbCol;
+        int tempnbLigne=0;
+        while (tempnbLigne < nbLig){
+            tempnbCol = 0;
+            LL = new LinkedList();
+            while (tempnbCol < nbColonne){
+                //println("dans while1");
+                LL.append(0);
+                tempnbCol= tempnbCol+1;
+            }
+            //println("dans while2");
+            this.tableau.append(LL);
+            tempnbLigne= tempnbLigne+1;
+        }
+        this.nbLigne=nbLig;
+        this.nbCol=nbColonne;
+    }
+
+    int getNum(int l, int c){
+       return this.tableau.get(l).get(c);
+    }
+
+    void setNum(int l, int c, int num){
+        this.tableau.get(l).set(c,num);
+    }
+
+    void printTableau(){
+        this.tableau.printList();
+    }
+    boolean isFull(){
+        int tempnbCol = 0;
+        int tempnbLigne = 0;
+        while (tempnbLigne < this.nbLigne){
+            tempnbCol = 0;
+            while (tempnbCol < this.nbCol){
+                if(getNum(tempnbCol,tempnbLigne) == 0){
+                    return false;
+                }
+                tempnbCol= tempnbCol+1;
+            }
+            tempnbLigne= tempnbLigne+1;
+        }
+        return true;
+    }
+
+}
+
+
