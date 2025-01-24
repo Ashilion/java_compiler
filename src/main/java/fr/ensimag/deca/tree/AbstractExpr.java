@@ -135,6 +135,10 @@ public abstract class AbstractExpr extends AbstractInst {
         return true;
     }
 
+    public boolean isRemovable() {
+        return true;
+    }
+
 
     @Override
     protected void decompileInst(IndentPrintStream s) {

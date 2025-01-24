@@ -22,6 +22,11 @@ public abstract class AbstractReadExpr extends AbstractExpr {
     public abstract NullaryInstruction getInstruction();
 
     @Override
+    public boolean isRemovable() {
+        return false;
+    }
+
+    @Override
     protected void codeGenInst(DecacCompiler compiler) {
         compiler.addInstruction(getInstruction());
         compiler.getErrorManager().addBOV(IoError.getInstance(), compiler);

@@ -73,7 +73,10 @@ public class DeclVar extends AbstractDeclVar {
          * on peut supprimer sa déclaration.
          */
         if (compiler.getCompilerOptions().getOptimLevel() > 0 && !varName.getExpDefinition().isUsed()) {
-            return;
+            if (initialization.exists()) {
+                Initialization init = (Initialization) initialization;
+                if (init.getExpression().isRemovable()) return;
+            }
         }
 
         /*
@@ -118,7 +121,13 @@ public class DeclVar extends AbstractDeclVar {
     @Override
     public ListInst deadCodeRemoval(DecacCompiler compiler) {
         /* On doit supprimer l'instruction donc liste vide */
-        return !varName.getExpDefinition().isUsed() ? new ListInst() : null;
+        boolean cond = !varName.getExpDefinition().isUsed();
+
+        if (initialization.exists()) {
+            Initialization init = (Initialization) initialization;
+            cond &= init.getExpression().isRemovable();
+        }
+        return cond ? new ListInst() : null;
     }
 
 
