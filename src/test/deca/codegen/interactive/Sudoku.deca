@@ -1,0 +1,32 @@
+#include "tableau.decah"
+
+
+class Sudoku{
+    Tableau2D tab = new Tableau2D();
+
+    boolean equals(Object other) {
+        Sudoku o;
+        int lig,col,tempLig,tempCol = 0;
+        if (other instanceof Sudoku) {
+            o = (Sudoku) (other);
+            lig = o.tab.getNbLigne();
+            col = o.tab.getNbCol();
+            if(this.tab.getNbLigne() !=lig || this.tab.getNbCol() != col){
+                return false;
+            }
+            while(tempLig<lig){
+                while(tempCol<col){
+                    if(this.tab.getNum(tempLig, tempCol) != o.tab.getNum(tempLig,tempCol)){
+                        return false;
+                    }
+                    else{
+                        tempCol = tempCol+1;
+                    }
+                }
+                tempLig = tempLig +1;
+            }
+        }
+        return true;
+    }
+
+}

@@ -43,6 +43,20 @@ public class IntLiteral extends AbstractExpr {
         compiler.addInstruction(new LOAD(new ImmediateInteger(value), reg));
     }
 
+    @Override
+    public boolean equals(Object obj) {
+        if (obj instanceof IntLiteral) {
+            IntLiteral o = (IntLiteral) obj;
+            return o.value == this.value;
+        }
+        return false;
+    }
+
+    @Override
+    protected AbstractExpr tryConstantFolding(DecacCompiler compiler) {
+        return new KnownValue<Integer>(value);
+    }
+
 
     @Override
     String prettyPrintNode() {

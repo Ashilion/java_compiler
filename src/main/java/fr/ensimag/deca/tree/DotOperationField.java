@@ -39,6 +39,9 @@ public class DotOperationField extends AbstractDotOperation {
         ClassDefinition classDefinition = classType.getDefinition();
         ExpDefinition fieldDef = classDefinition.getMembers().get(field.getName());
 
+        /* Pas de dead-code removal sur les dotOperation */
+        fieldDef.addUsage();
+
         if(fieldDef == null){
             throw new ContextualError("Cannot find field " + field.getName().getName() + " in class " + classDefinition.getType().getName().getName(), getLocation());
         }
@@ -86,6 +89,11 @@ public class DotOperationField extends AbstractDotOperation {
         /* On accède au field concerné */
         RegisterOffset fieldAdr = new RegisterOffset(field.getDefinition().getIndex(), reg);
         compiler.addInstruction(new LOAD(fieldAdr, reg));
+    }
+
+    @Override
+    protected AbstractExpr tryConstantFolding(DecacCompiler compiler) {
+        return null;
     }
 
 
@@ -172,7 +180,7 @@ public class DotOperationField extends AbstractDotOperation {
 
     @Override
     public ExpDefinition getExpDefinition() {
-        throw new UnsupportedOperationException("Not supported yet.");
+        return field.getExpDefinition();
     }
 
     @Override

@@ -71,7 +71,12 @@ public class Cast extends AbstractBinaryExpr {
              * A a2 = (B) a;        // ici type(a) (= A) n'est pas subtype de B
              */
             this.isTrivial = exprClsType.isSubClassOf(targetClsType);
-
+            if(!this.isTrivial && !targetClsType.isSubClassOf(exprClsType)){
+                throw new ContextualError(
+                        "Cannot cast " + expr.decompile() + " to " + targetType,
+                        getLocation()
+                );
+            }
         } else {
             throw new ContextualError(
                     "Cannot cast " + expr.decompile() + " to " + targetType,
@@ -81,6 +86,16 @@ public class Cast extends AbstractBinaryExpr {
 
         setType(targetType);
         return targetType;
+    }
+
+    @Override
+    protected AbstractExpr tryConstantFolding(DecacCompiler compiler) {
+        return null;
+    }
+
+    @Override
+    public KnownValue<?> applyOp(AbstractExpr leftVal, AbstractExpr rightVal) {
+        return null;
     }
 
     @Override

@@ -1,5 +1,6 @@
 package fr.ensimag.deca.tree;
 
+import fr.ensimag.deca.DecacCompiler;
 import fr.ensimag.deca.tools.IndentPrintStream;
 import java.io.PrintStream;
 import org.apache.commons.lang.Validate;
@@ -19,6 +20,24 @@ public abstract class AbstractUnaryExpr extends AbstractExpr {
     public AbstractUnaryExpr(AbstractExpr operand) {
         Validate.notNull(operand);
         this.operand = operand;
+    }
+
+    public abstract KnownValue<?> applyOp(AbstractExpr val);
+
+    @Override
+    protected AbstractExpr tryConstantFolding(DecacCompiler compiler) {
+        AbstractExpr operand = this.operand.tryConstantFolding(compiler);
+
+        /* Si on connait la valeur de l'opérande */
+        if (operand != null && operand.isKnownValue()) {
+            return applyOp(operand);
+        }
+
+        /* Si on a réduit l'opérande, on le remplace */
+        if (operand != null) this.operand = operand;
+
+        /* On ne peut pas remplacer tout le noeud */
+        return null;
     }
 
 

@@ -36,6 +36,9 @@ public class DotOperationMethod extends AbstractDotOperation {
         ClassType classType = (ClassType) type;
         ClassDefinition classDefinition = classType.getDefinition();
         ExpDefinition methodDef = classDefinition.getMembers().get(method.getName());
+        /* Pas de dead-code removal sur les dotOperation */
+        methodDef.addUsage();
+
         method.setDefinition(methodDef);
         if(methodDef == null){
             throw new ContextualError("Cannot find method " + method.getName() + " in class " + classType.getName(), getLocation());
@@ -127,6 +130,11 @@ public class DotOperationMethod extends AbstractDotOperation {
         object.iterChildren(f);
         method.iterChildren(f);
         methodArgs.iterChildren(f);
+    }
+
+    @Override
+    protected AbstractExpr tryConstantFolding(DecacCompiler compiler) {
+        return null;
     }
 
     @Override

@@ -1,7 +1,6 @@
 package fr.ensimag.deca.tree;
 
 import fr.ensimag.deca.DecacCompiler;
-import fr.ensimag.deca.codegen.ErrorManager;
 import fr.ensimag.deca.context.ContextualError;
 import fr.ensimag.deca.tools.IndentPrintStream;
 import fr.ensimag.ima.pseudocode.Label;
@@ -38,18 +37,27 @@ public class Program extends AbstractProgram {
     public void verifyProgram(DecacCompiler compiler) throws ContextualError {
         LOG.debug("verify program: start");
 
-        if(classes!=null){
-            classes.verifyListClass(compiler);
-            classes.verifyListClassMembers(compiler);
-            classes.verifyListClassBody(compiler);
+//        if(classes!=null){
+//            classes.verifyListClass(compiler);
+//            classes.verifyListClassMembers(compiler);
+//            classes.verifyListClassBody(compiler);
+//        }
+        if (classes == null) {
+            classes = new ListDeclClass();
+            classes.addFirst(compiler.getObjectClass());
         }
+
+        classes.verifyListClass(compiler);
+        classes.verifyListClassMembers(compiler);
+        classes.verifyListClassBody(compiler);
         main.verifyMain(compiler);
         LOG.debug("verify program: end");
     }
 
     @Override
     public void codeGenProgram(DecacCompiler compiler) {
-        if (classes != null && !classes.isEmpty()) classes.codeGenMethodTable(compiler);
+        //if (classes != null && !classes.isEmpty())
+        classes.codeGenMethodTable(compiler);
         compiler.addComment("Main program");
         main.codeGenMain(compiler);
         compiler.addInstruction(new HALT());
@@ -61,6 +69,12 @@ public class Program extends AbstractProgram {
         classes.codeGenInitMethode(compiler);
 
         compiler.getErrorManager().generateAllErrors(compiler);
+    }
+
+    @Override
+    public void optimizeBasic(DecacCompiler compiler) {
+        // ToDo: optim class
+        main.optimizeBasic(compiler);
     }
 
     @Override

@@ -12,7 +12,7 @@ import java.util.Stack;
 public class RegisterManager {
     private static final Logger log = Logger.getLogger(RegisterManager.class);
     private GPRegister[] registers; // tous les registres existant
-
+    private final int nbRegisters;
     /*
      * usedRegisters sera utilisé comme remplacement de la pile:
      * Tant qu'il y a des registres disponibles, on les utilise pour simuler une pile
@@ -64,6 +64,9 @@ public class RegisterManager {
         /* R0 et R1 ne sont pas gérés ici */
         registers[0] = null;
         registers[1] = null;
+
+        /* -2 pour ne pas les compter */
+        this.nbRegisters = nbRegisters - 2;
 
         /* On créé les registres de R2 à RMAX */
         for (int i = 2; i < nbRegisters; i++) {
@@ -201,5 +204,9 @@ public class RegisterManager {
 
         logger.info(usedRegisters.size() + " registers aren't freed -> " + usedRegisters);
         return false;
+    }
+
+    public int countAvailableRegisters() {
+        return nbRegisters - usedRegisters.size();
     }
 }

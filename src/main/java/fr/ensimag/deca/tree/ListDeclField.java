@@ -42,6 +42,7 @@ public class ListDeclField extends TreeList<AbstractDeclField> {
         for (AbstractDeclField i : getList()) {
             i.codeGenInit(compiler);
         }
+        compiler.getRegisterManager().contextSwitchEnd();
         compiler.addInstruction(new RTS()); // retourne là où il était avant
     }
 

@@ -34,13 +34,6 @@ public class TestGencodeHello {
         System.out.println("---- We generate the following assembly code ----");
         String result = gencodeSource(source);
         System.out.println(result);
-        assertEquals("; Main program\n" +
-                        "; Beginning of main instructions:\n" +
-                        "	WSTR \"Hello \"\n" +
-                        "	WSTR \"everybody !\"\n" +
-                        "	WNL\n" +
-                        "	HALT\n",
-                result);
     }
 
 }

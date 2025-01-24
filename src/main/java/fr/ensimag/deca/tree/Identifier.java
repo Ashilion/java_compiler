@@ -169,7 +169,6 @@ public class Identifier extends AbstractIdentifier {
     @Override
     public Type verifyExpr(DecacCompiler compiler, EnvironmentExp localEnv,
             ClassDefinition currentClass) throws ContextualError {
-
         /* On vérifie qu'il existe */
         ExpDefinition def = localEnv.get(name);
         if (def == null) {
@@ -182,7 +181,7 @@ public class Identifier extends AbstractIdentifier {
         setType(def.getType());
 
         /* verifyExpr ne sera appelé que lorsque l'identifier est utilisé dans une expression, donc utilisé */
-        setUsed();
+        def.addUsage();
 
         return getType();
     }
@@ -242,6 +241,33 @@ public class Identifier extends AbstractIdentifier {
             throw new DecacInternalError("Identifier " + getName() + " is a ?? (not field, nor var, nor param)");
 
         }
+    }
+
+    @Override
+    protected AbstractExpr tryConstantFolding(DecacCompiler compiler) {
+        if (!definition.isExpression()) return null;
+
+        /*
+         * Si on est dans une branche (while ou if) et que la variable est
+         * modifié au cours du programme, alors on ne retourne pas sa
+         * valeur calculée (car les optimisations basiques ne font pas de
+         * vrai data-flow analysis).
+         */
+        boolean inBranch = compiler.getBasicOptimManager().isInBranch();
+        if (inBranch && getExpDefinition().isModified()) return null;
+
+        /*
+         * Si on connait la valeur actuelle de la variable, on peut
+         * remplacer la variable par sa valeur.
+         * getConstantValue() renvoie null si on ne connait pas la
+         * valeur de la variable.
+         *
+         * On ne compte pas l'utilisation de la variable puisqu'on
+         * la remplace par sa valeur directement
+         */
+        KnownValue<?> res = getExpDefinition().getConstantValue();
+        if (res != null) getExpDefinition().removeUsage();
+        return getExpDefinition().getConstantValue();
     }
 
     @Override

@@ -8,6 +8,8 @@ import fr.ensimag.ima.pseudocode.UnaryInstruction;
  * @date 01/01/2025
  */
 public class PUSH extends UnaryInstruction {
+    public static final int BASE_COST = 4;
+
     public PUSH(Register op1) {
         super(op1);
     }

@@ -1,0 +1,62 @@
+class Animal {
+  /* La position de l'animal */
+  protected float x, y;
+  
+  /**
+   * Translate un animal.
+   *
+   * @param dx la coordonnée x de translation
+   * @param dy la coordonnée y de translation
+   */
+  void translater(float dx, float dy) {
+      this.x = this.x + dx;
+      this.y = this.y + dy;
+  }
+  
+  void crier() {
+    println("");	// Animal muet par défaut :(
+  }
+}
+
+class Pangolin extends Animal {
+    /* le nombre d'écailles du pangolin */
+    protected int nbEcailles;
+  	
+  	void setNbEcailles(int nb) {
+       nbEcailles = nb;
+    }
+
+    /* Surcharge de la méthode crier */
+    void crier() {
+        println("Gwwark Rhââgn Bwwikk"); // Cri du pangolin
+    }
+
+    boolean equals(Object other) {
+        Pangolin o;
+        if (other instanceof Pangolin) {
+            o = (Pangolin) (other);
+
+            return o.x == x && o.y == y && o.nbEcailles == nbEcailles;
+        }
+
+        return false;
+    }
+}
+
+{
+    // Test de la surcharge
+    Pangolin toto;
+    Animal gerard = (Animal) (new Pangolin());
+    
+    // Doit utiliser le crier de Pangolin
+    print("Gérard crie: ");
+    gerard.crier();
+
+    // Cast avec typage dynamique
+    toto = (Pangolin) (gerard);
+
+    // Surcharge du equals de Object
+    if (toto.equals(gerard)) {
+        println("Les pangolins sont identiques !");
+    }
+}

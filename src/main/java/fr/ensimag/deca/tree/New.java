@@ -22,6 +22,10 @@ public class New extends AbstractExpr {
             throws ContextualError {
         /* On vérifie que la classe est déclarée */
         TypeDefinition classDef = compiler.environmentType.getTypeDefinition(className.getName());
+        if(!classDef.getType().isClass())
+        {
+            throw new ContextualError("Ce type n'est pas une classe", getLocation());
+        }
         if (classDef == null) {
             throw new ContextualError(
                     "Type " + className.getName() + " is not declared.",
@@ -38,7 +42,8 @@ public class New extends AbstractExpr {
     }
 
     @Override
-    protected void codeGenInst(DecacCompiler compiler) {
+    protected void codeGenInst(DecacCompiler compiler){
+
         ClassDefinition classDef = className.getClassDefinition();
 
         /* +1 pour la self reference */
@@ -60,7 +65,10 @@ public class New extends AbstractExpr {
         // On sauvegarde l'adresse
         compiler.addInstruction(new PUSH(resReg));
         compiler.getTstoManager().addPush(3);
-        compiler.addInstruction(new BSR(classDef.getInitLabel()));
+        if (classDef.getTotalNumberOfFields() > 0) {
+            compiler.addInstruction(new BSR(classDef.getInitLabel()));
+        }
+
         compiler.addInstruction(new POP(resReg));
         compiler.getTstoManager().addPop(3);
     }
@@ -78,5 +86,10 @@ public class New extends AbstractExpr {
     @Override
     protected void iterChildren(TreeFunction f) {
         className.iterChildren(f);
+    }
+
+    @Override
+    protected AbstractExpr tryConstantFolding(DecacCompiler compiler) {
+        return null;
     }
 }

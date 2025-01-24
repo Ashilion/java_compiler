@@ -148,7 +148,6 @@ public class DeclClass extends AbstractDeclClass {
         }
         compiler.getRegisterManager().contextSwitchStart();
         body.codeGenInit(compiler);
-        compiler.getRegisterManager().contextSwitchEnd();
         body.codeGenMethods(compiler);
     }
 

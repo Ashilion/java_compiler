@@ -43,6 +43,16 @@ public class InstanceOf extends AbstractBinaryExpr {
     }
 
     @Override
+    public KnownValue<?> applyOp(AbstractExpr leftVal, AbstractExpr rightVal) {
+        return null;
+    }
+
+    @Override
+    protected AbstractExpr tryConstantFolding(DecacCompiler compiler) {
+        return null;
+    }
+
+    @Override
     protected String getOperatorName() {
         return "instanceof";
     }
@@ -51,6 +61,8 @@ public class InstanceOf extends AbstractBinaryExpr {
     protected void codeGenInst(DecacCompiler compiler) {
         /* On stocke à l'adresse de la l-value */
         if(getRightOperand().getType().getName().getName().equals("Object")) {
+            compiler.addInstruction(new LOAD(new ImmediateInteger(1), compiler.getRegisterManager().getAvailableRegister()));
+        } else if (getLeftOperand().getType().isNull() && getRightOperand().getType().isClassOrNull()) {
             compiler.addInstruction(new LOAD(new ImmediateInteger(1), compiler.getRegisterManager().getAvailableRegister()));
         }
         else{
@@ -63,7 +75,11 @@ public class InstanceOf extends AbstractBinaryExpr {
 
 
             getLeftOperand().codeGenInst(compiler);
+            /* Si null, true */
             GPRegister reg = regManager.popRegister();
+            compiler.addInstruction(new CMP(new NullOperand(), reg));
+            compiler.addInstruction(new BEQ(finTrueLabel));
+
             compiler.addInstruction(new LOAD(reg,Register.R1));
 
             // l'addresse avec laquelle je veux comparer

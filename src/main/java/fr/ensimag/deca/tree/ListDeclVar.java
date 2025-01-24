@@ -8,6 +8,8 @@ import fr.ensimag.deca.tools.IndentPrintStream;
 
 import java.io.PrintStream;
 
+import java.util.ListIterator;
+
 /**
  * List of declarations (e.g. int x; float y,z).
  * 
@@ -55,5 +57,22 @@ public class ListDeclVar extends TreeList<AbstractDeclVar> {
         }
     }
 
+    public void optimizeBasic(DecacCompiler compiler) {
+        for (AbstractDeclVar c : getList()) {
+            c.optimizeBasic(compiler);
+        }
+    }
 
+    @Override
+    public ListInst deadCodeRemoval(DecacCompiler compiler) {
+        ListIterator<AbstractDeclVar> it = listIterator();
+        while (it.hasNext()) {
+            AbstractDeclVar c = it.next();
+            if (c.deadCodeRemoval(compiler) != null) {
+                it.remove();
+            }
+        }
+        /* Valeur ignorée */
+        return null;
+    }
 }
