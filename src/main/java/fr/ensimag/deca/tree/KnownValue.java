@@ -33,11 +33,13 @@ public class KnownValue<T> extends AbstractExpr {
         IntType intType = new IntType(tmp.create("int"));
         FloatType floatType = new FloatType(tmp.create("float"));
         BooleanType booleanType = new BooleanType(tmp.create("boolean"));
+        NullType nullType = new NullType(tmp.create("null"));
 
         Type res;
         if (isInt()) res = intType;
         else if (isFloat()) res = floatType;
         else if (isBoolean()) res = booleanType;
+        else if (isNull()) res = nullType;
         else throw new DecacInternalError("Unknown KnownValue type: " + value);
 
         setType(res);
@@ -108,7 +110,8 @@ public class KnownValue<T> extends AbstractExpr {
 
     @Override
     public void decompile(IndentPrintStream s) {
-        s.print(value.toString());
+        if (value == null) s.print("null");
+        else s.print(value.toString());
     }
 
     @Override

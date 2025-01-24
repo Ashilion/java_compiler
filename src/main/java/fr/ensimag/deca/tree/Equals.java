@@ -35,6 +35,19 @@ public class Equals extends AbstractOpExactCmp {
         return (a, b) -> new KnownValue<Boolean>(a.equals(b));
     }
 
+
+    @Override
+    public KnownValue<?> applyOp(AbstractExpr leftVal, AbstractExpr rightVal) {
+        KnownValue<?> left = (KnownValue<?>) leftVal;
+        KnownValue<?> right = (KnownValue<?>) rightVal;
+
+        if ((right.isFloat() || right.isInt()) && (left.isFloat() || left.isInt())) {
+            return new KnownValue<>(right.getValue().equals(left.getValue()));
+        }
+
+        return new KnownValue<>(left.getValue() == right.getValue());
+    }
+
     @Override
     public boolean equals(Object obj) {
         if (this == obj) return true;

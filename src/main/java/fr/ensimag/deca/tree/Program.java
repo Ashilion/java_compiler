@@ -37,18 +37,27 @@ public class Program extends AbstractProgram {
     public void verifyProgram(DecacCompiler compiler) throws ContextualError {
         LOG.debug("verify program: start");
 
-        if(classes!=null){
-            classes.verifyListClass(compiler);
-            classes.verifyListClassMembers(compiler);
-            classes.verifyListClassBody(compiler);
+//        if(classes!=null){
+//            classes.verifyListClass(compiler);
+//            classes.verifyListClassMembers(compiler);
+//            classes.verifyListClassBody(compiler);
+//        }
+        if (classes == null) {
+            classes = new ListDeclClass();
+            classes.addFirst(compiler.getObjectClass());
         }
+
+        classes.verifyListClass(compiler);
+        classes.verifyListClassMembers(compiler);
+        classes.verifyListClassBody(compiler);
         main.verifyMain(compiler);
         LOG.debug("verify program: end");
     }
 
     @Override
     public void codeGenProgram(DecacCompiler compiler) {
-        if (classes != null && !classes.isEmpty()) classes.codeGenMethodTable(compiler);
+        //if (classes != null && !classes.isEmpty())
+        classes.codeGenMethodTable(compiler);
         compiler.addComment("Main program");
         main.codeGenMain(compiler);
         compiler.addInstruction(new HALT());

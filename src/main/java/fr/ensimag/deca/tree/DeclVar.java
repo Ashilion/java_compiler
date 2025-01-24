@@ -71,7 +71,6 @@ public class DeclVar extends AbstractDeclVar {
         /*
          * Si les optimisations sont activées et que le variable n'est jamais utilisée,
          * on peut supprimer sa déclaration.
-         * ToDo:
          */
         if (compiler.getCompilerOptions().getOptimLevel() > 0 && !varName.getExpDefinition().isUsed()) {
             return;
@@ -82,7 +81,9 @@ public class DeclVar extends AbstractDeclVar {
          * Ainsi, elles seront toutes stockées sur la pile. On stockera simplement le décalage par rapport
          * à la local-base du bloc contenant la variable.
          */
-        varName.getVariableDefinition().setOffset(currentEnv.getVarOffset());
+        VariableDefinition def = varName.getVariableDefinition();
+        if (!def.hasOffset()) def.setOffset(currentEnv.getVarOffset());
+        // varName.getVariableDefinition().setOffset(currentEnv.getVarOffset());
 
         /*
          * Il faut quoi qu'il arrive incrémenter le pointeur de pile.
